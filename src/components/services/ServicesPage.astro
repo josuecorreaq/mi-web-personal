@@ -61,6 +61,24 @@ const listTitleOffset = {
 		))}
 	</section>
 
+	<section class="page-shell border-t border-line py-section" aria-labelledby="services-use-cases">
+		<div class={detailRow.row}>
+			<h2 id="services-use-cases" class:list={[detailRow.title, listTitleOffset.reach]}>{t.useCases.title}</h2>
+			<dl class:list={[detailRow.body, 'border-t border-line']}>
+				{t.useCases.items.map((item, index) => (
+					<div
+						class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5"
+						data-animate-reveal="up"
+						data-animate-reveal-delay={index * 80}
+					>
+						<dt class="w-44 shrink-0 pt-[0.15rem] font-mono text-[0.8125rem]">{item.label}</dt>
+						<dd class="min-w-0 flex-[1_1_18rem] text-pretty leading-relaxed text-muted">{item.value}</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+	</section>
+
 	<section class="page-shell border-t border-line py-section" aria-labelledby="services-process">
 		<div class={detailRow.row}>
 			<h2 id="services-process" class={detailRow.title}>{t.process.title}</h2>

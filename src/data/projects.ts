@@ -96,8 +96,8 @@ const projectDefinitions = [
 			en: 'Modular Credit Platform in Laravel | Josue Correa',
 		},
 		seoDescription: {
-			es: 'Caso de estudio de una plataforma crediticia modular con nueve dominios, autorización por tres alcances, contrato de rutas y 110 tests de arquitectura.',
-			en: 'Case study of a modular credit platform with nine domains, three authorization scopes, a route contract, and 110 architecture tests.',
+			es: 'Caso de estudio de una plataforma crediticia modular con trece dominios, autorización por tres alcances, contrato de rutas y 115 tests de arquitectura.',
+			en: 'Case study of a modular credit platform with thirteen domains, three authorization scopes, a route contract, and 115 architecture tests.',
 		},
 		stack: {
 			es: ['Laravel', 'PHP', 'React', 'MySQL', 'Monolito modular'],
