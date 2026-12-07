@@ -74,7 +74,7 @@ const translations = {
 					organization: 'Proyecto independiente',
 					project: 'Plataforma Integral de Gestión Crediticia',
 					highlights: [
-						'Arquitectura modular de nueve dominios.',
+						'Arquitectura modular de trece dominios.',
 						'Control de accesos por usuario, rol y sede.',
 						'Migración por fases sobre tests de contrato.',
 					],
@@ -122,7 +122,7 @@ const translations = {
 					period: 'Enero de 2026 a la actualidad',
 					bullets: [
 						'Desarrollo una plataforma integral de gestión crediticia con Laravel, React y MySQL, cubriendo admisiones, evaluaciones, créditos y seguimiento de cartera.',
-						'Diseñé la arquitectura como monolito modular: nueve dominios que migran por fases a las capas Http, Application, Domain e Infrastructure, con fronteras vigiladas por tests de arquitectura.',
+						'Diseñé la arquitectura como monolito modular: trece dominios que migran por fases a las capas Http, Application, Domain e Infrastructure, con fronteras vigiladas por tests de arquitectura.',
 						'Implementé autorización por usuario, rol y sede, con evaluación diferenciada según el tipo de cliente.',
 						'Sostengo la migración progresiva con un test de contrato que congela las rutas públicas de la API, de modo que reestructurar un módulo no rompe al frontend.',
 					],
@@ -249,18 +249,18 @@ const translations = {
 					client: 'Proyecto independiente',
 					coreLayer: 2,
 					objective: 'Cubrir el ciclo crediticio completo, de la admisión y la evaluación hasta los créditos y el seguimiento de cartera, sobre una base modular que crece por fases.',
-					context: 'Nueve dominios de negocio con reglas propias, evaluación diferenciada por tipo de cliente y accesos delimitados por usuario, rol y sede.',
+					context: 'Trece dominios de negocio con reglas propias, evaluación diferenciada por tipo de cliente y accesos delimitados por usuario, rol y sede.',
 					solution: 'Monolito modular: cada dominio es un módulo con sus propias capas, que se completan módulo a módulo, y cada dependencia entre módulos queda declarada en un test.',
 					role: 'Desarrollo full stack',
 					decision: 'La capa Domain no conoce HTTP, base de datos, Auth ni Eloquent. Entre módulos, la vía de entrada es la capa Application de cada uno, con sus Queries, Actions y DTOs públicos; las excepciones, como el usuario autenticado, están acotadas por tests.',
 					metrics: [
-						{ value: '9', label: 'Dominios de negocio modulares' },
-						{ value: '110', label: 'Tests que vigilan las fronteras entre módulos', highlight: true },
+						{ value: '13', label: 'Dominios de negocio modulares' },
+						{ value: '115', label: 'Tests que vigilan las fronteras entre módulos', highlight: true },
 						{ value: '3', label: 'Niveles de acceso: usuario, rol y sede' },
 					],
 					evidence: [
-						'Las 152 rutas de la API congeladas en un test de contrato que fija método, URI, controlador y middleware de cada una.',
-						'110 tests de arquitectura: los módulos del flujo crediticio no forman ciclos ni importan la infraestructura de otro módulo, ninguna consulta cruda toca tablas ajenas, y toda dependencia nueva entre módulos tiene que declararse.',
+						'Las 236 rutas de la API congeladas en un test de contrato que fija método, URI, controlador y middleware de cada una.',
+						'115 tests de arquitectura: los módulos del flujo crediticio no forman ciclos ni importan la infraestructura de otro módulo, ninguna consulta cruda toca tablas ajenas, y toda dependencia nueva entre módulos tiene que declararse.',
 						'Autorización en tres niveles: sesión JWT, permiso granular por acción y alcance por sede.',
 						'Capa Domain sin HTTP, DB, Auth ni Eloquent; la capa Http no persiste datos ni resuelve servicios a mano.',
 					],
@@ -284,7 +284,7 @@ const translations = {
 						{
 							label: 'Extracto de los tests de arquitectura',
 							caption:
-								'Las fronteras entre módulos no dependen de la disciplina: 110 tests fallan si aparece una dependencia no declarada entre módulos o si una consulta cruda toca tablas ajenas.',
+								'Las fronteras entre módulos no dependen de la disciplina: 115 tests fallan si aparece una dependencia no declarada entre módulos o si una consulta cruda toca tablas ajenas.',
 							rows: [
 								'// ModuleDependencyBoundaryTest.php',
 								'test_credit_flow_module_dependency_graph_is_acyclic',
@@ -334,16 +334,16 @@ const translations = {
 		},
 		services: {
 			meta: {
-				title: 'Sistemas web a medida y APIs en Piura, Perú | Josué Correa',
+				title: 'Desarrollo de software a medida en Piura | Josué Correa',
 				description:
-					'Desarrollo sistemas web a medida y APIs REST con Laravel, PHP y MySQL. Presencial en Piura, remoto en todo Perú y el extranjero. Cotización por alcance.',
+					'Desarrollo de software a medida en Piura: sistemas web de gestión y APIs REST con Laravel, PHP y MySQL. Presencial en Piura o remoto en todo Perú.',
 			},
 			label: 'Servicios',
-			teaser: 'Sistemas web a medida y APIs para empresas en Piura, en todo Perú y en el extranjero.',
+			teaser: 'Desarrollo de software a medida: sistemas web y APIs para empresas en Piura, en todo Perú y en el extranjero.',
 			teaserAction: 'Ver servicios',
 			hero: {
-				title: 'Sistemas web a medida y APIs',
-				lead: 'Para empresas en Piura, en todo Perú y en el extranjero.',
+				title: 'Desarrollo de software a medida: sistemas web y APIs',
+				lead: 'Construyo sistemas de gestión y APIs para empresas en Piura, en todo Perú y en el extranjero.',
 				cta: 'Cuéntame tu proyecto',
 				facts: [
 					{ label: 'Ubicación', value: 'Piura, Perú', icon: 'location' },
@@ -377,6 +377,31 @@ const translations = {
 							'Reportes y PDFs servidos desde la API.',
 							'Rutas cubiertas por pruebas, para cambiar el sistema sin romper a quien lo consume.',
 						],
+					},
+				],
+			},
+			useCases: {
+				title: 'Qué sistemas construyo',
+				items: [
+					{
+						label: 'Créditos y cobranzas',
+						value: 'Solicitudes, evaluación, cronogramas y cobranza en un solo flujo, con permisos por rol. Ya construí una plataforma así con trece dominios y 115 tests de arquitectura.',
+					},
+					{
+						label: 'Pagos y desembolsos',
+						value: 'Registro, validación y aprobación de pagos con historial de quién hizo qué. En un sistema de desembolsos con 147 endpoints REST, esto redujo un 50 % los pasos manuales al validar pagos.',
+					},
+					{
+						label: 'Operación interna',
+						value: 'Registros diarios, aprobaciones y seguimiento de tareas que hoy viven en Excel, correo o WhatsApp, reunidos en un sistema con fecha y responsable.',
+					},
+					{
+						label: 'Reportes y documentos',
+						value: 'Reportes, constancias y PDFs generados desde los datos del sistema, sin armarlos a mano.',
+					},
+					{
+						label: 'Integraciones',
+						value: 'APIs que conectan tu sistema con otros que ya usas, para que los datos no se copien a mano entre uno y otro.',
 					},
 				],
 			},
@@ -421,14 +446,24 @@ const translations = {
 				title: 'Preguntas frecuentes',
 				items: [
 					{
+						question: '¿Qué es el desarrollo de software a medida?',
+						answer:
+							'Es construir un sistema pensado para el proceso de tu empresa, en lugar de adaptar tu proceso a un programa genérico. El sistema hace lo que tu operación necesita, con tus reglas, tus roles y tus reportes, y el código queda a tu nombre.',
+					},
+					{
+						question: '¿Me conviene un sistema a medida o un software ya hecho?',
+						answer:
+							'Si un software existente cubre tu proceso, suele ser más barato empezar por ahí. Un sistema a medida conviene cuando tus reglas no encajan en ese software, cuando necesitas conectar varios sistemas o cuando hoy dependes de hojas de cálculo que ya no alcanzan.',
+					},
+					{
 						question: '¿Cuánto cuesta un sistema a medida?',
 						answer:
-							'Depende del alcance. Después de una primera conversación te envío una propuesta con lo que se construye, las etapas y el costo de cada una.',
+							'Depende del alcance: cuántos módulos tiene, cuántos roles y permisos, qué reportes necesitas y con qué sistemas se integra. Después de una primera conversación te envío una propuesta con lo que se construye, las etapas y el costo de cada una.',
 					},
 					{
 						question: '¿Cuánto tarda?',
 						answer:
-							'También depende del alcance. La propuesta fija etapas con fechas, y en cada entrega ves el sistema funcionando.',
+							'Una landing page toma entre una semana y 10 días. Un sistema pequeño, de uno a dos meses. Un sistema complejo depende del alcance: la propuesta fija etapas con fechas, y en cada entrega ves el sistema funcionando.',
 					},
 					{
 						question: '¿Trabajas presencial o remoto?',
@@ -748,7 +783,7 @@ const translations = {
 					organization: 'Independent project',
 					project: 'End-to-End Credit Management Platform',
 					highlights: [
-						'Modular architecture across nine domains.',
+						'Modular architecture across thirteen domains.',
 						'Access control by user, role and branch.',
 						'Phased migration backed by contract tests.',
 					],
@@ -796,7 +831,7 @@ const translations = {
 					period: 'January 2026 to present',
 					bullets: [
 						'Building an end-to-end credit management platform with Laravel, React and MySQL, covering admissions, evaluations, credits and portfolio tracking.',
-						'Designed the architecture as a modular monolith: nine domains migrating in phases to the Http, Application, Domain and Infrastructure layers, with boundaries guarded by architecture tests.',
+						'Designed the architecture as a modular monolith: thirteen domains migrating in phases to the Http, Application, Domain and Infrastructure layers, with boundaries guarded by architecture tests.',
 						'Implemented authorization by user, role and branch, with evaluation that differs by client type.',
 						'Sustain the phased migration with a contract test that freezes the public API routes, so restructuring a module never breaks the frontend.',
 					],
@@ -923,18 +958,18 @@ const translations = {
 					client: 'Independent project',
 					coreLayer: 2,
 					objective: 'Cover the full credit lifecycle, from admission and evaluation to credits and portfolio tracking, on a modular base that grows in phases.',
-					context: 'Nine business domains with their own rules, evaluation that differs by client type, and access scoped by user, role and branch.',
+					context: 'Thirteen business domains with their own rules, evaluation that differs by client type, and access scoped by user, role and branch.',
 					solution: 'A modular monolith: each domain is a module with its own layers, completed module by module, and every dependency between modules is declared in a test.',
 					role: 'Full-stack development',
 					decision: 'The Domain layer knows nothing about HTTP, the database, Auth or Eloquent. Between modules, the way in is each module’s Application layer, with its public Queries, Actions and DTOs; the exceptions, such as the authenticated user, are bounded by tests.',
 					metrics: [
-						{ value: '9', label: 'Modular business domains' },
-						{ value: '110', label: 'Tests guarding the boundaries between modules', highlight: true },
+						{ value: '13', label: 'Modular business domains' },
+						{ value: '115', label: 'Tests guarding the boundaries between modules', highlight: true },
 						{ value: '3', label: 'Access scopes: user, role and branch' },
 					],
 					evidence: [
-						'All 152 API routes frozen in a contract test that pins the method, URI, controller and middleware of each one.',
-						'110 architecture tests: the credit-flow modules form no cycles and import no other module’s infrastructure, no raw query touches another module’s tables, and every new dependency between modules has to be declared.',
+						'All 236 API routes frozen in a contract test that pins the method, URI, controller and middleware of each one.',
+						'115 architecture tests: the credit-flow modules form no cycles and import no other module’s infrastructure, no raw query touches another module’s tables, and every new dependency between modules has to be declared.',
 						'Authorization at three levels: JWT session, granular per-action permission and branch scope.',
 						'Domain layer free of HTTP, DB, Auth and Eloquent; the Http layer neither persists data nor resolves services by hand.',
 					],
@@ -958,7 +993,7 @@ const translations = {
 						{
 							label: 'Architecture test excerpt',
 							caption:
-								'Module boundaries do not rely on discipline: 110 tests fail if an undeclared dependency between modules appears or a raw query touches another module’s tables.',
+								'Module boundaries do not rely on discipline: 115 tests fail if an undeclared dependency between modules appears or a raw query touches another module’s tables.',
 							rows: [
 								'// ModuleDependencyBoundaryTest.php',
 								'test_credit_flow_module_dependency_graph_is_acyclic',
@@ -1008,16 +1043,16 @@ const translations = {
 		},
 		services: {
 			meta: {
-				title: 'Custom Web Systems & APIs | Josue Correa, Peru (Remote)',
+				title: 'Custom Software Development, Peru (Remote) | Josue Correa',
 				description:
-					'Custom web systems and REST APIs built with Laravel, PHP and MySQL for businesses in Peru and abroad. Remote, UTC−5. Quoted by scope.',
+					'Custom software development: web management systems and REST APIs built with Laravel, PHP and MySQL for businesses in Peru and abroad. Remote, UTC−5.',
 			},
 			label: 'Services',
-			teaser: 'Custom web systems and APIs for businesses in Piura, across Peru and abroad.',
+			teaser: 'Custom software development: web systems and APIs for businesses in Piura, across Peru and abroad.',
 			teaserAction: 'See services',
 			hero: {
-				title: 'Custom web systems and APIs',
-				lead: 'For businesses in Piura, across Peru and abroad.',
+				title: 'Custom software development: web systems and APIs',
+				lead: 'I build management systems and APIs for businesses in Piura, across Peru and abroad.',
 				cta: 'Tell me about your project',
 				facts: [
 					{ label: 'Location', value: 'Piura, Peru', icon: 'location' },
@@ -1051,6 +1086,31 @@ const translations = {
 							'Reports and PDFs served from the API.',
 							'Routes covered by tests, so the system can change without breaking whoever consumes it.',
 						],
+					},
+				],
+			},
+			useCases: {
+				title: 'What I build',
+				items: [
+					{
+						label: 'Lending and collections',
+						value: 'Applications, assessment, payment schedules and collections in one flow, with role-based permissions. I have built a platform like this with thirteen domains and 115 architecture tests.',
+					},
+					{
+						label: 'Payments and disbursements',
+						value: 'Recording, validating and approving payments with a history of who did what. In a disbursement system with 147 REST endpoints, this cut manual steps in payment validation by 50%.',
+					},
+					{
+						label: 'Internal operations',
+						value: 'Daily records, approvals and task tracking that live in spreadsheets, email or chat today, brought into one system with a date and an owner.',
+					},
+					{
+						label: 'Reports and documents',
+						value: 'Reports, certificates and PDFs generated from the system’s data instead of being assembled by hand.',
+					},
+					{
+						label: 'Integrations',
+						value: 'APIs that connect your system with the ones you already use, so data is not copied by hand between them.',
 					},
 				],
 			},
@@ -1095,14 +1155,24 @@ const translations = {
 				title: 'Frequently asked questions',
 				items: [
 					{
+						question: 'What is custom software development?',
+						answer:
+							'It means building a system around your company’s process instead of bending your process to fit generic software. The system does what your operation needs, with your rules, your roles and your reports, and you own the code.',
+					},
+					{
+						question: 'Should I get custom software or an off-the-shelf product?',
+						answer:
+							'If existing software covers your process, starting there is usually cheaper. Custom software makes sense when your rules do not fit that product, when you need several systems connected, or when the spreadsheets you rely on today no longer keep up.',
+					},
+					{
 						question: 'How much does a custom system cost?',
 						answer:
-							'It depends on the scope. After a first conversation I send you a proposal with what will be built, the stages and the cost of each one.',
+							'It depends on the scope: how many modules, how many roles and permissions, which reports you need and which systems it integrates with. After a first conversation I send you a proposal with what will be built, the stages and the cost of each one.',
 					},
 					{
 						question: 'How long does it take?',
 						answer:
-							'That also depends on the scope. The proposal sets stages with dates, and at each delivery you see the system working.',
+							'A landing page takes one week to 10 days. A small system takes one to two months. A complex system depends on the scope: the proposal sets stages with dates, and at each delivery you see the system working.',
 					},
 					{
 						question: 'Do you work on-site or remotely?',

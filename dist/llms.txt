@@ -26,21 +26,23 @@
 
 ## Services
 
-- [Servicios](https://josuecorreaq.com/servicios/) / [English](https://josuecorreaq.com/en/services/): services page with scope, process and FAQ.
+- [Servicios](https://josuecorreaq.com/servicios/) / [English](https://josuecorreaq.com/en/services/): custom software development in Piura, Peru: services, what I build, process and FAQ.
+- What I build: lending and collections, payments and disbursements, internal operations, reports and documents, and integrations between systems.
 - Custom web systems: a single system in place of spreadsheets, email and chat, with role-based permissions, a searchable history of every operation, and reports and PDFs generated from the system's data.
 - REST APIs and integrations: REST APIs for web frontends with authentication and permissions enforced on the server, integrations between internal systems, and reports and PDFs served from the API.
 - Work mode: on-site in Piura; remote for the rest of Peru and clients abroad (Peru time, UTC−5).
 - Process: initial conversation, proposal with scope and stages, built in reviewable deliveries, go-live with an included warranty period. Projects are quoted by scope; no fixed public prices.
+- Typical timelines: a landing page takes one week to 10 days; a small system, one to two months; complex systems depend on the scope.
 
 ## Experience
 
-- Software Developer, independent project (January 2026 - present): end-to-end credit management platform on Laravel, React and MySQL, structured as a modular monolith with nine business domains, access control by user, role and branch, and a phased migration backed by a route contract test.
+- Software Developer, independent project (January 2026 - present): end-to-end credit management platform on Laravel, React and MySQL, structured as a modular monolith with thirteen business domains, access control by user, role and branch, and a phased migration backed by a route contract test.
 - Web Developer, financial-sector organization (April - December 2025): web system for loans, payments, installments and financial reporting that replaced manual file-based processes; reduced manual payment-validation steps by 50%.
 
 ## Case studies
 
 - [Sistema de Gestión de Desembolsos Financieros](https://josuecorreaq.com/proyectos/sistema-gestion-desembolsos/) / [English](https://josuecorreaq.com/en/projects/disbursement-management-system/): production system centralizing disbursement, payment validation, installments and financial reporting. 147 REST endpoints behind a JWT session and 21 automated test suites.
-- [Plataforma Integral de Gestión Crediticia](https://josuecorreaq.com/proyectos/plataforma-gestion-crediticia/) / [English](https://josuecorreaq.com/en/projects/credit-management-platform/): modular monolith covering admissions, evaluations, credits and portfolio tracking. Nine business domains, three access scopes (user, role, branch), a contract test that pins the method, URI, controller and middleware of all 152 of its API routes, and 110 architecture tests that guard the boundaries between modules.
+- [Plataforma Integral de Gestión Crediticia](https://josuecorreaq.com/proyectos/plataforma-gestion-crediticia/) / [English](https://josuecorreaq.com/en/projects/credit-management-platform/): modular monolith covering admissions, evaluations, credits and portfolio tracking. Thirteen business domains, three access scopes (user, role, branch), a contract test that pins the method, URI, controller and middleware of all 236 of its API routes, and 115 architecture tests that guard the boundaries between modules.
 
 ## Technical notes
 
@@ -60,4 +62,4 @@
 - [Robots.txt](https://josuecorreaq.com/robots.txt)
 - [Notas RSS](https://josuecorreaq.com/notas/rss.xml)
 
-Last updated: 2026-10-14
+Last updated: 2026-12-06

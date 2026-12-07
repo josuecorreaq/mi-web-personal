@@ -1,5 +1,6 @@
 ---
 import ActionLink from './ActionLink.astro';
+import Icon from './Icon.astro';
 
 // The yellow drench block that closes the case studies and the services page before the footer.
 interface Props {
@@ -8,9 +9,12 @@ interface Props {
 	copy: string;
 	action: string;
 	href: string;
+	/** Optional quieter link beside the action, e.g. to the services page. */
+	secondaryHref?: string;
+	secondaryAction?: string;
 }
 
-const { id, title, copy, action, href } = Astro.props;
+const { id, title, copy, action, href, secondaryHref, secondaryAction } = Astro.props;
 ---
 
 <section class="drench bg-drench text-on-drench" aria-labelledby={id}>
@@ -20,7 +24,18 @@ const { id, title, copy, action, href } = Astro.props;
 		</h2>
 		<div class="mt-block flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
 			<p class="max-w-[34em] text-pretty text-lg leading-[1.7] text-drench-muted">{copy}</p>
-			<ActionLink href={href} variant="inverse">{action}</ActionLink>
+			<div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+				{secondaryHref && secondaryAction && (
+					<a
+						href={secondaryHref}
+						class="group inline-flex min-h-12 items-center gap-2 font-mono text-sm font-semibold text-on-drench"
+					>
+						<span class="link-rule link-rule-rest">{secondaryAction}</span>
+						<Icon name="arrow-right" class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px]" />
+					</a>
+				)}
+				<ActionLink href={href} variant="inverse">{action}</ActionLink>
+			</div>
 		</div>
 	</div>
 </section>

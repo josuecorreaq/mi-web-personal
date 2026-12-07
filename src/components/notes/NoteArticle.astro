@@ -6,6 +6,7 @@ import LinkRow from '../common/LinkRow.astro';
 import MetaList from '../common/MetaList.astro';
 import { formatNoteDate, notesPaths, type Note } from '../../data/notes';
 import { getProjectById } from '../../data/projects';
+import { servicesPaths } from '../../data/services';
 import { getLocalePath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 
@@ -77,6 +78,8 @@ const meta = [
 		copy={t.contactCopy}
 		action={t.contactAction}
 		href={`${getLocalePath(locale)}#contacto`}
+		secondaryHref={servicesPaths[locale]}
+		secondaryAction={useTranslations(locale).services.teaserAction}
 	/>
 </article>
 
