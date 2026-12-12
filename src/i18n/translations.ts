@@ -527,7 +527,7 @@ const translations = {
 		},
 		notes: {
 			meta: {
-				title: 'Notas técnicas sobre Laravel, APIs y arquitectura | Josué Correa',
+				title: 'Notas técnicas: Laravel, APIs y arquitectura | Josué Correa',
 				description:
 					'Notas de backend escritas desde proyectos reales: tests de contrato, arquitectura modular, APIs REST y Laravel, con el código y las decisiones detrás.',
 			},
@@ -1235,7 +1235,7 @@ const translations = {
 		},
 		notes: {
 			meta: {
-				title: 'Technical notes on Laravel, APIs and architecture | Josue Correa',
+				title: 'Technical notes on Laravel and APIs | Josue Correa',
 				description:
 					'Backend notes drawn from real projects: contract tests, modular architecture, REST APIs and Laravel, with the code and the decisions behind them.',
 			},
