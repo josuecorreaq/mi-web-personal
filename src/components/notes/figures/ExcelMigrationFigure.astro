@@ -1,0 +1,152 @@
+---
+import { figureBar, figureCaption } from '../../../styles/classes';
+import type { Locale } from '../../../i18n/config';
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = 'es' } = Astro.props;
+
+// The figures carry their own copy, so a note's translation only has to pass its locale.
+const copy = {
+	es: {
+		bar: 'Migración por flujos',
+		note: 'Ilustrativo',
+		flows: ['Pagos', 'Cuotas', 'Créditos'],
+		sheet: 'Hoja de cálculo',
+		system: 'Sistema web',
+		archived: 'Hoja en solo lectura',
+		time: 'Tiempo',
+		summary:
+			'Tres flujos migran uno detrás de otro. En cada uno, el sistema empieza a registrar mientras la hoja sigue activa; cuando las cifras de ambos coinciden, esa parte de la hoja pasa a solo lectura y empieza el siguiente flujo.',
+		caption:
+			'Ilustrativo. Mientras un flujo corre en paralelo, los totales de la hoja y del sistema se comparan cada semana. Cuando cuadran, esa parte de la hoja se archiva en solo lectura y recién entonces se migra el siguiente flujo.',
+	},
+	en: {
+		bar: 'Migration by workflow',
+		note: 'Illustrative',
+		flows: ['Payments', 'Installments', 'Loans'],
+		sheet: 'Spreadsheet',
+		system: 'Web system',
+		archived: 'Read-only spreadsheet',
+		time: 'Time',
+		summary:
+			'Three workflows migrate one after another. In each, the system starts recording while the spreadsheet stays active; once both sets of figures match, that part of the spreadsheet becomes read-only and the next workflow begins.',
+		caption:
+			'Illustrative. While a workflow runs in parallel, the spreadsheet and system totals are compared every week. Once they match, that part of the spreadsheet is archived as read-only, and only then does the next workflow move.',
+	},
+}[locale];
+
+// The track has eight columns of time. Each workflow starts two columns after the previous one and
+// runs in parallel for two; the CSP forbids inline styles, so the placements are whole class names.
+const colStart = ['col-start-1', 'col-start-2', 'col-start-3', 'col-start-4', 'col-start-5', 'col-start-6', 'col-start-7', 'col-start-8'];
+const colEnd = ['', 'col-end-2', 'col-end-3', 'col-end-4', 'col-end-5', 'col-end-6', 'col-end-7', 'col-end-8', 'col-end-9'];
+const flows = copy.flows.map((name, index) => {
+	const start = 1 + index * 2;
+	const cut = start + 2;
+
+	return {
+		name,
+		sheet: [colStart[0], colEnd[cut - 1]],
+		archived: [colStart[cut - 1], colEnd[8]],
+		system: [colStart[start - 1], colEnd[8]],
+	};
+});
+
+// Build-up timeline in ms (see figure-sequence.ts): every spreadsheet is there first, then each
+// workflow in turn gets its system bar and, once it squares, its read-only spreadsheet.
+const rowAt = (index: number) => index * 90;
+const sheetAt = (index: number) => 200 + index * 90;
+const systemAt = (index: number) => 600 + index * 650;
+const archivedAt = (index: number) => systemAt(index) + 420;
+const legendAt = archivedAt(flows.length - 1) + 300;
+
+const bar = 'seq-draw block h-2';
+const sheetBar = 'border border-line bg-elevated';
+const systemBar = 'border border-brand-edge bg-brand';
+const archivedBar = 'border border-dashed border-field';
+const label = 'font-mono text-[0.78rem] text-muted';
+---
+
+<figure class="m-0 min-w-0 border border-line" data-excel-migration>
+	<div class={figureBar}>
+		<span>{copy.bar}</span>
+		<span>{copy.note}</span>
+	</div>
+
+	<p class="sr-only">{copy.summary}</p>
+
+	<div class="grid gap-4 p-[clamp(1rem,2.4vw,1.75rem)]" aria-hidden="true">
+		{flows.map((flow, index) => (
+			<div class="seq-rise grid items-center gap-x-4 gap-y-2 sm:grid-cols-[6.5rem_minmax(0,1fr)]" data-at={rowAt(index)}>
+				<span class="font-mono text-[0.84rem] text-ink">{flow.name}</span>
+				<div class="grid gap-1.5">
+					<div class="grid grid-cols-8">
+						<span class:list={[bar, sheetBar, flow.sheet]} data-at={sheetAt(index)}></span>
+						<span class:list={[bar, archivedBar, flow.archived]} data-at={archivedAt(index)}></span>
+					</div>
+					<div class="grid grid-cols-8">
+						<span class:list={[bar, systemBar, flow.system]} data-at={systemAt(index)}></span>
+					</div>
+				</div>
+			</div>
+		))}
+
+		<div class="grid gap-x-4 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
+			<span class="hidden sm:block"></span>
+			<div class:list={[label, 'flex items-center gap-2 border-t border-line pt-2']}>
+				{copy.time}
+				<svg class="size-3.5 text-field" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square">
+					<path d="M2 10h15M12.5 5.5 17 10l-4.5 4.5" />
+				</svg>
+			</div>
+		</div>
+
+		<ul class:list={[label, 'seq-rise flex flex-wrap gap-x-5 gap-y-1.5']} data-at={legendAt}>
+			<li class="flex items-center gap-1.5"><span class:list={['block h-2 w-4', sheetBar]}></span>{copy.sheet}</li>
+			<li class="flex items-center gap-1.5"><span class:list={['block h-2 w-4', systemBar]}></span>{copy.system}</li>
+			<li class="flex items-center gap-1.5"><span class:list={['block h-2 w-4', archivedBar]}></span>{copy.archived}</li>
+		</ul>
+	</div>
+
+	<figcaption class={figureCaption}>{copy.caption}</figcaption>
+</figure>
+
+<script>
+	import { sequenceFigure } from '../../../scripts/figure-sequence';
+
+	document.querySelectorAll<HTMLElement>('[data-excel-migration]').forEach((figure) => sequenceFigure(figure));
+</script>
+
+<style>
+	/* Hidden only while a sequence is pending, so without the script the figure is simply there. */
+	[data-sequence] [data-at]:not([data-shown]) {
+		opacity: 0;
+	}
+
+	[data-sequence] .seq-rise:not([data-shown]) {
+		transform: translate3d(0, 6px, 0);
+	}
+
+	/* Bars draw in from the left, like time passing. */
+	.seq-draw {
+		transform-origin: left;
+	}
+
+	[data-sequence] .seq-draw:not([data-shown]) {
+		transform: scaleX(0);
+	}
+
+	[data-sequence] [data-at][data-shown] {
+		transition:
+			opacity 360ms var(--ease-out-quart),
+			transform 420ms var(--ease-out-quart);
+	}
+
+	[data-sequence] .seq-draw[data-shown] {
+		transition:
+			opacity 200ms var(--ease-out-quart),
+			transform 520ms var(--ease-out-quart);
+	}
+</style>

@@ -1,0 +1,1 @@
+import{t as e}from"./figure-sequence.D3X5NyAA.js";document.querySelectorAll(`[data-excel-migration]`).forEach(t=>e(t));

@@ -19,6 +19,8 @@ const { locale } = Astro.props;
 const t = useTranslations(locale).services;
 const contactHref = `${getLocalePath(locale)}#contacto`;
 const projects = getProjects(locale);
+// A label read after a number: its first letter drops to lowercase unless the word is an acronym (REST).
+const inSentence = (label: string) => (/^.[a-zà-ÿ]/.test(label) ? label[0].toLowerCase() + label.slice(1) : label);
 const listTitleOffset = {
 	reach: 'min-[58rem]:pt-4',
 	evidence: 'min-[58rem]:pt-2',
@@ -48,6 +50,27 @@ const listTitleOffset = {
 			<FactList facts={t.hero.facts} />
 		</div>
 	</header>
+
+	<section class="page-shell border-t border-line py-section" aria-labelledby="services-problems">
+		<div class={detailRow.row}>
+			<h2 id="services-problems" class:list={[detailRow.title, listTitleOffset.reach]}>{t.problems.title}</h2>
+			<div class={detailRow.body}>
+				<dl class="border-t border-line">
+					{t.problems.items.map((item, index) => (
+						<div
+							class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5"
+							data-animate-reveal="up"
+							data-animate-reveal-delay={index * 80}
+						>
+							<dt class="w-44 shrink-0 pt-[0.15rem] font-mono text-[0.8125rem]">{item.label}</dt>
+							<dd class="min-w-0 flex-[1_1_18rem] text-pretty leading-relaxed text-muted">{item.value}</dd>
+						</div>
+					))}
+				</dl>
+				<p class:list={[detailRow.prose, 'mt-6']} data-animate-reveal="up">{t.problems.answer}</p>
+			</div>
+		</div>
+	</section>
 
 	<section class="page-shell border-t border-line py-section">
 		{t.offer.items.map((service, index) => (
@@ -115,7 +138,9 @@ const listTitleOffset = {
 			<h2 id="services-evidence" class:list={[detailRow.title, listTitleOffset.evidence]}>{t.evidence.title}</h2>
 			<ul class:list={[detailRow.body, 'border-t border-line']}>
 				{projects.map((project) => {
-					const [metric] = project.metrics;
+					// The strongest figure leads; the others back it up under the name.
+					const metric = project.metrics.find((item) => item.highlight) ?? project.metrics[0];
+					const others = project.metrics.filter((item) => item !== metric);
 
 					return (
 						<li>
@@ -123,6 +148,7 @@ const listTitleOffset = {
 								href={project.path}
 								eyebrow={`${metric.value} · ${metric.label}`}
 								title={project.name}
+								description={others.map((item) => `${item.value} ${inSentence(item.label)}`).join(' · ')}
 								projectPath={project.path}
 								class="border-b border-line"
 							/>

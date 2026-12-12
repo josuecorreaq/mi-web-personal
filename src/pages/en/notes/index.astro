@@ -2,6 +2,7 @@
 import NotesIndex from '../../../components/notes/NotesIndex.astro';
 import { getNotes, getNotesFeedPath, notesPaths } from '../../../data/notes';
 import { createNotesIndexSchema } from '../../../data/schema';
+import { getLocalePath } from '../../../i18n/config';
 import { useTranslations } from '../../../i18n/translations';
 import PageLayout from '../../../layouts/PageLayout.astro';
 
@@ -10,6 +11,9 @@ const siteUrl = new URL('/', Astro.site ?? Astro.url);
 const notes = await getNotes('en');
 const otherNotes = await getNotes('es');
 const hasOwnNotes = notes.length > 0;
+// With nothing to read in the other language, the switch goes to that language's home instead.
+const alternatePath = otherNotes.length > 0 ? notesPaths.es : getLocalePath('es');
+const languageLabel = otherNotes.length > 0 ? undefined : t.languageHome;
 const structuredData = createNotesIndexSchema({
 	locale: 'en',
 	siteUrl,
@@ -27,7 +31,8 @@ const structuredData = createNotesIndexSchema({
 	title={t.meta.title}
 	description={t.meta.description}
 	path={notesPaths.en}
-	alternatePath={notesPaths.es}
+	alternatePath={alternatePath}
+	languageLabel={languageLabel}
 	structuredData={structuredData}
 	currentSection="notas"
 	robots={hasOwnNotes ? undefined : 'noindex, follow'}

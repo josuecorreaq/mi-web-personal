@@ -74,6 +74,10 @@ npm run build
 npm run preview
 ```
 
+## Conteo de contactos
+
+En el build de producción, `src/scripts/conversion-events.ts` envía `POST /api/events` a la misma API del formulario, derivada de `PUBLIC_CONTACT_API_URL`, cuando alguien hace clic en un enlace `mailto:` (`email`) o abre el CV (`cv`). Solo manda `type` y `path` (la ruta de la página): sin cookies, IP ni identificadores. La API responde `204 No Content` y suma el clic a un contador diario por acción y página, una vez por visitante cada 24 h. Las reglas y los límites están en el README de la API.
+
 ## Formulario de contacto
 
 El formulario de contacto envía JSON al endpoint configurado en `PUBLIC_CONTACT_API_URL`.

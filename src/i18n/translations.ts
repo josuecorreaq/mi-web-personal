@@ -334,15 +334,15 @@ const translations = {
 		},
 		services: {
 			meta: {
-				title: 'Desarrollo de software a medida en Piura | Josué Correa',
+				title: 'Desarrollo de software a medida en Perú | Josué Correa',
 				description:
-					'Desarrollo de software a medida en Piura: sistemas web de gestión y APIs REST con Laravel, PHP y MySQL. Presencial en Piura o remoto en todo Perú.',
+					'Desarrollo de software a medida en Perú: sistemas web de gestión y APIs REST con Laravel, PHP y MySQL. Presencial en Piura o remoto en todo el país.',
 			},
 			label: 'Servicios',
 			teaser: 'Desarrollo de software a medida: sistemas web y APIs para empresas en Piura, en todo Perú y en el extranjero.',
 			teaserAction: 'Ver servicios',
 			hero: {
-				title: 'Desarrollo de software a medida: sistemas web y APIs',
+				title: 'Desarrollo de software a medida en Perú: sistemas web y APIs',
 				lead: 'Construyo sistemas de gestión y APIs para empresas en Piura, en todo Perú y en el extranjero.',
 				cta: 'Cuéntame tu proyecto',
 				facts: [
@@ -379,6 +379,28 @@ const translations = {
 						],
 					},
 				],
+			},
+			problems: {
+				title: '¿Te suena alguno de estos problemas?',
+				items: [
+					{
+						label: 'Excel como sistema',
+						value: 'La operación depende de hojas de cálculo que se copian, se pisan y nadie sabe cuál es la versión buena.',
+					},
+					{
+						label: 'Aprobaciones por chat',
+						value: 'Las autorizaciones llegan por WhatsApp o correo, y después no queda registro de quién aprobó qué ni cuándo.',
+					},
+					{
+						label: 'Reportes a mano',
+						value: 'Cada cierre de mes alguien arma los reportes copiando datos de varios lados: horas de trabajo y errores que nadie revisa.',
+					},
+					{
+						label: 'Sistemas sin conexión',
+						value: 'Los mismos datos se escriben dos veces en programas distintos porque no se comunican entre sí.',
+					},
+				],
+				answer: 'Un sistema a medida resuelve justo eso: un solo lugar para los datos, con permisos por rol, historial de cada operación y reportes que salen solos.',
 			},
 			useCases: {
 				title: 'Qué sistemas construyo',
@@ -419,7 +441,7 @@ const translations = {
 					{
 						title: 'Propuesta con alcance y etapas',
 						description:
-							'Te envío qué se construye, en qué etapas y cuánto cuesta. Sin precios genéricos: la cotización sale del alcance.',
+							'Te envío qué se construye, en qué etapas y cuánto cuesta. La cotización sale del alcance del proyecto a desarrollar.',
 					},
 					{
 						title: 'Construcción por entregas',
@@ -527,7 +549,7 @@ const translations = {
 		},
 		notes: {
 			meta: {
-				title: 'Notas técnicas sobre Laravel, APIs y arquitectura | Josué Correa',
+				title: 'Notas técnicas: Laravel, APIs y arquitectura | Josué Correa',
 				description:
 					'Notas de backend escritas desde proyectos reales: tests de contrato, arquitectura modular, APIs REST y Laravel, con el código y las decisiones detrás.',
 			},
@@ -1043,7 +1065,7 @@ const translations = {
 		},
 		services: {
 			meta: {
-				title: 'Custom Software Development, Peru (Remote) | Josue Correa',
+				title: 'Custom Software Development in Peru | Josue Correa',
 				description:
 					'Custom software development: web management systems and REST APIs built with Laravel, PHP and MySQL for businesses in Peru and abroad. Remote, UTC−5.',
 			},
@@ -1051,7 +1073,7 @@ const translations = {
 			teaser: 'Custom software development: web systems and APIs for businesses in Piura, across Peru and abroad.',
 			teaserAction: 'See services',
 			hero: {
-				title: 'Custom software development: web systems and APIs',
+				title: 'Custom software development in Peru: web systems and APIs',
 				lead: 'I build management systems and APIs for businesses in Piura, across Peru and abroad.',
 				cta: 'Tell me about your project',
 				facts: [
@@ -1088,6 +1110,28 @@ const translations = {
 						],
 					},
 				],
+			},
+			problems: {
+				title: 'Does any of this sound familiar?',
+				items: [
+					{
+						label: 'Excel as the system',
+						value: 'Operations run on spreadsheets that get copied and overwritten, and nobody knows which version is the right one.',
+					},
+					{
+						label: 'Approvals over chat',
+						value: 'Sign-offs arrive by WhatsApp or email, and afterwards there is no record of who approved what, or when.',
+					},
+					{
+						label: 'Hand-built reports',
+						value: 'Every month-end someone assembles reports by copying data from several places: hours of work and errors nobody checks.',
+					},
+					{
+						label: 'Disconnected systems',
+						value: 'The same data is typed twice into different programs because they do not talk to each other.',
+					},
+				],
+				answer: 'A custom system solves exactly that: one place for the data, with role-based permissions, a history of every operation and reports that build themselves.',
 			},
 			useCases: {
 				title: 'What I build',
@@ -1128,7 +1172,7 @@ const translations = {
 					{
 						title: 'Proposal with scope and stages',
 						description:
-							'I send you what will be built, in which stages and at what cost. No generic prices: the quote comes from the scope.',
+							'I send you what will be built, in which stages and at what cost. The quote comes from the scope of the project to be built.',
 					},
 					{
 						title: 'Built in deliveries',
@@ -1235,7 +1279,7 @@ const translations = {
 		},
 		notes: {
 			meta: {
-				title: 'Technical notes on Laravel, APIs and architecture | Josue Correa',
+				title: 'Technical notes on Laravel and APIs | Josue Correa',
 				description:
 					'Backend notes drawn from real projects: contract tests, modular architecture, REST APIs and Laravel, with the code and the decisions behind them.',
 			},

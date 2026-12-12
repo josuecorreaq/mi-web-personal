@@ -1,0 +1,172 @@
+---
+title: 'Migrar de Excel a un sistema web sin parar la operación'
+description: Cuándo una hoja de cálculo deja de alcanzar, cómo convertir sus reglas implícitas en validaciones y cómo migrar los datos por etapas sin detener el trabajo diario.
+datePublished: 2026-12-11
+translationKey: excel-to-web-system
+tags:
+  - Laravel
+  - Sistemas a medida
+  - Migración de datos
+  - Procesos
+project: financial-disbursement-management
+---
+
+import ExcelMigrationFigure from '../../../components/notes/figures/ExcelMigrationFigure.astro';
+
+Casi todos los sistemas que me piden construir empiezan igual, con una hoja de cálculo que alguna vez funcionó muy bien. Alguien la armó, le agregó columnas, fórmulas y macros, y durante un tiempo fue suficiente. Después el negocio creció y la hoja empezó a cobrar su precio.
+
+En el [Sistema de Gestión de Desembolsos Financieros](/proyectos/sistema-gestion-desembolsos/), los créditos, las cuotas y los pagos vivían en Excel. Al pasar ese flujo a un sistema web, los pasos manuales para validar un pago se redujeron a la mitad, medidos contra el proceso anterior.
+
+Esta nota cuenta cómo fue esa migración, cómo hacerla sin detener el trabajo diario y también cuándo no conviene hacerla.
+
+## Cómo era trabajar con la hoja
+
+Cuando un archivo llegaba a unos 3000 registros, Excel se volvía demasiado lento. Había que configurar macros para que siguiera respondiendo y, al final, crear otro archivo para continuar. Así se fueron acumulando versiones, y cada una había que verificarla registro por registro.
+
+Todo dependía además de una computadora. Si se malograba, la información de ese archivo podía perderse. Y nadie sabía quién había creado un registro, quién lo había modificado o quién lo había visto.
+
+Con el sistema, esos problemas desaparecieron. Los datos están en un servidor y no en un equipo, no hay que partir nada en archivos nuevos, cada operación queda registrada con su responsable y los reportes que antes tomaban horas salen en segundos.
+
+## Cuándo Excel deja de alcanzar
+
+Excel no es el problema. Es una herramienta excelente para calcular y explorar datos. El problema aparece cuando se usa como sistema, como el lugar donde vive la verdad del negocio y donde varias personas registran operaciones. Estas señales lo delatan.
+
+- **El archivo se vuelve lento** y hay que partirlo en varios para seguir trabajando.
+- **Hay varias versiones** del mismo archivo y alguien tiene que cuadrarlas a mano.
+- **Nadie sabe quién cambió qué**, ni cuándo, ni por qué.
+- **Las reglas viven en la cabeza de una persona.** Que un pago no se acepte en una cuota ya pagada no está escrito en ningún lado, lo sabe quien revisa.
+- **Los reportes se arman en vez de generarse.** Cada cierre de mes alguien copia datos de varias hojas y los cuadra.
+
+## Cuándo no conviene migrar
+
+Un sistema a medida cuesta dinero y tiempo, y no siempre se justifica.
+
+- **Si una sola persona usa la hoja**, el riesgo de versiones y permisos casi no existe.
+- **Si el proceso todavía cambia cada semana**, conviene estabilizarlo antes. Un sistema fija reglas, y si las reglas no están claras, lo que se fija es la confusión.
+- **Si un software ya hecho cubre el proceso**, suele ser más barato empezar por ahí. Lo a medida conviene cuando tus reglas no encajan en ese software o cuando necesitas conectar varios sistemas.
+
+## Primero el proceso, después el código
+
+El error más común es mirar la hoja y copiar sus columnas como tablas. La hoja muestra el resultado del proceso, no el proceso. Antes de diseñar nada, conviene responder cuatro preguntas para cada flujo.
+
+1. **¿Quién registra qué?** Cada columna tiene un dueño, aunque nadie lo haya dicho.
+2. **¿Qué pasa antes de que una fila sea válida?** Esas son las reglas de negocio.
+3. **¿Quién aprueba y en qué orden?** Ese es el flujo de estados.
+4. **¿Qué reportes salen de aquí?** Esos definen qué datos hay que guardar y con qué detalle.
+
+Las respuestas casi nunca están en la hoja. Están en las personas que la usan, y la mejor forma de obtenerlas es sentarse con ellas mientras trabajan.
+
+## Lo que la hoja no permitía
+
+A veces el problema no es una regla que falta, sino una que sobra. En la hoja no se podían registrar pagos parciales a una misma cuota. Si un cliente adelantaba una parte, el dinero se guardaba aparte hasta completar la cuota, y recién entonces se anotaba el pago. Durante días, ese dinero existía en caja pero no en los registros.
+
+El sistema acepta pagos parciales. Cada abono descuenta el saldo de la cuota en el momento en que llega, y lo único que rechaza es un pago mayor a lo que se debe o uno sobre una cuota ya cancelada. Esta es una versión simplificada de esa validación en Laravel.
+
+```php
+final class RegistrarPagoRequest extends FormRequest
+{
+    public function rules(): array
+    {
+        return [
+            'cuota_id' => ['required', 'exists:cuotas,id'],
+            'monto' => ['required', 'decimal:0,2', 'gt:0'],
+            'fecha_pago' => ['required', 'date', 'before_or_equal:today'],
+        ];
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator) {
+                $cuota = Cuota::find($this->input('cuota_id'));
+
+                if ($cuota?->estaPagada()) {
+                    $validator->errors()->add('cuota_id', 'La cuota ya está pagada.');
+                } elseif ($cuota && $this->input('monto') > $cuota->saldo()) {
+                    $validator->errors()->add('monto', 'El monto supera el saldo de la cuota.');
+                }
+            },
+        ];
+    }
+}
+```
+
+Un monto menor al saldo pasa sin problema. La regla ya no obliga a esperar a que el cliente complete la cuota, y además queda escrita, se puede leer y un test puede comprobar que sigue funcionando cuando el sistema cambie.
+
+## Los céntimos que no cuadraban
+
+El otro problema aparecía al crear el cronograma. Al dividir un monto entre varias cuotas, el resultado casi nunca es exacto, y la suma de las cuotas redondeadas no siempre coincidía con el total del crédito. La diferencia era de céntimos, pero en un sistema financiero un céntimo que no cuadra obliga a revisar todo.
+
+La solución es no trabajar con decimales sino con céntimos enteros, y decidir de forma explícita adónde va lo que sobra. En el sistema, esos céntimos van a la última cuota.
+
+```php
+function repartirEnCuotas(int $totalCentimos, int $cuotas): array
+{
+    $base = intdiv($totalCentimos, $cuotas);
+    $cronograma = array_fill(0, $cuotas, $base);
+
+    // Los céntimos que sobran del reparto se suman a la última cuota.
+    $cronograma[$cuotas - 1] += $totalCentimos - $base * $cuotas;
+
+    return $cronograma;
+}
+
+// 1000,00 en 3 cuotas: 333,33 + 333,33 + 333,34 = 1000,00
+repartirEnCuotas(100000, 3); // [33333, 33333, 33334]
+```
+
+La suma de las cuotas siempre es igual al total, por construcción. Y como la regla es una función, un test puede probarla con cualquier monto y cualquier número de cuotas.
+
+## Migrar los datos sin adivinar
+
+El histórico de la hoja también tiene que entrar al sistema, y ahí aparecen las sorpresas. Fechas escritas como texto, montos con símbolos de moneda, filas duplicadas, clientes escritos de tres formas distintas.
+
+La regla que sigo es que **el importador nunca adivina**. Cada fila pasa por las mismas validaciones que un registro nuevo. Las que no pasan no se corrigen en silencio, sino que se rechazan con su motivo en un reporte que revisa alguien del negocio.
+
+```php
+foreach ($filas as $numero => $fila) {
+    $validacion = Validator::make($fila, $reglas);
+
+    if ($validacion->fails()) {
+        $rechazadas[] = ['fila' => $numero, 'motivos' => $validacion->errors()->all()];
+        continue;
+    }
+
+    Pago::create($validacion->validated());
+}
+```
+
+Después de importar viene el paso que da confianza, que es cuadrar los totales. La suma de pagos por mes en el sistema tiene que coincidir con la de la hoja, descontando las filas rechazadas. Si no cuadra, la migración no terminó. Ese control también se puede escribir como test, para repetirlo cada vez que se vuelva a importar.
+
+## Convivir antes de reemplazar
+
+Apagar Excel un lunes y encender el sistema el mismo día es la forma más segura de que todo salga mal. La migración funciona mejor por etapas, un flujo a la vez.
+
+1. **Un flujo, en paralelo.** El sistema registra un flujo, por ejemplo los pagos, mientras la hoja sigue como respaldo durante un periodo acordado.
+2. **Comparar.** Al final de cada semana, los totales del sistema y de la hoja tienen que coincidir. Cada diferencia es un error del sistema, de la hoja o una regla que nadie había contado.
+3. **Cortar.** Cuando las cifras coinciden y el equipo confía en el sistema, esa parte de la hoja se archiva en solo lectura. No se borra, queda como histórico.
+4. **Siguiente flujo.** Recién entonces se migra el siguiente.
+
+<ExcelMigrationFigure />
+
+Trabajar así tiene otra ventaja. Cada etapa entrega algo que se usa de verdad, y el equipo empieza a ganar tiempo desde la primera entrega y no al final del proyecto.
+
+## Lo que cambia desde el primer día
+
+Cuando un flujo pasa al sistema, cambian tres cosas que ninguna hoja de cálculo da bien.
+
+- **Permisos por rol.** Quien registra no aprueba, y quien aprueba no puede modificar lo que ya se aprobó. Cada persona ve y hace solo lo que le corresponde.
+- **Historial.** Cada operación queda guardada con fecha y responsable, y la pregunta de quién cambió algo por fin tiene respuesta.
+- **Reportes desde los datos.** Los reportes salen de los registros del sistema y no de hojas paralelas. En el sistema de desembolsos, los reportes financieros se generan en segundos.
+
+## Antes de empezar
+
+Si estás pensando en dejar Excel, estas preguntas ayudan a saber si es el momento.
+
+- ¿Cuántas personas registran datos en la hoja?
+- ¿Cuántas versiones o copias del archivo existen hoy?
+- ¿Puedes saber quién cambió un dato y cuándo?
+- ¿Qué pasaría si se malogra la computadora donde está el archivo?
+- ¿Cuántas horas al mes se van en cuadrar y armar reportes?
+
+Si varias respuestas te incomodan, la hoja ya dejó de ser una herramienta y se volvió el sistema. El detalle de cómo quedó el flujo de desembolsos, con sus 147 endpoints y 21 suites de pruebas, está en el [caso de estudio](/proyectos/sistema-gestion-desembolsos/).

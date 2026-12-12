@@ -1,0 +1,144 @@
+---
+title: 'Laravel modular monolith with nine domains and 110 tests'
+description: How I moved a Laravel backend organized by technical layers into a modular monolith of nine domains, and how 110 tests keep its boundaries from blurring.
+datePublished: 2026-12-11
+translationKey: modular-monolith
+tags:
+  - Laravel
+  - Architecture
+  - Modular monolith
+  - PHPUnit
+project: credit-management-platform
+---
+
+import ModularMonolithFigure from '../../../components/notes/figures/ModularMonolithFigure.astro';
+
+The [End-to-End Credit Management Platform](/en/projects/credit-management-platform/) started as a Laravel monolith organized by technical type. It had 45 models in `app/Models`, 83 files in `Services`, 22 in `Utilities` and 14 in `Filters`. The rules of each workflow were spread across those folders, the Form Requests and the controllers, and any change touched code that belonged to no domain.
+
+In just over five weeks, that code moved into nine modules, one per business domain. Today those four folders no longer exist.
+
+<ModularMonolithFigure locale="en" />
+
+## Why a modular monolith
+
+The problem was organization, not scale. That is why I ruled out the two most common ways out.
+
+- **Microservices.** They separate physically and scale each piece on its own, but they demand independent deployments, networking, remote contracts and distributed failure handling. The system needed none of that.
+- **Strict hexagonal architecture.** It draws very explicit boundaries, but it adds interfaces and repositories that only ever have one possible implementation, Eloquent.
+
+The modular monolith keeps what is useful from both. Clear domain boundaries, a single deployment and Eloquent where it belongs.
+
+## Modules by domain, not by layer
+
+Each module is a business domain and repeats the same four layers.
+
+```text
+app/Modules/<Domain>/
+  Domain/          pure business rules
+  Application/     use cases, Actions and Queries
+  Infrastructure/  Eloquent, queries, adapters
+  Http/            controllers and form requests
+```
+
+Today the code respects the direction of dependencies.
+
+- `Domain` imports no other layer, nor HTTP, the `DB` facade, `Auth` or Eloquent. From the framework it only takes utilities such as `Collection`.
+- `Application` never imports `Http`.
+- `Http` does not persist data or import `Infrastructure`, apart from a few listed exceptions.
+
+Not everything is closed. `Infrastructure` still imports `Application` in nine places, which are still to be reviewed.
+
+What two or more modules share lives in `Shared`. It has two rules, and neither holds one hundred percent.
+
+- **`Shared` depends on no module.** The exception is the authorization helpers, which need the authenticated user. Those imports appear in an allow list inside a test.
+- **Nothing goes into `Shared` if only one module uses it.** Of its 19 classes, 16 follow the rule. The other three are used by a single module and are candidates to move back into it.
+
+Each domain owns its data. A module may own a master record that another module uses to evaluate something. The second module does not touch that master record. It keeps its own copy of the values it used, and when it needs to leave a trace on the master record it asks for it through a public Action of the owner.
+
+## How modules talk to each other
+
+A module should not reach into another module's internal classes or tables. It should consume what the other module publishes in its Application layer. In the current code, almost four out of five imports between modules point to that layer, mostly Queries, followed by DTOs, Actions and contracts.
+
+The rest are known exceptions. The main one is the authenticated user, a model that travels through every module without any of them querying it directly. The others are a few route bindings and Eloquent relationships left over from the transition. None of them is on its own, because the same tests that guard the boundaries keep them in check.
+
+## Boundaries that do not rely on discipline
+
+The rules above can be broken by accident in any PR. That is why **110 architecture tests** watch over them. They read the source code and fail when a boundary is crossed.
+
+- **Dependencies between modules.** The three modules of the credit workflow cannot import another owner's infrastructure or form cycles among themselves. For the rest, a test pins the exact inventory of dependencies, 28 edges. Any new dependency makes it fail and forces a deliberate decision.
+- **Tables.** A raw query such as `DB::table('payments')` imports no class, so it slips past any guard that reads imports. Another test builds the map from table to owner with each model's `getTable()`, and fails if a module runs a raw query on a table it does not own. Its exception list is empty, and a test requires it to stay that way.
+- **Http layer.** A controller coordinates the request, the use case and the response. It does not persist data and does not use `app()` as a service locator. The main exception is route model binding, because Laravel needs the model type in the signature. But the type gives identity, not access. The controller may read `$model->id`, not call `::query()` or `->save()`.
+- **Application layer.** Collaborators arrive through the constructor and are not created with `new` inside a method, so they can be swapped in tests.
+
+The dependency inventory is the simplest guard to understand. This is a simplified version.
+
+```php
+public function test_the_dependency_inventory_does_not_change(): void
+{
+    $edges = [];
+
+    foreach ($this->filesByModule() as $module => $files) {
+        foreach ($files as $file) {
+            foreach ($this->importedModules($file) as $imported) {
+                if ($imported !== $module) {
+                    $edges["{$module} -> {$imported}"] = true;
+                }
+            }
+        }
+    }
+
+    $edges = array_keys($edges);
+    sort($edges);
+
+    $this->assertSame([
+        'ModuleA -> ModuleB',
+        'ModuleA -> ModuleC',
+        // ... one edge per line, 28 in total
+    ], $edges);
+}
+```
+
+## Each guard arrived with its move
+
+The guards were not all written up front. Each one arrived right after the move it protects.
+
+1. When `Services`, `Utilities` and `Filters` were emptied into the modules, the Http layer guard came in, so that logic would not drift back into the controllers.
+2. When the Eloquent models left `app/Models` for their owning module, the model ownership guard and the dependency inventory came in.
+3. The next day the table guard came in. The other guards read imports, and a raw query imports no class, so it slipped past all three.
+
+The frontend noticed none of those moves. The [route contract test](/en/notes/laravel-route-contract/) made sure of that, by pinning the method, URI, controller and middleware of every route.
+
+## The graph is not perfect, and the test says so
+
+It would be convenient to say that the dependency graph between modules has no cycles. That is not true, and the test does not claim it. Only the credit workflow is acyclic. Among the others there are couplings left from the transition, such as two cross-cutting modules that point at each other through the user's relationships.
+
+One cycle was accepted on purpose. An operation that belongs to one module needs to read the result of two others, and those two already depend on the first. Inverting the dependency with contracts meant duplicating the other two modules' DTOs in the first one. Since the dependency only reaches the Application layer, the cycle stayed, with the reasoning written in the test itself.
+
+## A broken guard also passes
+
+A detector that stops detecting does not fail. It stays green and empty, exactly like code with no violations. That is why the important guards have a second test that feeds them known examples and checks that they find them.
+
+```php
+public function test_the_detector_recognizes_raw_queries(): void
+{
+    $source = <<<'PHP'
+    DB::table('payments')->get();
+    DB::connection('mysql')->table('invoices')->first();
+    PHP;
+
+    $tables = $this->referencedTables($source);
+
+    $this->assertContains('payments', $tables);
+    $this->assertContains('invoices', $tables);
+}
+```
+
+The same idea applies to exception lists. An entry that outlives the change that justified it stops protecting and starts hiding things. That is why a test requires every exception to still contain the pattern it excuses.
+
+## What it costs
+
+The guards have a price. Every new dependency between modules means editing the inventory, and that friction is intentional. It turns a casual import into a decision visible in the diff. The 110 tests also have to be maintained when the code changes for legitimate reasons.
+
+And the work is not finished. The couplings from the transition remain, along with the nine imports from `Infrastructure` into `Application` and the three `Shared` classes used by a single module. None of them is hidden. Each one appears in a test or in this note.
+
+The rest of the platform, with its three access scopes and its layered architecture, is in the [case study](/en/projects/credit-management-platform/).

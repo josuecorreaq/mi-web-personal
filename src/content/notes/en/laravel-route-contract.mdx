@@ -1,0 +1,116 @@
+---
+title: 'A Laravel route contract that keeps the frontend working'
+description: How I froze the 152 routes of a Laravel API in a test that pins method, URI, controller and middleware, so modules could move without breaking the frontend.
+datePublished: 2026-12-11
+translationKey: route-contract-test
+tags:
+  - Laravel
+  - PHPUnit
+  - REST APIs
+  - Architecture
+project: credit-management-platform
+---
+
+import RouteContractFailureFigure from '../../../components/notes/figures/RouteContractFailureFigure.astro';
+
+On the [End-to-End Credit Management Platform](/en/projects/credit-management-platform/) I migrated, in phases, a monolith organized by technical layers into a modular monolith. Each domain moved, module by module, into the Http, Application, Domain and Infrastructure layers. Moving a controller into its module changes its namespace and the line that registers it in `routes/api.php`. The React frontend knows nothing about that. It only knows the routes.
+
+The risk in a migration like this is not that something stops compiling. It is that a route changes silently. A different verb, a renamed parameter or, worst of all, a permission middleware lost along the way while that line is rewritten.
+
+## What the contract pins
+
+The contract test freezes **all 152 routes** of the API. For each one it pins four things.
+
+- **Method and URI.** This is what the frontend calls. If they change, the frontend breaks.
+- **Controller and action.** Where the request lands. Moving it to another controller has to be a decision, not a side effect of reorganizing folders.
+- **The middleware that protects the route.** The JWT session, the permission for the action and the rate limits. The rest of the middleware, such as the `api` group, stays out of the contract.
+
+The middleware is the part that matters most, because almost nothing else watches it. Many feature tests disable the session and the permissions to test only the endpoint's behavior. If a migration leaves a route without `permiso:proceso.editar`, those tests stay green and the route is open to anyone with a session.
+
+## What it looks like
+
+Each row of the contract is a route, and a single test walks through all of them. This is a simplified version of the real test.
+
+```php
+// Simplified version; route and permission names are illustrative.
+final class RouteContractTest extends TestCase
+{
+    /** [method, URI, controller@action, middleware that protects the route] */
+    private static function contract(): array
+    {
+        return [
+            ['GET', 'api/v1/proceso-negocio',
+                ProcesoNegocioController::class.'@index',
+                ['jwt', 'permiso:proceso.listar']],
+
+            ['PATCH', 'api/v1/proceso-negocio/{id}',
+                ProcesoNegocioController::class.'@update',
+                ['jwt', 'permiso:proceso.editar']],
+        ];
+    }
+
+    public function test_routes_keep_their_contract(): void
+    {
+        $failures = [];
+
+        foreach (self::contract() as [$method, $uri, $action, $middleware]) {
+            $route = $this->findRoute($method, $uri);
+
+            if ($route === null) {
+                $failures[] = "Missing route {$method} {$uri}";
+                continue;
+            }
+
+            if (ltrim($route->getActionName(), '\\') !== $action) {
+                $failures[] = "{$method} {$uri}: controller changed";
+            }
+
+            if ($this->contractMiddleware($route) !== $middleware) {
+                $failures[] = "{$method} {$uri}: middleware changed";
+            }
+        }
+
+        $this->assertSame([], $failures, implode("\n", $failures));
+    }
+
+    // Only the middleware that protects the route goes into the contract.
+    private function contractMiddleware(Route $route): array
+    {
+        return array_values(array_filter(
+            $route->gatherMiddleware(),
+            fn (string $middleware) => $middleware === 'jwt'
+                || str_starts_with($middleware, 'permiso:')
+                || str_starts_with($middleware, 'throttle:'),
+        ));
+    }
+}
+```
+
+`findRoute` looks up the route with that method and URI in `Route::getRoutes()`. Two design decisions stand out.
+
+- **Failures accumulate.** If a migration breaks five routes, a single run shows all five instead of stopping at the first one.
+- **Middleware is filtered before comparing.** `gatherMiddleware()` also returns group middleware. If the contract included it, any tweak to that group would break every row without any route having really changed.
+
+This is how it fails when a migration loses a permission.
+
+<RouteContractFailureFigure locale="en" />
+
+## A safety net for routes outside the contract
+
+The contract pins routes one by one, so a new route is not covered until someone adds its row. It happened to me. Nine settings routes arrived after the contract and stayed out of it until I added them. They were not unprotected in the meantime, because the same file has a general rule. It walks through every registered route and fails if any route under `/api/v1` does not require the JWT session, except the public ones for login, session refresh, password recovery and logout. Another rule fails if a business route appears outside `/api/v1`.
+
+The general rule does not know which permission belongs to each route. It only requires a session. That is why the two complement each other. The rule covers any route from the day it appears, and the contract pins its permissions once its row is added.
+
+## What it catches and what it does not
+
+It catches changes to the shape of the API. A renamed URI, a different verb, a controller that moved by accident and, above all, a middleware that got lost.
+
+It does not check what each endpoint returns or the business rules. The feature tests cover that. The boundaries between modules are watched by another **110 architecture tests**, which fail if an undeclared dependency between modules appears or if a raw query touches tables owned by someone else.
+
+## When it gets updated
+
+Changing a row of the contract is allowed, but it has to be on purpose. Every migration PR goes through a checklist that starts there, with the same public routes, the same middleware and the same permissions.
+
+A real example. When the frontend started showing the user's session on `/inicio`, the API stopped exposing `/me`. The same commit renamed both routes in `routes/api.php`, the controller method and the two contract rows. The change was visible in the diff, in a single place. If the contract changes while the frontend does not, something broke.
+
+The rest of the platform's architecture, which today has thirteen domains and three access scopes, is in the [case study](/en/projects/credit-management-platform/).

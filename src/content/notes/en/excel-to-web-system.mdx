@@ -1,0 +1,172 @@
+---
+title: 'Moving from Excel to a web system without stopping work'
+description: When a spreadsheet stops being enough, how to turn its implicit rules into validations, and how to migrate the data in stages without halting daily work.
+datePublished: 2026-12-11
+translationKey: excel-to-web-system
+tags:
+  - Laravel
+  - Custom software
+  - Data migration
+  - Processes
+project: financial-disbursement-management
+---
+
+import ExcelMigrationFigure from '../../../components/notes/figures/ExcelMigrationFigure.astro';
+
+Almost every system I am asked to build starts the same way, with a spreadsheet that once worked very well. Someone built it, added columns, formulas and macros, and for a while it was enough. Then the business grew and the spreadsheet started to charge its price.
+
+In the [Financial Disbursement Management System](/en/projects/disbursement-management-system/), loans, installments and payments lived in Excel. Once that workflow moved to a web system, the manual steps needed to validate a payment were cut in half, measured against the previous process.
+
+This note covers how that migration went, how to do one without halting daily work, and also when it is not worth doing.
+
+## What working with the spreadsheet was like
+
+When a file reached about 3,000 records, Excel became too slow. Macros had to be set up to keep it responsive and, in the end, a new file had to be created to carry on. Versions piled up that way, and each one had to be checked record by record.
+
+Everything also depended on a single computer. If it broke down, the information in that file could be lost. And nobody knew who had created a record, who had changed it or who had looked at it.
+
+With the system, those problems went away. The data lives on a server instead of a single machine, nothing has to be split into new files, every operation is recorded with the person responsible, and reports that used to take hours come out in seconds.
+
+## When Excel stops being enough
+
+Excel is not the problem. It is an excellent tool for calculating and exploring data. The problem appears when it is used as a system, as the place where the business's truth lives and where several people record operations. These signs give it away.
+
+- **The file gets slow** and has to be split into several to keep working.
+- **There are several versions** of the same file and someone has to reconcile them by hand.
+- **Nobody knows who changed what**, or when, or why.
+- **The rules live in one person's head.** That a payment cannot go on an installment already paid is not written anywhere. The person who checks just knows.
+- **Reports are assembled instead of generated.** At every month-end someone copies data from several sheets and makes it add up.
+
+## When migrating is not worth it
+
+A custom system costs money and time, and it is not always justified.
+
+- **If only one person uses the spreadsheet**, the risk around versions and permissions barely exists.
+- **If the process still changes every week**, it is better to settle it first. A system locks rules in place, and if the rules are not clear, what gets locked in is the confusion.
+- **If off-the-shelf software covers the process**, starting there is usually cheaper. Custom software makes sense when your rules do not fit that software or when you need to connect several systems.
+
+## The process first, then the code
+
+The most common mistake is to look at the spreadsheet and copy its columns as tables. The spreadsheet shows the result of the process, not the process. Before designing anything, it helps to answer four questions for each workflow.
+
+1. **Who records what?** Every column has an owner, even if nobody ever said so.
+2. **What has to happen before a row is valid?** Those are the business rules.
+3. **Who approves, and in what order?** That is the state flow.
+4. **Which reports come out of it?** Those define which data has to be stored and in how much detail.
+
+The answers are almost never in the spreadsheet. They are in the people who use it, and the best way to get them is to sit with them while they work.
+
+## What the spreadsheet did not allow
+
+Sometimes the problem is not a missing rule but an extra one. The spreadsheet did not allow partial payments on the same installment. If a client paid part of it in advance, the money was kept aside until the installment was complete, and only then was the payment recorded. For days, that money existed in the cash box but not in the records.
+
+The system accepts partial payments. Each one reduces the installment's balance the moment it arrives, and the only thing it rejects is a payment larger than what is owed or one on an installment already settled. This is a simplified version of that validation in Laravel.
+
+```php
+final class RecordPaymentRequest extends FormRequest
+{
+    public function rules(): array
+    {
+        return [
+            'installment_id' => ['required', 'exists:installments,id'],
+            'amount' => ['required', 'decimal:0,2', 'gt:0'],
+            'paid_on' => ['required', 'date', 'before_or_equal:today'],
+        ];
+    }
+
+    public function after(): array
+    {
+        return [
+            function (Validator $validator) {
+                $installment = Installment::find($this->input('installment_id'));
+
+                if ($installment?->isPaid()) {
+                    $validator->errors()->add('installment_id', 'The installment is already paid.');
+                } elseif ($installment && $this->input('amount') > $installment->balance()) {
+                    $validator->errors()->add('amount', 'The amount exceeds the installment balance.');
+                }
+            },
+        ];
+    }
+}
+```
+
+An amount below the balance goes through without trouble. The rule no longer forces anyone to wait for the client to complete the installment, and it is now written down, readable, and a test can check that it keeps working when the system changes.
+
+## The cents that did not add up
+
+The other problem showed up when the payment schedule was created. Dividing an amount across several installments is almost never exact, and the sum of the rounded installments did not always match the loan total. The difference was a few cents, but in a financial system a cent that does not add up means reviewing everything.
+
+The fix is to work in whole cents instead of decimals, and to decide explicitly where the remainder goes. In the system, those cents go to the last installment.
+
+```php
+function splitIntoInstallments(int $totalCents, int $installments): array
+{
+    $base = intdiv($totalCents, $installments);
+    $schedule = array_fill(0, $installments, $base);
+
+    // The cents left over from the split are added to the last installment.
+    $schedule[$installments - 1] += $totalCents - $base * $installments;
+
+    return $schedule;
+}
+
+// 1,000.00 in 3 installments = 333.33 + 333.33 + 333.34
+splitIntoInstallments(100000, 3); // [33333, 33333, 33334]
+```
+
+The installments always add up to the total, by construction. And since the rule is a function, a test can try it with any amount and any number of installments.
+
+## Migrating the data without guessing
+
+The spreadsheet's history also has to come into the system, and that is where the surprises appear. Dates typed as text, amounts with currency symbols, duplicated rows, clients written three different ways.
+
+The rule I follow is that **the importer never guesses**. Every row goes through the same validations as a new record. Rows that fail are not fixed silently. They are rejected with their reason, in a report that someone from the business reviews.
+
+```php
+foreach ($rows as $number => $row) {
+    $validation = Validator::make($row, $rules);
+
+    if ($validation->fails()) {
+        $rejected[] = ['row' => $number, 'reasons' => $validation->errors()->all()];
+        continue;
+    }
+
+    Payment::create($validation->validated());
+}
+```
+
+After the import comes the step that builds trust, which is reconciling the totals. The sum of payments per month in the system has to match the spreadsheet's, minus the rejected rows. If it does not match, the migration is not finished. That check can also be written as a test, to repeat it every time the data is imported again.
+
+## Run side by side before replacing
+
+Switching Excel off on a Monday and turning the system on the same day is the surest way for everything to go wrong. The migration works better in stages, one workflow at a time.
+
+1. **One workflow, in parallel.** The system records one workflow, payments for example, while the spreadsheet stays as a backup for an agreed period.
+2. **Compare.** At the end of each week, the totals in the system and in the spreadsheet have to match. Every difference is an error in the system, an error in the spreadsheet or a rule nobody had mentioned.
+3. **Cut over.** Once the figures match and the team trusts the system, that part of the spreadsheet is archived as read-only. It is not deleted. It stays as history.
+4. **Next workflow.** Only then does the next one move.
+
+<ExcelMigrationFigure locale="en" />
+
+Working this way has another advantage. Every stage delivers something that is really used, and the team starts saving time from the first delivery rather than at the end of the project.
+
+## What changes from day one
+
+When a workflow moves into the system, three things change that no spreadsheet handles well.
+
+- **Role-based permissions.** Whoever records does not approve, and whoever approves cannot change what has already been approved. Each person sees and does only what is theirs to do.
+- **History.** Every operation is saved with a date and the person responsible, and the question of who changed something finally has an answer.
+- **Reports from the data.** Reports come from the system's records, not from parallel spreadsheets. In the disbursement system, financial reports are generated in seconds.
+
+## Before you start
+
+If you are thinking about leaving Excel behind, these questions help tell whether it is time.
+
+- How many people record data in the spreadsheet?
+- How many versions or copies of the file exist today?
+- Can you tell who changed a value, and when?
+- What would happen if the computer holding the file broke down?
+- How many hours a month go into reconciling and assembling reports?
+
+If several answers make you uncomfortable, the spreadsheet has stopped being a tool and has become the system. The details of how the disbursement workflow turned out, with its 147 endpoints and 21 test suites, are in the [case study](/en/projects/disbursement-management-system/).
