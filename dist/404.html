@@ -134,4 +134,4 @@
 const englishTitle = "Page not found | Josue Correa";
 
 		document.title = document.documentElement.dataset.errorLocale === 'en' ? englishTitle : spanishTitle;
-	})();</script></body></html>
+	})();</script><script type="module">var e=new URL(`events`,`https://api.josuecorreaq.com/api/contact`).href,t=t=>{e&&fetch(e,{method:`POST`,mode:`cors`,credentials:`omit`,keepalive:!0,headers:{"Content-Type":`application/json`,Accept:`application/json`},body:JSON.stringify({type:t,path:window.location.pathname})}).catch(()=>{})},n=e=>{if(e.closest(`a[href^="mailto:"]`))return`email`;if(e.closest(`[data-cv-open]`))return`cv`};document.addEventListener(`click`,e=>{let r=e.target instanceof Element?n(e.target):void 0;r&&t(r)});</script></body></html>
