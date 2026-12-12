@@ -69,7 +69,12 @@
 	</url>
 	<url>
 		<loc>https://josuecorreaq.com/notas/</loc>
-		<lastmod>2026-10-14</lastmod>
+		<lastmod>2026-12-11</lastmod>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://josuecorreaq.com/notas/migrar-de-excel-a-sistema-web/</loc>
+		<lastmod>2026-12-11</lastmod>
 		<priority>0.7</priority>
 	</url>
 	<url>

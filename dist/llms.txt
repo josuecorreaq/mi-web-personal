@@ -47,6 +47,7 @@
 ## Technical notes
 
 - [Notas](https://josuecorreaq.com/notas/): technical notes drawn from the case studies above.
+- [Migrar de Excel a un sistema web sin parar la operación](https://josuecorreaq.com/notas/migrar-de-excel-a-sistema-web/): Cuándo una hoja de cálculo deja de alcanzar, cómo convertir sus reglas implícitas en validaciones y cómo migrar los datos por etapas sin detener el trabajo diario.
 - [Contrato de rutas en Laravel: migrar sin romper el frontend](https://josuecorreaq.com/notas/contrato-de-rutas-laravel/): Cómo congelé las 152 rutas de una API Laravel en un test que fija método, URI, controlador y middleware, para migrar módulos sin romper el frontend.
 - [Monolito modular en Laravel: nueve dominios, 110 tests](https://josuecorreaq.com/notas/monolito-modular-laravel/): Cómo pasé un backend Laravel organizado por capas técnicas a un monolito modular de nueve dominios, y cómo 110 tests impiden que sus fronteras se borren.
 
