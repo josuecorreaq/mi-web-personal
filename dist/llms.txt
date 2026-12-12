@@ -62,4 +62,4 @@
 - [Robots.txt](https://josuecorreaq.com/robots.txt)
 - [Notas RSS](https://josuecorreaq.com/notas/rss.xml)
 
-Last updated: 2026-12-06
+Last updated: 2026-12-11
