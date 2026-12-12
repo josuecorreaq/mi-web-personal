@@ -71,21 +71,65 @@
 		<loc>https://josuecorreaq.com/notas/</loc>
 		<lastmod>2026-12-11</lastmod>
 		<priority>0.7</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/notas/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/notes/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/notas/" />
+	</url>
+	<url>
+		<loc>https://josuecorreaq.com/en/notes/</loc>
+		<lastmod>2026-12-11</lastmod>
+		<priority>0.7</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/notas/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/notes/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/notas/" />
+	</url>
+	<url>
+		<loc>https://josuecorreaq.com/notas/contrato-de-rutas-laravel/</loc>
+		<lastmod>2026-12-11</lastmod>
+		<priority>0.7</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/notas/contrato-de-rutas-laravel/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/notes/laravel-route-contract/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/notas/contrato-de-rutas-laravel/" />
+	</url>
+	<url>
+		<loc>https://josuecorreaq.com/en/notes/laravel-route-contract/</loc>
+		<lastmod>2026-12-11</lastmod>
+		<priority>0.7</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/notas/contrato-de-rutas-laravel/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/notes/laravel-route-contract/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/notas/contrato-de-rutas-laravel/" />
+	</url>
+	<url>
+		<loc>https://josuecorreaq.com/notas/monolito-modular-laravel/</loc>
+		<lastmod>2026-12-11</lastmod>
+		<priority>0.7</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/notas/monolito-modular-laravel/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/notes/modular-monolith-laravel/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/notas/monolito-modular-laravel/" />
+	</url>
+	<url>
+		<loc>https://josuecorreaq.com/en/notes/modular-monolith-laravel/</loc>
+		<lastmod>2026-12-11</lastmod>
+		<priority>0.7</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/notas/monolito-modular-laravel/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/notes/modular-monolith-laravel/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/notas/monolito-modular-laravel/" />
 	</url>
 	<url>
 		<loc>https://josuecorreaq.com/notas/migrar-de-excel-a-sistema-web/</loc>
 		<lastmod>2026-12-11</lastmod>
 		<priority>0.7</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/notas/migrar-de-excel-a-sistema-web/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/notes/excel-to-web-system/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/notas/migrar-de-excel-a-sistema-web/" />
 	</url>
 	<url>
-		<loc>https://josuecorreaq.com/notas/contrato-de-rutas-laravel/</loc>
-		<lastmod>2026-10-14</lastmod>
+		<loc>https://josuecorreaq.com/en/notes/excel-to-web-system/</loc>
+		<lastmod>2026-12-11</lastmod>
 		<priority>0.7</priority>
-	</url>
-	<url>
-		<loc>https://josuecorreaq.com/notas/monolito-modular-laravel/</loc>
-		<lastmod>2026-10-14</lastmod>
-		<priority>0.7</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/notas/migrar-de-excel-a-sistema-web/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/notes/excel-to-web-system/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/notas/migrar-de-excel-a-sistema-web/" />
 	</url>
 	<url>
 		<loc>https://josuecorreaq.com/privacidad/</loc>

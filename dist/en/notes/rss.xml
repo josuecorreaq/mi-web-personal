@@ -5,6 +5,40 @@
 		<link>https://josuecorreaq.com/en/notes/</link>
 		<description>Backend notes drawn from real projects: contract tests, modular architecture, REST APIs and Laravel, with the code and the decisions behind them.</description>
 		<language>en-US</language>
+		<lastBuildDate>Fri, 11 Dec 2026 05:00:00 GMT</lastBuildDate>
 		<atom:link href="https://josuecorreaq.com/en/notes/rss.xml" rel="self" type="application/rss+xml" />
+		<item>
+			<title>A Laravel route contract that keeps the frontend working</title>
+			<link>https://josuecorreaq.com/en/notes/laravel-route-contract/</link>
+			<guid isPermaLink="true">https://josuecorreaq.com/en/notes/laravel-route-contract/</guid>
+			<description>How I froze the 152 routes of a Laravel API in a test that pins method, URI, controller and middleware, so modules could move without breaking the frontend.</description>
+			<pubDate>Fri, 11 Dec 2026 05:00:00 GMT</pubDate>
+			<category>Laravel</category>
+			<category>PHPUnit</category>
+			<category>REST APIs</category>
+			<category>Architecture</category>
+		</item>
+		<item>
+			<title>Laravel modular monolith with nine domains and 110 tests</title>
+			<link>https://josuecorreaq.com/en/notes/modular-monolith-laravel/</link>
+			<guid isPermaLink="true">https://josuecorreaq.com/en/notes/modular-monolith-laravel/</guid>
+			<description>How I moved a Laravel backend organized by technical layers into a modular monolith of nine domains, and how 110 tests keep its boundaries from blurring.</description>
+			<pubDate>Fri, 11 Dec 2026 05:00:00 GMT</pubDate>
+			<category>Laravel</category>
+			<category>Architecture</category>
+			<category>Modular monolith</category>
+			<category>PHPUnit</category>
+		</item>
+		<item>
+			<title>Moving from Excel to a web system without stopping work</title>
+			<link>https://josuecorreaq.com/en/notes/excel-to-web-system/</link>
+			<guid isPermaLink="true">https://josuecorreaq.com/en/notes/excel-to-web-system/</guid>
+			<description>When a spreadsheet stops being enough, how to turn its implicit rules into validations, and how to migrate the data in stages without halting daily work.</description>
+			<pubDate>Fri, 11 Dec 2026 05:00:00 GMT</pubDate>
+			<category>Laravel</category>
+			<category>Custom software</category>
+			<category>Data migration</category>
+			<category>Processes</category>
+		</item>
 	</channel>
 </rss>
