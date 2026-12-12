@@ -20,6 +20,8 @@ interface Props {
 	alternateUrls?: AlternateUrls;
 	structuredData?: readonly SchemaNode[];
 	ogType?: 'website' | 'article';
+	/** This page's own social image (1200×630 PNG); defaults to the portfolio's. */
+	socialImage?: URL;
 	/** Describes the social image for this page; defaults to the portfolio's. */
 	socialImageAlt?: string;
 }
@@ -34,10 +36,11 @@ const {
 	alternateUrls,
 	structuredData,
 	ogType = 'website',
+	socialImage: pageSocialImage,
 	socialImageAlt: pageSocialImageAlt,
 } = Astro.props;
 
-const socialImage = new URL('/og/portafolio-og.png', Astro.site ?? Astro.url);
+const socialImage = pageSocialImage ?? new URL('/og/portafolio-og.png', Astro.site ?? Astro.url);
 const socialImageAlt =
 	pageSocialImageAlt ??
 	(locale === 'es'

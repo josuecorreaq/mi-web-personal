@@ -30,6 +30,7 @@ interface Props {
 	hreflang?: boolean;
 	/** The RSS feed this page belongs to, announced in the head. */
 	feed?: { path: string; title: string };
+	socialImage?: URL;
 	socialImageAlt?: string;
 	/** Label of the language switch when `alternatePath` is not this page translated. */
 	languageLabel?: string;
@@ -47,6 +48,7 @@ const {
 	ogType,
 	hreflang = true,
 	feed,
+	socialImage,
 	socialImageAlt,
 	languageLabel,
 } = Astro.props;
@@ -67,6 +69,7 @@ const alternateUrls = locale === 'es'
 	structuredData={structuredData}
 	robots={robots}
 	ogType={ogType}
+	socialImage={socialImage}
 	socialImageAlt={socialImageAlt}
 >
 	{feed && (

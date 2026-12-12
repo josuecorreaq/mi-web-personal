@@ -2,6 +2,7 @@
 import PageLayout from './PageLayout.astro';
 import { getNoteTranslation, getNotesFeedPath, hasNotes, notesPaths, type Note } from '../data/notes';
 import { getProjectById } from '../data/projects';
+import { noteOgImagePath } from '../data/og';
 import { createNoteSchema, toSchemaDateTime } from '../data/schema';
 import { getLocalePath, type Locale } from '../i18n/config';
 import { useTranslations } from '../i18n/translations';
@@ -26,7 +27,8 @@ const project = note.project ? getProjectById(locale, note.project) : undefined;
 // The name only follows the note's title while the whole fits the 60 characters results show.
 const brandedTitle = `${note.title} | ${locale === 'es' ? 'Josué Correa' : 'Josue Correa'}`;
 const title = brandedTitle.length <= 60 ? brandedTitle : note.title;
-const socialImage = new URL('/og/portafolio-og.png', siteUrl);
+// Each note has its own card with its title, rendered at build time by src/pages/og.
+const socialImage = new URL(noteOgImagePath(note), siteUrl);
 const socialImageAlt = locale === 'es'
 	? `Nota técnica de Josué Correa Quispe: ${note.title}`
 	: `Technical note by Josué Correa Quispe: ${note.title}`;
@@ -55,6 +57,7 @@ const structuredData = createNoteSchema({
 	ogType="article"
 	hreflang={translation !== undefined}
 	feed={{ path: getNotesFeedPath(locale), title: t.feedTitle }}
+	socialImage={socialImage}
 	socialImageAlt={socialImageAlt}
 	languageLabel={languageLabel}
 >
