@@ -221,6 +221,8 @@ export const createProjectSchema = ({
 	];
 };
 
+const getServiceId = (pageUrl: URL) => new URL('#service', pageUrl).toString();
+
 interface ServicesSchemaOptions {
 	locale: Locale;
 	siteUrl: URL;
@@ -228,7 +230,8 @@ interface ServicesSchemaOptions {
 	title: string;
 	description: string;
 	label: string;
-	services: readonly { name: string; description: string }[];
+	/** A service with its own page (`url`) is the same entity as the Service node on that page. */
+	services: readonly { name: string; description: string; serviceType?: string; url?: URL }[];
 	faq: readonly { question: string; answer: string }[];
 	datePublished: string;
 	dateModified: string;
@@ -277,11 +280,13 @@ export const createServicesSchema = ({
 		},
 		...services.map((service, index) => ({
 			'@type': 'Service',
-			'@id': new URL(`${pageUrl.pathname}#service-${index + 1}`, siteUrl).toString(),
+			'@id': service.url
+				? getServiceId(service.url)
+				: new URL(`${pageUrl.pathname}#service-${index + 1}`, siteUrl).toString(),
 			name: service.name,
-			serviceType: service.name,
+			serviceType: service.serviceType ?? service.name,
 			description: service.description,
-			url: pageUrl.toString(),
+			url: (service.url ?? pageUrl).toString(),
 			provider: { '@id': personId },
 			areaServed,
 		})),
@@ -301,6 +306,93 @@ export const createServicesSchema = ({
 					name: label,
 					item: pageUrl.toString(),
 				},
+			],
+		},
+	];
+};
+
+interface ServiceDetailSchemaOptions {
+	locale: Locale;
+	siteUrl: URL;
+	pageUrl: URL;
+	servicesUrl: URL;
+	title: string;
+	description: string;
+	labels: { home: string; services: string; page: string };
+	service: {
+		name: string;
+		serviceType: string;
+		description: string;
+		audience?: string;
+	};
+	faq: readonly { question: string; answer: string }[];
+	datePublished: string;
+	dateModified: string;
+}
+
+/** One service page: the page is its own FAQPage, the Service is the entity the index points to. */
+export const createServiceDetailSchema = ({
+	locale,
+	siteUrl,
+	pageUrl,
+	servicesUrl,
+	title,
+	description,
+	labels,
+	service,
+	faq,
+	datePublished,
+	dateModified,
+}: ServiceDetailSchemaOptions): SchemaNode[] => {
+	const personId = new URL('/#person', siteUrl).toString();
+	const pageId = new URL(`${pageUrl.pathname}#webpage`, siteUrl).toString();
+	const breadcrumbId = new URL(`${pageUrl.pathname}#breadcrumbs`, siteUrl).toString();
+	const country = { '@type': 'Country', name: locale === 'es' ? 'Perú' : 'Peru' };
+
+	return [
+		createPersonNode(locale, siteUrl, new URL('/images/profile.webp', siteUrl)),
+		createWebsiteNode(siteUrl),
+		{
+			'@type': ['WebPage', 'FAQPage'],
+			'@id': pageId,
+			url: pageUrl.toString(),
+			name: title,
+			description,
+			inLanguage: locale,
+			datePublished: toSchemaDateTime(datePublished),
+			dateModified: toSchemaDateTime(dateModified),
+			isPartOf: { '@id': new URL('/#website', siteUrl).toString() },
+			about: { '@id': getServiceId(pageUrl) },
+			breadcrumb: { '@id': breadcrumbId },
+			mainEntity: faq.map((item) => ({
+				'@type': 'Question',
+				name: item.question,
+				acceptedAnswer: { '@type': 'Answer', text: item.answer },
+			})),
+		},
+		{
+			'@type': 'Service',
+			'@id': getServiceId(pageUrl),
+			name: service.name,
+			serviceType: service.serviceType,
+			description: service.description,
+			url: pageUrl.toString(),
+			provider: { '@id': personId },
+			...(service.audience && { audience: { '@type': 'BusinessAudience', name: service.audience } }),
+			areaServed: [{ '@type': 'City', name: 'Piura', containedInPlace: country }, country],
+		},
+		{
+			'@type': 'BreadcrumbList',
+			'@id': breadcrumbId,
+			itemListElement: [
+				{
+					'@type': 'ListItem',
+					position: 1,
+					name: labels.home,
+					item: new URL(locale === 'es' ? '/' : '/en/', siteUrl).toString(),
+				},
+				{ '@type': 'ListItem', position: 2, name: labels.services, item: servicesUrl.toString() },
+				{ '@type': 'ListItem', position: 3, name: labels.page, item: pageUrl.toString() },
 			],
 		},
 	];

@@ -28,7 +28,7 @@ const canonical = new URL(getLocalePath(locale), Astro.site ?? Astro.url);
 		{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}
 	</a>
 	<Header locale={locale} />
-	<main id="contenido" tabindex="-1">
+	<main id="contenido">
 		<slot />
 	</main>
 	<Footer locale={locale} tone="drench" />
@@ -57,6 +57,9 @@ const canonical = new URL(getLocalePath(locale), Astro.site ?? Astro.url);
 			target.scrollIntoView({ block: 'start' });
 
 			if (shouldFocus) {
+				// Only the skip link focuses its target, so the target is focusable just for that moment.
+				target.tabIndex = -1;
+				target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
 				target.focus({ preventScroll: true });
 			}
 

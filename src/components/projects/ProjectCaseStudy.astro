@@ -13,7 +13,7 @@ import {
 	type Project,
 } from '../../data/projects';
 import { getNotesForProject } from '../../data/notes';
-import { servicesPaths } from '../../data/services';
+import { getServicesForProject, servicesPaths } from '../../data/services';
 import { detailRow, figureCaption } from '../../styles/classes';
 
 interface Props {
@@ -29,6 +29,9 @@ const nextProject = getNextProject(locale, project.id);
 const notesCopy = useTranslations(locale).notes;
 // The notes drawn from this project; each one links back here as well.
 const projectNotes = await getNotesForProject(locale, project.id);
+// The service pages this project proves, for a reader who wants the same kind of system.
+const projectServices = getServicesForProject(locale, project.id);
+const servicesCopy = useTranslations(locale).services;
 // Each block below reads like a row of the landing's experience list: title on the left, content on the right.
 const { row: rowClass, title: rowTitleClass, body: rowBodyClass, prose: proseClass } = detailRow;
 ---
@@ -157,6 +160,23 @@ const { row: rowClass, title: rowTitleClass, body: rowBodyClass, prose: proseCla
 								eyebrow={notesCopy.projectNotes}
 								title={note.title}
 								description={note.description}
+								class="border-b border-line"
+							/>
+						</li>
+					))}
+				</ul>
+			</nav>
+		)}
+
+		{projectServices.length > 0 && (
+			<nav class="mt-block" aria-label={servicesCopy.label}>
+				<ul class="border-t border-line">
+					{projectServices.map((service) => (
+						<li>
+							<LinkRow
+								href={service.path}
+								eyebrow={servicesCopy.projectLinkEyebrow}
+								title={service.projectLink ?? service.name}
 								class="border-b border-line"
 							/>
 						</li>

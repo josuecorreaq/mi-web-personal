@@ -37,6 +37,25 @@ const t = useTranslations(locale);
 						{item.label}
 						<Icon name="arrow-right" class="size-4 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-[3px]" />
 					</a>
+					{/* The pages under an item stay listed below it, no accordion; the parent link already leads to the overview. */}
+					{item.children && (
+						<ul class="mobile-submenu">
+							{item.children.map((child) => (
+								<li>
+									<a
+										class="mobile-submenu-link"
+										href={child.href}
+										data-mobile-menu-link
+										aria-current={child.current ? 'page' : undefined}
+										data-event="service-menu"
+										data-service={child.service}
+									>
+										{child.label}
+									</a>
+								</li>
+							))}
+						</ul>
+					)}
 				</li>
 			))}
 		</ul>
@@ -171,12 +190,39 @@ const t = useTranslations(locale);
 			color 160ms ease;
 	}
 
-	.mobile-menu-panel li:last-child .mobile-menu-link {
+	.mobile-menu-panel > ul > li:last-child .mobile-menu-link {
 		border-bottom: 0;
 	}
 
+	.mobile-submenu {
+		padding-block: 0.25rem;
+		border-bottom: 1px solid var(--color-line);
+	}
+
+	.mobile-submenu-link {
+		position: relative;
+		display: flex;
+		min-height: 2.75rem;
+		align-items: center;
+		padding-left: 1rem;
+		color: var(--color-muted);
+		font-size: 1rem;
+		transition:
+			background-color 160ms ease,
+			color 160ms ease;
+	}
+
+	.mobile-submenu-link[aria-current] {
+		color: var(--color-ink);
+	}
+
+	.mobile-submenu-link:active {
+		background: var(--nav-hover-tint);
+	}
+
 	/* Current section: an accent tick in the gutter keeps labels aligned with the logo. */
-	.mobile-menu-link::before {
+	.mobile-menu-link::before,
+	.mobile-submenu-link[aria-current]::before {
 		position: absolute;
 		top: 50%;
 		left: -0.5rem;
@@ -193,7 +239,8 @@ const t = useTranslations(locale);
 		color: var(--color-ink);
 	}
 
-	.mobile-menu-link[aria-current]::before {
+	.mobile-menu-link[aria-current]::before,
+	.mobile-submenu-link[aria-current]::before {
 		transform: scaleY(1);
 	}
 
@@ -206,26 +253,27 @@ const t = useTranslations(locale);
 			background: var(--nav-hover-tint);
 		}
 
-		.mobile-menu-link:hover {
+		.mobile-menu-link:hover,
+		.mobile-submenu-link:hover {
 			color: var(--color-ink);
 		}
 	}
 
 	/* The links follow the panel down one after another, 30ms apart. */
 	@media (prefers-reduced-motion: no-preference) {
-		.mobile-menu-panel li {
+		.mobile-menu-panel > ul > li {
 			animation: mobile-menu-in 200ms var(--nav-ease) backwards;
 		}
 
-		.mobile-menu-panel li:nth-child(n + 2) {
+		.mobile-menu-panel > ul > li:nth-child(n + 2) {
 			animation-delay: 30ms;
 		}
 
-		.mobile-menu-panel li:nth-child(n + 3) {
+		.mobile-menu-panel > ul > li:nth-child(n + 3) {
 			animation-delay: 60ms;
 		}
 
-		.mobile-menu-panel li:nth-child(n + 4) {
+		.mobile-menu-panel > ul > li:nth-child(n + 4) {
 			animation-delay: 90ms;
 		}
 	}

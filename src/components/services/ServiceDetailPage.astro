@@ -1,0 +1,126 @@
+---
+import ActionLink from '../common/ActionLink.astro';
+import Breadcrumbs from '../common/Breadcrumbs.astro';
+import ContactBand from '../common/ContactBand.astro';
+import FactList from '../common/FactList.astro';
+import LinkRow from '../common/LinkRow.astro';
+import RichText from '../common/RichText.astro';
+import FaqList from './FaqList.astro';
+import LabelledList from './LabelledList.astro';
+import { getProjectById } from '../../data/projects';
+import { servicesPaths, type Service } from '../../data/services';
+import { getLocalePath, type Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n/translations';
+import { detailRow, listTitleOffset } from '../../styles/classes';
+
+// One service. Its rows share the services index layout: title on the left, content on the right.
+interface Props {
+	locale: Locale;
+	service: Service;
+}
+
+const { locale, service } = Astro.props;
+const t = useTranslations(locale).services;
+const homePath = getLocalePath(locale);
+const contactHref = `${homePath}#contacto`;
+const crumbs = [
+	{ label: t.breadcrumbHome, href: homePath },
+	{ label: t.label, href: servicesPaths[locale] },
+	{ label: service.name },
+];
+---
+
+<article>
+	<header class="page-shell pb-section pt-[clamp(1.5rem,4vw,3rem)]">
+		<Breadcrumbs label={t.breadcrumbLabel} items={crumbs} />
+		<h1 class="ml-(--optical-inset) mt-6 max-w-[18em] text-balance type-page-title" data-animate-text="words">
+			{service.hero.title}
+		</h1>
+		<p
+			class="mt-[clamp(0.75rem,2vw,1.25rem)] max-w-[36em] text-pretty type-lead text-muted"
+			data-animate-reveal="up"
+			data-animate-reveal-delay="200"
+		>
+			{service.hero.lead}
+		</p>
+
+		<div
+			class="mt-block flex flex-wrap items-end justify-between gap-x-16 gap-y-5"
+			data-animate-reveal="up"
+			data-animate-reveal-delay="300"
+		>
+			<ActionLink href={contactHref}>{service.hero.cta}</ActionLink>
+			<FactList facts={t.hero.facts} />
+		</div>
+	</header>
+
+	{service.sections.map((section) => {
+		const headingId = `service-${section.id}`;
+		// A row that opens on a list drops its title onto the list's first line.
+		const offset = section.intro
+			? undefined
+			: section.items
+				? listTitleOffset.labelled
+				: section.projects && listTitleOffset.links;
+
+		return (
+			<section class="page-shell border-t border-line py-section" aria-labelledby={headingId}>
+				<div class={detailRow.row}>
+					<h2 id={headingId} class:list={[detailRow.title, offset]}>{section.title}</h2>
+					<div class={detailRow.body}>
+						{section.intro && (
+							<p class={detailRow.prose} data-animate-reveal="up">
+								<RichText text={section.intro} locale={locale} />
+							</p>
+						)}
+						{section.items && (
+							<LabelledList items={section.items} locale={locale} class={section.intro && 'mt-6'} />
+						)}
+						{section.projects && (
+							<ul class="border-t border-line">
+								{section.projects.map((item) => {
+									const project = getProjectById(locale, item.project)!;
+
+									return (
+										<li>
+											<LinkRow
+												href={project.path}
+												title={project.name}
+												description={item.text}
+												projectPath={project.path}
+												class="border-b border-line"
+											/>
+										</li>
+									);
+								})}
+							</ul>
+						)}
+						{section.body && (
+							<p
+								class:list={[detailRow.prose, (section.intro || section.items || section.projects) && 'mt-6']}
+								data-animate-reveal="up"
+							>
+								<RichText text={section.body} locale={locale} />
+							</p>
+						)}
+					</div>
+				</div>
+			</section>
+		);
+	})}
+
+	<section class="page-shell border-t border-line py-section" aria-labelledby="service-faq">
+		<div class={detailRow.row}>
+			<h2 id="service-faq" class:list={[detailRow.title, listTitleOffset.faq]}>{t.faq.title}</h2>
+			<FaqList name="service-faq" items={service.faq} locale={locale} class={detailRow.body} />
+		</div>
+	</section>
+
+	<ContactBand
+		id="service-contact"
+		title={service.cta.title}
+		copy={service.cta.copy}
+		action={service.cta.action}
+		href={contactHref}
+	/>
+</article>

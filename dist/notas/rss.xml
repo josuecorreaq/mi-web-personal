@@ -5,7 +5,7 @@
 		<link>https://josuecorreaq.com/notas/</link>
 		<description>Notas de backend escritas desde proyectos reales: tests de contrato, arquitectura modular, APIs REST y Laravel, con el código y las decisiones detrás.</description>
 		<language>es-PE</language>
-		<lastBuildDate>Fri, 11 Dec 2026 05:00:00 GMT</lastBuildDate>
+		<lastBuildDate>Mon, 14 Dec 2026 05:00:00 GMT</lastBuildDate>
 		<atom:link href="https://josuecorreaq.com/notas/rss.xml" rel="self" type="application/rss+xml" />
 		<item>
 			<title>Migrar de Excel a un sistema web sin parar la operación</title>

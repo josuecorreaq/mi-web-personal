@@ -1,7 +1,7 @@
 ---
 import ServicesPage from '../../components/services/ServicesPage.astro';
 import { createServicesSchema } from '../../data/schema';
-import { SERVICES_LAST_MODIFIED, SERVICES_PUBLISHED, servicesPaths } from '../../data/services';
+import { SERVICES_LAST_MODIFIED, SERVICES_PUBLISHED, getOfferItems, servicesPaths } from '../../data/services';
 import { useTranslations } from '../../i18n/translations';
 import PageLayout from '../../layouts/PageLayout.astro';
 
@@ -14,7 +14,10 @@ const structuredData = createServicesSchema({
 	title: t.meta.title,
 	description: t.meta.description,
 	label: t.label,
-	services: t.offer.items,
+	// A service with its own page takes that page's Service entity, so the site describes each one once.
+	services: getOfferItems('es').map(({ name, description, page }) =>
+		page ? { ...page.schema, url: new URL(page.path, siteUrl) } : { name, description },
+	),
 	faq: t.faq.items,
 	datePublished: SERVICES_PUBLISHED,
 	dateModified: SERVICES_LAST_MODIFIED,

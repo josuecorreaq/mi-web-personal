@@ -3,6 +3,7 @@ import type { Locale } from '../../i18n/config';
 import { getLocalePath } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 import { hasNotes, notesPaths } from '../../data/notes';
+import { getServices, servicesPaths } from '../../data/services';
 import ThemeToggle from '../common/ThemeToggle.astro';
 import BrandMark from './header/BrandMark.astro';
 import CvButton from './header/CvButton.astro';
@@ -25,18 +26,41 @@ const basePath = getLocalePath(locale);
 const sectionHref = (targetId: string) =>
 	isLanding ? `#${targetId}` : `${basePath}#${targetId}`;
 const scrollTarget = (targetId: string) => isLanding ? targetId : undefined;
+const sectionItem = (id: string, label: string): NavItem => ({
+	id,
+	label,
+	href: sectionHref(id),
+	scrollTarget: scrollTarget(id),
+	current: !isLanding && id === currentSection,
+});
+// Services is a page of its own, like the notes: a real link, also on the landing (so the scroll spy
+// leaves it out), with the service pages underneath once this language has them. The parent link
+// itself leads to the index, so the menu lists only the pages.
+const servicePages = getServices(locale);
+const servicesItem: NavItem = {
+	id: 'servicios',
+	label: t.nav.services,
+	href: servicesPaths[locale],
+	current: currentSection === 'servicios',
+	children: servicePages.length > 0
+		? [
+				...servicePages.map((service) => ({
+					label: service.name,
+					service: service.id,
+					description: service.tagline,
+					href: service.path,
+					current: Astro.url.pathname === service.path,
+				})),
+			]
+		: undefined,
+};
 const sectionItems: NavItem[] = [
-	{ id: 'proyectos', label: t.nav.projects },
-	{ id: 'enfoque', label: t.nav.approach },
-	{ id: 'servicios', label: t.nav.services },
-	{ id: 'trayectoria', label: t.nav.trajectory },
-	{ id: 'contacto', label: t.nav.contact },
-].map((item) => ({
-	...item,
-	href: sectionHref(item.id),
-	scrollTarget: scrollTarget(item.id),
-	current: !isLanding && item.id === currentSection,
-}));
+	sectionItem('proyectos', t.nav.projects),
+	sectionItem('enfoque', t.nav.approach),
+	servicesItem,
+	sectionItem('trayectoria', t.nav.trajectory),
+	sectionItem('contacto', t.nav.contact),
+];
 // The notes are a page of their own, not a landing section, so they link straight to it and only
 // show up once this language has one. Contact stays last.
 const navItems: NavItem[] = (await hasNotes(locale))
@@ -81,7 +105,8 @@ const navItems: NavItem[] = (await hasNotes(locale))
 	// header only toggles aria-current and data-direction; CSS draws and animates the marks.
 	document.querySelectorAll<HTMLElement>('[data-site-header][data-scroll-spy]').forEach((header) => {
 		const nav = header.querySelector<HTMLElement>('[data-nav]');
-		const links = [...header.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')];
+		// Only the links that scroll to a landing section take part; Services and Notes are pages.
+		const links = [...header.querySelectorAll<HTMLAnchorElement>('[data-nav-link][data-scroll-target]')];
 		const order = [...new Set(links.map((link) => link.dataset.navLink ?? ''))];
 		const sections = order
 			.map((id) => document.getElementById(id))

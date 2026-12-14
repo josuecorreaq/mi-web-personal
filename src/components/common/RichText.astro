@@ -1,0 +1,25 @@
+---
+import { resolveLinkTarget } from '../../data/services';
+import type { Locale } from '../../i18n/config';
+import type { RichText } from '../../i18n/translations';
+
+// Inline copy with links to other pages of the site. It renders text only, so the parent picks the element.
+// The links read like the ones inside a note: underlined in the rule color, accent on hover.
+interface Props {
+	text: RichText;
+	locale: Locale;
+}
+
+const { text, locale } = Astro.props;
+const parts = typeof text === 'string' ? [text] : text;
+---
+
+{parts.map((part) =>
+	typeof part === 'string' ? (
+		part
+	) : (
+		<a href={resolveLinkTarget(locale, part.to)} class="text-ink underline decoration-line decoration-1 underline-offset-[0.25em] transition-colors hover:text-accent hover:decoration-brand">
+			{part.label}
+		</a>
+	),
+)}

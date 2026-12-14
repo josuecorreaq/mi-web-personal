@@ -1,0 +1,27 @@
+---
+// Visible trail that mirrors the page's BreadcrumbList; the last crumb is this page and has no link.
+interface Props {
+	label: string;
+	items: readonly { label: string; href?: string }[];
+	class?: string;
+}
+
+const { label, items, class: className } = Astro.props;
+---
+
+<nav aria-label={label} class={className}>
+	<ol class="flex flex-wrap items-center gap-x-2 font-mono text-[0.8125rem] text-muted">
+		{items.map((item, index) => (
+			<li class="flex items-center gap-x-2">
+				{index > 0 && <span aria-hidden="true">›</span>}
+				{item.href ? (
+					<a href={item.href} class="inline-flex min-h-11 items-center transition-colors hover:text-accent">
+						{item.label}
+					</a>
+				) : (
+					<span aria-current="page" class="text-ink">{item.label}</span>
+				)}
+			</li>
+		))}
+	</ol>
+</nav>

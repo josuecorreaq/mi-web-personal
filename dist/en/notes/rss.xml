@@ -5,7 +5,7 @@
 		<link>https://josuecorreaq.com/en/notes/</link>
 		<description>Backend notes drawn from real projects: contract tests, modular architecture, REST APIs and Laravel, with the code and the decisions behind them.</description>
 		<language>en-US</language>
-		<lastBuildDate>Fri, 11 Dec 2026 05:00:00 GMT</lastBuildDate>
+		<lastBuildDate>Mon, 14 Dec 2026 05:00:00 GMT</lastBuildDate>
 		<atom:link href="https://josuecorreaq.com/en/notes/rss.xml" rel="self" type="application/rss+xml" />
 		<item>
 			<title>A Laravel route contract that keeps the frontend working</title>

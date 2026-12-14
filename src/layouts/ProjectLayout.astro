@@ -54,7 +54,7 @@ const structuredData = createProjectSchema({
 		{locale === 'es' ? 'Saltar al contenido' : 'Skip to content'}
 	</a>
 	<Header locale={locale} isLanding={false} alternatePath={project.alternatePath} currentSection="proyectos" />
-	<main id="contenido" tabindex="-1">
+	<main id="contenido">
 		<slot />
 	</main>
 	<Footer locale={locale} tone="drench" />

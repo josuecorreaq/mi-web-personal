@@ -7,14 +7,18 @@ interface Props {
 	eyebrow?: string;
 	description?: string;
 	projectPath?: string;
+	/** Counted as this event when clicked (src/scripts/conversion-events.ts), for this service. */
+	event?: { type: 'service-card'; service: string };
 	class?: string;
 }
 
-const { href, title, eyebrow, description, projectPath, class: className } = Astro.props;
+const { href, title, eyebrow, description, projectPath, event, class: className } = Astro.props;
 ---
 
 <a
 	href={href}
+	data-event={event?.type}
+	data-service={event?.service}
 	class:list={['group flex min-h-22 items-center justify-between gap-6', description ? 'py-5' : 'py-4', className]}
 >
 	<span class="min-w-0">

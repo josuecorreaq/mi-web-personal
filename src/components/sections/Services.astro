@@ -1,7 +1,7 @@
 ---
 import ActionLink from '../common/ActionLink.astro';
 import LinkRow from '../common/LinkRow.astro';
-import { servicesPaths } from '../../data/services';
+import { getOfferItems, servicesPaths } from '../../data/services';
 import type { Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 import { detailRow } from '../../styles/classes';
@@ -24,12 +24,13 @@ const servicesPath = servicesPaths[locale];
 		</div>
 
 		<ul class:list={[detailRow.body, 'border-t border-line']}>
-			{t.offer.items.map((service, index) => (
+			{getOfferItems(locale).map((service, index) => (
 				<li data-animate-reveal="up" data-animate-reveal-delay={index * 80}>
 					<LinkRow
-						href={`${servicesPath}#${service.id}`}
+						href={service.page?.path ?? `${servicesPath}#${service.id}`}
 						title={service.name}
 						description={service.summary}
+						event={{ type: 'service-card', service: service.service }}
 						class="border-b border-line"
 					/>
 				</li>

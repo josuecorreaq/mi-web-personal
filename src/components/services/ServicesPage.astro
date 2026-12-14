@@ -1,15 +1,15 @@
 ---
 import ActionLink from '../common/ActionLink.astro';
-import BulletList from '../common/BulletList.astro';
 import ContactBand from '../common/ContactBand.astro';
 import FactList from '../common/FactList.astro';
 import LinkRow from '../common/LinkRow.astro';
 import FaqList from './FaqList.astro';
 import ProcessFigure from './ProcessFigure.astro';
 import { getProjects } from '../../data/projects';
+import { getOfferItems } from '../../data/services';
 import { getLocalePath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
-import { detailRow } from '../../styles/classes';
+import { detailRow, listTitleOffset } from '../../styles/classes';
 
 interface Props {
 	locale: Locale;
@@ -18,14 +18,10 @@ interface Props {
 const { locale } = Astro.props;
 const t = useTranslations(locale).services;
 const contactHref = `${getLocalePath(locale)}#contacto`;
+const offer = getOfferItems(locale);
 const projects = getProjects(locale);
 // A label read after a number: its first letter drops to lowercase unless the word is an acronym (REST).
 const inSentence = (label: string) => (/^.[a-zà-ÿ]/.test(label) ? label[0].toLowerCase() + label.slice(1) : label);
-const listTitleOffset = {
-	reach: 'min-[58rem]:pt-4',
-	evidence: 'min-[58rem]:pt-2',
-	faq: 'min-[58rem]:pt-5',
-};
 ---
 
 <article>
@@ -51,91 +47,37 @@ const listTitleOffset = {
 		</div>
 	</header>
 
-	<section class="page-shell border-t border-line py-section" aria-labelledby="services-problems">
+	{/* Each service keeps the anchor it had when the index explained everything, so old links still land on it. */}
+	<section class="page-shell border-t border-line py-section" aria-labelledby="services-offer">
 		<div class={detailRow.row}>
-			<h2 id="services-problems" class:list={[detailRow.title, listTitleOffset.reach]}>{t.problems.title}</h2>
-			<div class={detailRow.body}>
-				<dl class="border-t border-line">
-					{t.problems.items.map((item, index) => (
-						<div
-							class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5"
-							data-animate-reveal="up"
-							data-animate-reveal-delay={index * 80}
-						>
-							<dt class="w-44 shrink-0 pt-[0.15rem] font-mono text-[0.8125rem]">{item.label}</dt>
-							<dd class="min-w-0 flex-[1_1_18rem] text-pretty leading-relaxed text-muted">{item.value}</dd>
-						</div>
-					))}
-				</dl>
-				<p class:list={[detailRow.prose, 'mt-6']} data-animate-reveal="up">{t.problems.answer}</p>
-			</div>
-		</div>
-	</section>
-
-	<section class="page-shell border-t border-line py-section">
-		{t.offer.items.map((service, index) => (
-			<div class:list={[detailRow.row, index === 0 ? 'pb-block' : 'border-t border-line pt-block']}>
-				<h2 id={service.id} class={detailRow.title}>{service.name}</h2>
-				<div class={detailRow.body}>
-					<p class={detailRow.prose} data-animate-reveal="up">{service.description}</p>
-					<BulletList items={service.points} class="mt-6" />
-				</div>
-			</div>
-		))}
-	</section>
-
-	<section class="page-shell border-t border-line py-section" aria-labelledby="services-use-cases">
-		<div class={detailRow.row}>
-			<h2 id="services-use-cases" class:list={[detailRow.title, listTitleOffset.reach]}>{t.useCases.title}</h2>
-			<dl class:list={[detailRow.body, 'border-t border-line']}>
-				{t.useCases.items.map((item, index) => (
-					<div
-						class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5"
-						data-animate-reveal="up"
-						data-animate-reveal-delay={index * 80}
-					>
-						<dt class="w-44 shrink-0 pt-[0.15rem] font-mono text-[0.8125rem]">{item.label}</dt>
-						<dd class="min-w-0 flex-[1_1_18rem] text-pretty leading-relaxed text-muted">{item.value}</dd>
-					</div>
+			<h2 id="services-offer" class:list={[detailRow.title, listTitleOffset.links]}>{t.offer.title}</h2>
+			{/* The service name is the link, like the case studies below; a language without the page lists it as text. */}
+			<ul class:list={[detailRow.body, 'border-t border-line']}>
+				{offer.map((service, index) => (
+					<li id={service.id} data-animate-reveal="up" data-animate-reveal-delay={index * 80}>
+						{service.page ? (
+							<LinkRow
+								href={service.page.path}
+								title={service.name}
+								description={service.description}
+								event={{ type: 'service-card', service: service.service }}
+								class="border-b border-line"
+							/>
+						) : (
+							<div class="border-b border-line py-5">
+								<span class="block text-balance type-link-title">{service.name}</span>
+								<p class="mt-1.5 max-w-[34em] text-pretty text-muted">{service.description}</p>
+							</div>
+						)}
+					</li>
 				))}
-			</dl>
-		</div>
-	</section>
-
-	<section class="page-shell border-t border-line py-section" aria-labelledby="services-process">
-		<div class={detailRow.row}>
-			<h2 id="services-process" class={detailRow.title}>{t.process.title}</h2>
-			<ProcessFigure
-				label={t.process.label}
-				stagesLabel={t.process.stages}
-				caption={t.process.caption}
-				steps={t.process.steps}
-				class={detailRow.body}
-			/>
-		</div>
-	</section>
-
-	<section class="page-shell border-t border-line py-section" aria-labelledby="services-reach">
-		<div class={detailRow.row}>
-			<h2 id="services-reach" class:list={[detailRow.title, listTitleOffset.reach]}>{t.reach.title}</h2>
-			<dl class:list={[detailRow.body, 'border-t border-line']}>
-				{t.reach.items.map((item, index) => (
-					<div
-						class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5"
-						data-animate-reveal="up"
-						data-animate-reveal-delay={index * 80}
-					>
-						<dt class="w-36 shrink-0 pt-[0.15rem] font-mono text-[0.8125rem]">{item.label}</dt>
-						<dd class="min-w-0 flex-[1_1_18rem] text-pretty leading-relaxed text-muted">{item.value}</dd>
-					</div>
-				))}
-			</dl>
+			</ul>
 		</div>
 	</section>
 
 	<section class="page-shell border-t border-line py-section" aria-labelledby="services-evidence">
 		<div class={detailRow.row}>
-			<h2 id="services-evidence" class:list={[detailRow.title, listTitleOffset.evidence]}>{t.evidence.title}</h2>
+			<h2 id="services-evidence" class:list={[detailRow.title, listTitleOffset.links]}>{t.evidence.title}</h2>
 			<ul class:list={[detailRow.body, 'border-t border-line']}>
 				{projects.map((project) => {
 					// The strongest figure leads; the others back it up under the name.
@@ -159,10 +101,41 @@ const listTitleOffset = {
 		</div>
 	</section>
 
+	<section class="page-shell border-t border-line py-section" aria-labelledby="services-process">
+		<div class={detailRow.row}>
+			<h2 id="services-process" class={detailRow.title}>{t.process.title}</h2>
+			<ProcessFigure
+				label={t.process.label}
+				stagesLabel={t.process.stages}
+				caption={t.process.caption}
+				steps={t.process.steps}
+				class={detailRow.body}
+			/>
+		</div>
+	</section>
+
+	<section class="page-shell border-t border-line py-section" aria-labelledby="services-reach">
+		<div class={detailRow.row}>
+			<h2 id="services-reach" class:list={[detailRow.title, listTitleOffset.labelled]}>{t.reach.title}</h2>
+			<dl class:list={[detailRow.body, 'border-t border-line']}>
+				{t.reach.items.map((item, index) => (
+					<div
+						class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5"
+						data-animate-reveal="up"
+						data-animate-reveal-delay={index * 80}
+					>
+						<dt class="w-36 shrink-0 pt-[0.15rem] font-mono text-[0.8125rem]">{item.label}</dt>
+						<dd class="min-w-0 flex-[1_1_18rem] text-pretty leading-relaxed text-muted">{item.value}</dd>
+					</div>
+				))}
+			</dl>
+		</div>
+	</section>
+
 	<section class="page-shell border-t border-line py-section" aria-labelledby="services-faq">
 		<div class={detailRow.row}>
 			<h2 id="services-faq" class:list={[detailRow.title, listTitleOffset.faq]}>{t.faq.title}</h2>
-			<FaqList name="services-faq" items={t.faq.items} class={detailRow.body} />
+			<FaqList name="services-faq" items={t.faq.items} locale={locale} class={detailRow.body} />
 		</div>
 	</section>
 

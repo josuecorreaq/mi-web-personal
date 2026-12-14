@@ -1,0 +1,46 @@
+---
+import ServiceDetailPage from '../../components/services/ServiceDetailPage.astro';
+import { createServiceDetailSchema } from '../../data/schema';
+import { getServiceStaticPaths, servicesPaths, type Service } from '../../data/services';
+import { useTranslations } from '../../i18n/translations';
+import PageLayout from '../../layouts/PageLayout.astro';
+
+export const getStaticPaths = () => getServiceStaticPaths('es');
+
+interface Props {
+	service: Service;
+}
+
+const { service } = Astro.props;
+const t = useTranslations('es').services;
+const siteUrl = new URL('/', Astro.site ?? Astro.url);
+const servicesUrl = new URL(servicesPaths.es, siteUrl);
+const structuredData = createServiceDetailSchema({
+	locale: 'es',
+	siteUrl,
+	pageUrl: new URL(service.path, siteUrl),
+	servicesUrl,
+	title: service.meta.title,
+	description: service.meta.description,
+	labels: { home: t.breadcrumbHome, services: t.label, page: service.name },
+	service: service.schema,
+	faq: service.faq,
+	datePublished: service.datePublished,
+	dateModified: service.dateModified,
+});
+---
+
+{/* Spanish only for now: the language switch leads to the English services index, which is not this page translated. */}
+<PageLayout
+	locale="es"
+	title={service.meta.title}
+	description={service.meta.description}
+	path={service.path}
+	alternatePath={servicesPaths.en}
+	hreflang={false}
+	languageLabel={t.languageIndex}
+	structuredData={structuredData}
+	currentSection="servicios"
+>
+	<ServiceDetailPage locale="es" service={service} />
+</PageLayout>
