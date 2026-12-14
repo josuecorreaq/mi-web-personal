@@ -1,5 +1,6 @@
 ---
 import ServiceDetailPage from '../../../components/services/ServiceDetailPage.astro';
+import { serviceOgImagePath } from '../../../data/og';
 import { createServiceDetailSchema } from '../../../data/schema';
 import { getServiceById, getServiceStaticPaths, servicesPaths, type Service } from '../../../data/services';
 import { useTranslations } from '../../../i18n/translations';
@@ -17,6 +18,9 @@ const siteUrl = new URL('/', Astro.site ?? Astro.url);
 const servicesUrl = new URL(servicesPaths.en, siteUrl);
 // The same service in Spanish, found by its id; without it the switch falls back to the Spanish index.
 const translation = getServiceById('es', service.id);
+// Each service has its own card with its heading, rendered at build time by src/pages/og.
+const socialImage = new URL(serviceOgImagePath('en', service), siteUrl);
+const socialImageAlt = `Service by Josué Correa Quispe: ${service.hero.title}`;
 const structuredData = createServiceDetailSchema({
 	locale: 'en',
 	siteUrl,
@@ -41,6 +45,8 @@ const structuredData = createServiceDetailSchema({
 	hreflang={translation !== undefined}
 	languageLabel={translation ? undefined : t.languageIndex}
 	structuredData={structuredData}
+	socialImage={socialImage}
+	socialImageAlt={socialImageAlt}
 	currentSection="servicios"
 >
 	<ServiceDetailPage locale="en" service={service} />

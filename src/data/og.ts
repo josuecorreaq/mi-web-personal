@@ -3,7 +3,10 @@ import { resolve } from 'node:path';
 import { createRequire } from 'node:module';
 import { Resvg } from '@resvg/resvg-js';
 import satori from 'satori';
+import type { Locale } from '../i18n/config';
+import { useTranslations } from '../i18n/translations';
 import type { Note } from './notes';
+import type { Service } from './services';
 
 // Satori reads TTF, OTF and WOFF but not WOFF2 or variable fonts, so the social cards use the static
 // WOFF cuts of the site's two typefaces from Fontsource instead of the variable WOFF2 the pages load.
@@ -54,8 +57,14 @@ const mono = (text: string, style: Record<string, unknown> = {}) =>
 /** Size steps down for longer titles so every one fits in three lines. */
 const titleSize = (title: string) => (title.length > 56 ? 62 : title.length > 40 ? 70 : 78);
 
-const noteCard = (note: Note, logoSrc: string): Node => {
-	const label = note.locale === 'es' ? 'NOTA TÉCNICA' : 'TECHNICAL NOTE';
+/** What a card shows: a label beside the logo, the title, and one line at the foot. */
+interface Card {
+	readonly label: string;
+	readonly title: string;
+	readonly footer: string;
+}
+
+const card = ({ label, title, footer }: Card, logoSrc: string): Node => {
 
 	// Satori adds padding to the canvas size, so the margins come from a fixed-size inner box instead.
 	return el('div', { width: '100%', height: '100%', display: 'flex', backgroundColor: color.background }, [
@@ -82,13 +91,13 @@ const noteCard = (note: Note, logoSrc: string): Node => {
 					maxWidth: 1000,
 					fontFamily: 'TASA Orbiter',
 					fontWeight: 600,
-					fontSize: titleSize(note.title),
+					fontSize: titleSize(title),
 					lineHeight: 1.06,
 					// -0.03em, like the page title.
-					letterSpacing: titleSize(note.title) * -0.03,
+					letterSpacing: titleSize(title) * -0.03,
 					color: color.ink,
 				},
-				note.title,
+				title,
 			),
 			el(
 				'div',
@@ -100,11 +109,7 @@ const noteCard = (note: Note, logoSrc: string): Node => {
 					paddingTop: 28,
 				},
 				[
-					el('div', { display: 'flex', alignItems: 'center', gap: 16 }, [
-						el('div', { width: 12, height: 12, backgroundColor: color.brand }),
-						// Two tags keep the line on one row next to the domain.
-						mono(note.tags.slice(0, 2).join(' · ')),
-					]),
+					mono(footer),
 					mono('josuecorreaq.com'),
 				],
 			),
@@ -116,12 +121,44 @@ const noteCard = (note: Note, logoSrc: string): Node => {
 export const noteOgImagePath = (note: Note) =>
 	`${note.locale === 'es' ? '/og/notas/' : '/og/notes/'}${note.slug}.png`;
 
-/** The note's social card as a PNG, rendered at build time. */
-export const renderNoteOgImage = async (note: Note) => {
-	const svg = await satori(noteCard(note, await loadLogo()) as Parameters<typeof satori>[0], {
+const renderCard = async (content: Card) => {
+	const svg = await satori(card(content, await loadLogo()) as Parameters<typeof satori>[0], {
 		...ogImageSize,
 		fonts: await loadFonts(),
 	});
 
 	return new Resvg(svg, { fitTo: { mode: 'width', value: ogImageSize.width } }).render().asPng();
+};
+
+/** The note's social card as a PNG, rendered at build time. */
+export const renderNoteOgImage = (note: Note) =>
+	renderCard({
+		label: note.locale === 'es' ? 'NOTA TÉCNICA' : 'TECHNICAL NOTE',
+		title: note.title,
+		// Two tags keep the line on one row next to the domain.
+		footer: note.tags.slice(0, 2).join(' · '),
+	});
+
+export const serviceOgImagePath = (locale: Locale, service: Service) =>
+	`${locale === 'es' ? '/og/servicios/' : '/og/services/'}${service.slug}.png`;
+
+/** The service page's social card: its heading, and under it the line the header menu shows. */
+export const renderServiceOgImage = (locale: Locale, service: Service) =>
+	renderCard({
+		label: locale === 'es' ? 'SERVICIO' : 'SERVICE',
+		title: service.hero.title,
+		footer: service.tagline,
+	});
+
+export const servicesOgImagePath = (locale: Locale) => (locale === 'es' ? '/og/servicios.png' : '/og/services.png');
+
+/** The services index's social card: its heading, and under it where and how I work. */
+export const renderServicesOgImage = (locale: Locale) => {
+	const { hero } = useTranslations(locale).services;
+
+	return renderCard({
+		label: locale === 'es' ? 'SERVICIOS' : 'SERVICES',
+		title: hero.title,
+		footer: hero.facts.map((fact) => fact.value).join(' · '),
+	});
 };

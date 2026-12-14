@@ -1,5 +1,6 @@
 ---
 import ServicesPage from '../../components/services/ServicesPage.astro';
+import { servicesOgImagePath } from '../../data/og';
 import { createServicesSchema } from '../../data/schema';
 import { SERVICES_LAST_MODIFIED, SERVICES_PUBLISHED, getOfferItems, servicesPaths } from '../../data/services';
 import { useTranslations } from '../../i18n/translations';
@@ -7,6 +8,7 @@ import PageLayout from '../../layouts/PageLayout.astro';
 
 const t = useTranslations('es').services;
 const siteUrl = new URL('/', Astro.site ?? Astro.url);
+const socialImage = new URL(servicesOgImagePath('es'), siteUrl);
 const structuredData = createServicesSchema({
 	locale: 'es',
 	siteUrl,
@@ -31,6 +33,8 @@ const structuredData = createServicesSchema({
 	path={servicesPaths.es}
 	alternatePath={servicesPaths.en}
 	structuredData={structuredData}
+	socialImage={socialImage}
+	socialImageAlt={'Servicios de desarrollo de software de Josué Correa Quispe en Piura y todo Perú'}
 	currentSection="servicios"
 >
 	<ServicesPage locale="es" />
