@@ -1,7 +1,7 @@
 ---
 import ServiceDetailPage from '../../components/services/ServiceDetailPage.astro';
 import { createServiceDetailSchema } from '../../data/schema';
-import { getServiceStaticPaths, servicesPaths, type Service } from '../../data/services';
+import { getServiceById, getServiceStaticPaths, servicesPaths, type Service } from '../../data/services';
 import { useTranslations } from '../../i18n/translations';
 import PageLayout from '../../layouts/PageLayout.astro';
 
@@ -15,6 +15,8 @@ const { service } = Astro.props;
 const t = useTranslations('es').services;
 const siteUrl = new URL('/', Astro.site ?? Astro.url);
 const servicesUrl = new URL(servicesPaths.es, siteUrl);
+// The same service in English, found by its id; without it the switch falls back to the English index.
+const translation = getServiceById('en', service.id);
 const structuredData = createServiceDetailSchema({
 	locale: 'es',
 	siteUrl,
@@ -30,15 +32,14 @@ const structuredData = createServiceDetailSchema({
 });
 ---
 
-{/* Spanish only for now: the language switch leads to the English services index, which is not this page translated. */}
 <PageLayout
 	locale="es"
 	title={service.meta.title}
 	description={service.meta.description}
 	path={service.path}
-	alternatePath={servicesPaths.en}
-	hreflang={false}
-	languageLabel={t.languageIndex}
+	alternatePath={translation?.path ?? servicesPaths.en}
+	hreflang={translation !== undefined}
+	languageLabel={translation ? undefined : t.languageIndex}
 	structuredData={structuredData}
 	currentSection="servicios"
 >

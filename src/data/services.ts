@@ -23,10 +23,7 @@ export const servicesRoutePair = {
 export const serviceIds = ['custom-software', 'loan-collections', 'api-development', 'web-pages'] as const;
 export type ServiceId = (typeof serviceIds)[number];
 
-/**
- * A service page exists only in the languages listed in `slugs`. Phase 1 ships them in Spanish; the
- * English slugs go here once their copy is approved, together with `src/pages/en/services/[slug].astro`.
- */
+/** A service page exists in the languages listed in `slugs`; each language's copy is in `servicePages`. */
 const serviceDefinitions: readonly {
 	id: ServiceId;
 	slugs: Partial<Record<Locale, string>>;
@@ -37,28 +34,28 @@ const serviceDefinitions: readonly {
 }[] = [
 	{
 		id: 'custom-software',
-		slugs: { es: 'software-a-medida' },
+		slugs: { es: 'software-a-medida', en: 'custom-software-development' },
 		projects: [],
 		datePublished: SERVICE_PAGES_PUBLISHED,
 		dateModified: SERVICE_PAGES_PUBLISHED,
 	},
 	{
 		id: 'loan-collections',
-		slugs: { es: 'sistema-de-cobranzas-y-creditos' },
+		slugs: { es: 'sistema-de-cobranzas-y-creditos', en: 'loan-management-software' },
 		projects: ['financial-disbursement-management', 'credit-management-platform'],
 		datePublished: SERVICE_PAGES_PUBLISHED,
 		dateModified: SERVICE_PAGES_PUBLISHED,
 	},
 	{
 		id: 'api-development',
-		slugs: { es: 'desarrollo-de-apis' },
+		slugs: { es: 'desarrollo-de-apis', en: 'api-development' },
 		projects: ['financial-disbursement-management'],
 		datePublished: SERVICE_PAGES_PUBLISHED,
 		dateModified: SERVICE_PAGES_PUBLISHED,
 	},
 	{
 		id: 'web-pages',
-		slugs: { es: 'paginas-web-y-landings' },
+		slugs: { es: 'paginas-web-y-landings', en: 'websites-and-landing-pages' },
 		// No case study yet: the page points to this site itself as its example.
 		projects: [],
 		datePublished: SERVICE_PAGES_PUBLISHED,
@@ -116,7 +113,7 @@ export const getServiceStaticPaths = (locale: Locale) =>
 		props: { service },
 	}));
 
-/** Pages in one language only, so the sitemap lists them without hreflang alternates. */
+/** Each page in every language it has; with both, the sitemap lists them as hreflang alternates. */
 export const serviceRoutePairs = serviceDefinitions.map((definition) => ({
 	es: definition.slugs.es && `${servicesPaths.es}${definition.slugs.es}/`,
 	en: definition.slugs.en && `${servicesPaths.en}${definition.slugs.en}/`,

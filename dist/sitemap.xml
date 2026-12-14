@@ -39,21 +39,65 @@
 		<loc>https://josuecorreaq.com/servicios/software-a-medida/</loc>
 		<lastmod>2026-12-14</lastmod>
 		<priority>0.8</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/servicios/software-a-medida/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/services/custom-software-development/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/servicios/software-a-medida/" />
+	</url>
+	<url>
+		<loc>https://josuecorreaq.com/en/services/custom-software-development/</loc>
+		<lastmod>2026-12-14</lastmod>
+		<priority>0.8</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/servicios/software-a-medida/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/services/custom-software-development/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/servicios/software-a-medida/" />
 	</url>
 	<url>
 		<loc>https://josuecorreaq.com/servicios/sistema-de-cobranzas-y-creditos/</loc>
 		<lastmod>2026-12-14</lastmod>
 		<priority>0.8</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/servicios/sistema-de-cobranzas-y-creditos/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/services/loan-management-software/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/servicios/sistema-de-cobranzas-y-creditos/" />
+	</url>
+	<url>
+		<loc>https://josuecorreaq.com/en/services/loan-management-software/</loc>
+		<lastmod>2026-12-14</lastmod>
+		<priority>0.8</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/servicios/sistema-de-cobranzas-y-creditos/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/services/loan-management-software/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/servicios/sistema-de-cobranzas-y-creditos/" />
 	</url>
 	<url>
 		<loc>https://josuecorreaq.com/servicios/desarrollo-de-apis/</loc>
 		<lastmod>2026-12-14</lastmod>
 		<priority>0.8</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/servicios/desarrollo-de-apis/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/services/api-development/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/servicios/desarrollo-de-apis/" />
+	</url>
+	<url>
+		<loc>https://josuecorreaq.com/en/services/api-development/</loc>
+		<lastmod>2026-12-14</lastmod>
+		<priority>0.8</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/servicios/desarrollo-de-apis/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/services/api-development/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/servicios/desarrollo-de-apis/" />
 	</url>
 	<url>
 		<loc>https://josuecorreaq.com/servicios/paginas-web-y-landings/</loc>
 		<lastmod>2026-12-14</lastmod>
 		<priority>0.8</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/servicios/paginas-web-y-landings/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/services/websites-and-landing-pages/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/servicios/paginas-web-y-landings/" />
+	</url>
+	<url>
+		<loc>https://josuecorreaq.com/en/services/websites-and-landing-pages/</loc>
+		<lastmod>2026-12-14</lastmod>
+		<priority>0.8</priority>
+		<xhtml:link rel="alternate" hreflang="es" href="https://josuecorreaq.com/servicios/paginas-web-y-landings/" />
+		<xhtml:link rel="alternate" hreflang="en" href="https://josuecorreaq.com/en/services/websites-and-landing-pages/" />
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/servicios/paginas-web-y-landings/" />
 	</url>
 	<url>
 		<loc>https://josuecorreaq.com/proyectos/sistema-gestion-desembolsos/</loc>

@@ -550,6 +550,515 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 			},
 		},
 	},
+	en: {
+		'custom-software': {
+			name: 'Custom software',
+			tagline: 'Internal systems for your operations',
+			meta: {
+				title: 'Custom Software Development in Peru | Josue Correa',
+				description:
+					'Custom software development for businesses in Peru and abroad. Web management systems with your data in one place, role-based permissions and reports that build themselves.',
+			},
+			hero: {
+				title: 'Custom software development for businesses in Peru and abroad',
+				lead: 'I build custom software around your process, not the other way around. A web management system that replaces spreadsheets, email threads and scattered messages, with a date and an owner on every record.',
+				cta: 'Tell me about your project',
+			},
+			sections: [
+				{
+					id: 'when-it-fits',
+					title: 'When a custom system makes sense',
+					intro: 'If any of these sounds familiar, your operation has outgrown spreadsheets.',
+					items: [
+						{
+							label: 'Spreadsheets as the system',
+							value: 'Operations depend on files that get copied and overwritten, and nobody knows which version is the right one.',
+						},
+						{
+							label: 'Approvals over chat',
+							value: 'Sign-offs arrive by WhatsApp or email, and afterwards there is no record of who approved what or when.',
+						},
+						{
+							label: 'Reports by hand',
+							value: 'At every month-end someone builds the reports by copying data from several places.',
+						},
+						{
+							label: 'Data entered twice',
+							value: 'The same data is typed into different programs because they do not talk to each other.',
+						},
+					],
+					body: 'A custom system brings the data into one place, with rules that are applied the same way every time.',
+				},
+				{
+					id: 'what-it-includes',
+					title: 'What a custom system includes',
+					items: [
+						{
+							label: 'Records with a date and an owner',
+							value: 'Every operation is saved with who did it and when.',
+						},
+						{
+							label: 'Role-based permissions',
+							value: 'Each person sees and does only what their role allows, checked on the server.',
+						},
+						{ label: 'Searchable history', value: 'You can review what changed, who changed it and when.' },
+						{
+							label: 'Reports and PDFs',
+							value: 'Certificates and reports generated from the system’s data, not assembled by hand.',
+						},
+						{
+							label: 'Web dashboard',
+							value: 'A React interface your team uses from the browser, with nothing to install.',
+						},
+					],
+				},
+				{
+					id: 'what-i-build',
+					title: 'Systems I build',
+					items: [
+						{
+							label: 'Internal operations',
+							value: 'Daily records, approvals and task tracking that live today in spreadsheets, email or WhatsApp.',
+						},
+						{
+							label: 'Payments and disbursements',
+							value: 'Recording, validating and approving payments, with a history of who did what.',
+						},
+						{
+							label: 'Loans and collections',
+							value: [
+								'The full life of a loan, with its own page on ',
+								{ label: 'loan and collections software', to: { service: 'loan-collections' } },
+								'.',
+							],
+						},
+						{
+							label: 'Reports and documents',
+							value: 'Reports, certificates and PDFs generated from the system’s data.',
+						},
+					],
+					body: [
+						'If your system needs to connect with others you already use, I solve it with an API; I explain how in ',
+						{ label: 'APIs and integrations', to: { service: 'api-development' } },
+						'.',
+					],
+				},
+				{
+					id: 'from-spreadsheets',
+					title: 'From spreadsheets to a web system without stopping operations',
+					body: [
+						'There is no need to switch the spreadsheet off on Friday and the system on on Monday. I turn the rules that live today in formulas and in your team’s heads into validations in the system, and I move the data in stages, one workflow at a time, with the spreadsheet as a fallback while operations continue. I go into detail in ',
+						{
+							label: 'Moving from Excel to a web system without stopping operations',
+							to: { note: 'excel-to-web-system' },
+						},
+						'.',
+					],
+				},
+				{
+					id: 'how-i-build-it',
+					title: 'How I build it to grow without breaking',
+					body: [
+						'I split the system by business domain, each with its own rules, and guard those boundaries with automated tests. That way I can add a new module or change an existing one without breaking the rest. I use Laravel, PHP and MySQL on the backend and React on the frontend. The architecture is explained in ',
+						{ label: 'A modular monolith in Laravel', to: { note: 'modular-monolith-laravel' } },
+						'.',
+					],
+				},
+				{
+					id: 'systems-built',
+					title: 'Systems I have built',
+					projects: [
+						{
+							project: 'financial-disbursement-management',
+							text: 'In production at a financial institution. It cut manual steps in payment validation by 50 %, with 147 REST endpoints and 21 test suites.',
+						},
+						{
+							project: 'credit-management-platform',
+							text: 'Thirteen business domains, access by user, role and branch, and 115 tests guarding the boundaries between modules.',
+						},
+					],
+				},
+				{
+					id: 'custom-or-off-the-shelf',
+					title: 'Custom system or off-the-shelf software?',
+					body: 'If existing software covers your process, starting there is usually cheaper. A custom system makes sense when your rules do not fit that software, when you need to connect several systems, or when the spreadsheets you rely on no longer keep up. In our first conversation I will tell you honestly which of the two suits you.',
+				},
+			],
+			faq: [
+				{
+					question: 'What is custom software development?',
+					answer:
+						'It means building a system around your company’s process instead of bending your process to fit generic software. It does what your operation needs, with your rules, your roles and your reports, and you own the code.',
+				},
+				{
+					question: 'Can I start with one part of the system?',
+					answer:
+						'Yes. The proposal splits the system into stages, and the first one can be the module that causes you the most trouble today. At every delivery you see the progress working.',
+				},
+				{
+					question: 'How much does a custom system cost?',
+					answer:
+						'It depends on the scope, meaning how many modules, roles and reports it has and which systems it integrates with. After a first conversation I send you a proposal with the scope, the stages and the cost of each one.',
+				},
+			],
+			cta: {
+				title: 'Have a process that needs order?',
+				copy: 'Tell me how it works today and I will send you a proposal.',
+				action: 'Tell me about your project',
+			},
+			schema: {
+				name: 'Custom software development',
+				serviceType: 'Custom software development',
+				description:
+					'Web management systems built around each company’s process, with role-based permissions, history and reports.',
+			},
+		},
+		'loan-collections': {
+			name: 'Loan and collections software',
+			tagline: 'Portfolio, payments and arrears in one place',
+			projectLink: 'Custom loan and collections software',
+			meta: {
+				title: 'Custom Loan and Collections Software | Josue Correa',
+				description:
+					'Custom loan management and collections software. Applications, assessment, payment schedules, payments and arrears in one system, with permissions by role and branch.',
+			},
+			hero: {
+				title: 'Custom loan and collections software for lenders',
+				lead: 'I build the lending and collections system that takes every loan from application to final payment, with permissions by role and branch. I have built two of them, and one is in production at a financial institution.',
+				cta: 'Tell me how you manage your portfolio today',
+			},
+			sections: [
+				{
+					id: 'portfolio-in-spreadsheets',
+					title: 'When the portfolio lives in spreadsheets',
+					items: [
+						{
+							label: 'Installments calculated by hand',
+							value: 'Every schedule depends on a formula someone copied, and one mistake repeats across every loan.',
+						},
+						{
+							label: 'Payments confirmed by message',
+							value: 'The cashier sends a WhatsApp, someone updates the sheet, and later nobody knows who validated what.',
+						},
+						{
+							label: 'Arrears found too late',
+							value: 'Without a single record, late payments only show up when the report is put together.',
+						},
+						{
+							label: 'One version per branch',
+							value: 'Each office keeps its own file and the numbers never add up at closing.',
+						},
+					],
+				},
+				{
+					id: 'what-it-covers',
+					title: 'What the system covers',
+					items: [
+						{
+							label: 'Applications and intake',
+							value: 'Client and application records, with their documents and status.',
+						},
+						{
+							label: 'Assessment',
+							value: 'Assessment tailored to each type of client, with the decision and who made it.',
+						},
+						{ label: 'Disbursement', value: 'Approval and recording of the disbursement, without local files.' },
+						{ label: 'Payment schedule', value: 'Installments calculated by the system with your institution’s rules.' },
+						{ label: 'Payments and validation', value: 'Every payment recorded and validated with a date and an owner.' },
+						{ label: 'Collections and arrears', value: 'Tracking of overdue installments and calculation of late fees.' },
+						{ label: 'Rescheduling', value: 'Schedule changes recorded without losing the history.' },
+						{
+							label: 'Portfolio and reports',
+							value: 'Financial reports that come from the records, not from parallel spreadsheets.',
+						},
+					],
+				},
+				{
+					id: 'permissions',
+					title: 'Everyone sees only what they should',
+					body: 'Access is controlled by user, by role and by branch. An advisor sees their own portfolio, the cashier records payments, and the administrator sees every branch. Permissions are checked on the server, not only on screen, and every operation stays in the history with a date and an owner.',
+				},
+				{
+					id: 'results',
+					title: 'Results in real systems',
+					projects: [
+						{
+							project: 'financial-disbursement-management',
+							text: 'In production at a financial institution. 50 % fewer manual steps in payment validation, 147 REST endpoints for loans, payments, installments, portfolio, arrears and rescheduling, and 21 test suites on the critical rules.',
+						},
+						{
+							project: 'credit-management-platform',
+							text: 'From client intake to portfolio tracking, across thirteen business domains, with 115 tests guarding the boundaries between modules.',
+						},
+					],
+				},
+				{
+					id: 'off-the-shelf-or-custom',
+					title: 'Off-the-shelf collections software or a custom system?',
+					body: 'Off-the-shelf collections software works if your credit policy fits what it offers. A custom system makes sense when you have your own assessment rules, products with different terms or several branches with different permissions, or when the system has to connect with what you already use. You also own the code and pay no per-user licenses.',
+				},
+			],
+			faq: [
+				{
+					question: 'Does it work for credit unions, savings banks or lending businesses?',
+					answer:
+						'Yes. If you lend money and collect it in installments, the flow is the same, from application and assessment to disbursement, schedule and collections. What changes are your rules, and those are built to fit you.',
+				},
+				{
+					question: 'Can I move my current portfolio from Excel?',
+					answer:
+						'Yes, in stages and without stopping operations. The system takes over one workflow at a time, payments for example, while the spreadsheet stays as a fallback.',
+					more: [
+						'I explain how in ',
+						{ label: 'Moving from Excel to a web system', to: { note: 'excel-to-web-system' } },
+						'.',
+					],
+				},
+				{
+					question: 'How do I know the calculations are right?',
+					answer:
+						'The critical rules, such as payments, late fees, rescheduling and installment calculation, are covered by automated tests that run on every change.',
+				},
+			],
+			cta: {
+				title: 'Does your portfolio still depend on spreadsheets?',
+				copy: 'Tell me how you record payments and which part of collections still runs in Excel or by hand.',
+				action: 'Tell me about your process',
+			},
+			schema: {
+				name: 'Custom loan and collections software',
+				serviceType: 'Loan management and collections software',
+				description:
+					'A custom web system to manage loan applications, assessment, disbursements, payment schedules, payments, arrears and portfolio reports, with permissions by user, role and branch.',
+				audience: 'Lenders, credit unions and businesses that grant loans',
+			},
+		},
+		'api-development': {
+			name: 'APIs and integrations',
+			tagline: 'Connect your systems to each other',
+			projectLink: 'REST API development',
+			meta: {
+				title: 'REST API Development and Integrations | Josue Correa',
+				description:
+					'REST API development with Laravel for your web frontend and to connect systems that do not talk to each other today. Authentication, permissions and tests included.',
+			},
+			hero: {
+				title: 'REST API development and system integration with Laravel',
+				lead: 'I build APIs that power your web frontend and connect the systems you already use, so data stops being copied by hand.',
+				cta: 'Tell me which systems you need to connect',
+			},
+			sections: [
+				{
+					id: 'what-an-api-does',
+					title: 'What an API does for you',
+					items: [
+						{
+							label: 'A frontend that does not depend on spreadsheets or manual steps',
+							value: 'Your web application reads and saves data through a backend with clear rules.',
+						},
+						{
+							label: 'Systems that talk to each other',
+							value: 'If the same data is typed twice into different programs today, an integration moves it from one to the other.',
+						},
+						{
+							label: 'Reports and documents on demand',
+							value: 'The API generates reports and PDFs from the data, without assembling them by hand.',
+						},
+					],
+				},
+				{
+					id: 'what-i-build',
+					title: 'What I build',
+					items: [
+						{
+							label: 'REST APIs for web frontends',
+							value: 'The full backend of an application in React or the framework you use.',
+						},
+						{
+							label: 'Integration between internal systems',
+							value: 'Connections between your company’s systems that do not talk to each other today.',
+						},
+						{
+							label: 'A backend for a frontend you already have',
+							value: 'If your team already has the interface, I build the API that feeds it.',
+						},
+						{ label: 'Reports and PDFs from the API', value: 'Documents generated from the system’s data.' },
+					],
+				},
+				{
+					id: 'how-i-design-it',
+					title: 'How I design an API that does not break',
+					items: [
+						{
+							label: 'Authentication and permissions on the server',
+							value: 'Every route checks who you are and what you are allowed to do; the screen does not decide.',
+						},
+						{
+							label: 'Validation of every request',
+							value: 'Data is validated before it touches the database.',
+						},
+						{
+							label: 'A route contract with tests',
+							value: [
+								'A test freezes the API’s public routes, so I can reorganize the backend without breaking whoever consumes it. I explain how in ',
+								{ label: 'A route contract in Laravel', to: { note: 'laravel-route-contract' } },
+								'.',
+							],
+						},
+						{
+							label: 'Business rules kept apart from HTTP',
+							value: 'The API receives the request and hands it to a use case, so the logic can be tested on its own.',
+						},
+					],
+				},
+				{
+					id: 'apis-built',
+					title: 'APIs I have built',
+					projects: [
+						{
+							project: 'financial-disbursement-management',
+							text: 'In production at a financial institution, with 147 REST endpoints behind a JWT session for loans, payments, installments, portfolio, arrears and rescheduling, and 21 test suites on the critical rules.',
+						},
+						{
+							project: 'credit-management-platform',
+							text: 'A thirteen-module API guarded by a contract test, so the architecture could be migrated in phases without breaking the frontend.',
+						},
+					],
+				},
+			],
+			faq: [
+				{
+					question: 'Can you connect my system with another one I already use?',
+					answer:
+						'It depends on what that other system offers, which may be an API, file exports or access to its database. I review it in our first conversation and tell you which option is viable before quoting.',
+				},
+				{
+					question: 'Do you work only on the backend if I already have a frontend?',
+					answer: 'Yes. I work alongside your team, we agree on the routes and I build the API your interface needs.',
+				},
+				{
+					question: 'How do you secure an API?',
+					answer:
+						'Private routes require authentication and check permissions on the server. A test verifies that the routes in the contract keep their method, URI, controller and security middleware, so if a change removes a protection, the test fails before it ships.',
+				},
+			],
+			cta: {
+				title: 'Have systems that do not talk to each other?',
+				copy: 'Tell me which ones they are and what data you need to move.',
+				action: 'Tell me about your project',
+			},
+			schema: {
+				name: 'REST API development and integrations',
+				serviceType: 'API development',
+				description:
+					'REST APIs with Laravel for web frontends and integration between systems, with authentication, server-side permissions and automated tests.',
+			},
+		},
+		'web-pages': {
+			name: 'Websites and landing pages',
+			tagline: 'Fast websites with technical SEO',
+			meta: {
+				title: 'Website and Landing Page Development | Josue Correa',
+				description:
+					'Custom websites and landing pages for businesses in Peru and abroad. Fast, with technical SEO and a contact form backed by its own API. Landing pages from US$160.',
+			},
+			hero: {
+				title: 'Websites and landing pages for businesses in Peru and abroad',
+				lead: 'I build custom websites and landing pages, with no templates, that load fast and meet Google’s technical requirements.',
+				cta: 'Tell me about your project',
+			},
+			sections: [
+				{
+					id: 'when-you-need-one',
+					title: 'When you need a new website',
+					intro: 'If any of these sounds familiar, your website is costing you clients.',
+					items: [
+						{
+							label: 'It loads slowly',
+							value: 'People leave before they see it, especially on a phone with mobile data.',
+						},
+						{
+							label: 'You do not show up on Google',
+							value: 'When people search for what you sell, your competitors appear and you do not.',
+						},
+						{
+							label: 'Campaigns with nowhere to land',
+							value: 'You launch a campaign and have no page to send the traffic to.',
+						},
+						{
+							label: 'A form that fails',
+							value: 'Your website’s form does not notify you, or it fills up with spam.',
+						},
+					],
+				},
+				{
+					id: 'what-i-do',
+					title: 'What I do',
+					items: [
+						{
+							label: 'Lead-generation landing page',
+							value: 'A page for a campaign or product, with a form and basic SEO, published on your domain. From US$160, ready in 1 week.',
+						},
+						{
+							label: 'Business website',
+							value: 'Up to five pages to present your company, your services and how to reach you, with technical SEO. From US$540, ready in 3 weeks.',
+						},
+						{
+							label: 'Improving an existing website',
+							value: 'Speed, technical SEO or a rebuild. I review it first and send you a fixed price.',
+						},
+					],
+				},
+				{
+					id: 'how-they-are-built',
+					title: 'How they are built',
+					body: 'They are built with Astro, with no templates or visual builders. The result is lightweight HTML that loads fast on a phone with mobile data. The form is received by its own backend with bot protection, and every message is saved even if the email fails. They use no tracking cookies.',
+				},
+				{
+					id: 'an-example',
+					title: 'An example you can check',
+					body: [
+						'This very website. It is in two languages, has structured data for Google, a social image for every note and a content security policy. The contact form uses a Laravel API I built. You can ',
+						{ label: 'test it on PageSpeed Insights', to: { href: 'https://pagespeed.web.dev/report?url=https://josuecorreaq.com/en/' } },
+						' and see the result for yourself.',
+					],
+				},
+			],
+			faq: [
+				{
+					question: 'What does the price include?',
+					answer:
+						'Design, development, copy refined with you, the form, technical SEO and publishing on your domain. The domain and hosting are paid separately and stay in your name.',
+				},
+				{
+					question: 'Can I edit the website myself?',
+					answer:
+						'Text or image changes you ask for in the first month are included. After that I can make them on request, or set up an editing panel if you need it often.',
+				},
+				{
+					question: 'Why not WordPress?',
+					answer:
+						'An Astro website has no plugins to update and no admin panel to protect, and it loads faster. If you already have WordPress and prefer to keep it, we can look at it in our first conversation.',
+				},
+				{
+					question: 'Do you help with the copy?',
+					answer:
+						'Yes. You tell me about your business and I organize the copy so it reads quickly and answers what your clients are looking for.',
+				},
+			],
+			cta: {
+				title: 'Need a website that brings in clients?',
+				copy: 'Tell me what you sell and who you want to reach.',
+				action: 'Tell me about your project',
+			},
+			schema: {
+				name: 'Website and landing page design and development',
+				serviceType: 'Web development',
+				description:
+					'Custom business websites and landing pages built with Astro, fast, with technical SEO and a contact form backed by its own API.',
+			},
+		},
+	},
 };
 
 const translations = {
@@ -1568,12 +2077,12 @@ const translations = {
 		},
 		services: {
 			meta: {
-				title: 'Custom Software Development in Peru | Josue Correa',
+				title: 'Software Development Services in Peru | Josue Correa',
 				description:
-					'Custom software development: web management systems and REST APIs built with Laravel, PHP and MySQL for businesses in Peru and abroad. Remote, UTC−5.',
+					'Software development for businesses in Peru and abroad. Custom systems, loan and collections software, Laravel APIs, and websites and landing pages. Remote, UTC−5.',
 			},
 			label: 'Services',
-			teaser: 'Custom software development, with web systems and APIs for businesses in Piura, across Peru and abroad.',
+			teaser: 'Custom software development, with web systems, APIs and websites for businesses in Piura, across Peru and abroad.',
 			teaserAction: 'See services',
 			footerAll: 'All services',
 			menuLabel: 'Show the services',
@@ -1582,8 +2091,8 @@ const translations = {
 			projectLinkEyebrow: 'Need a system like this?',
 			languageIndex: 'See the services in Spanish',
 			hero: {
-				title: 'Custom software development in Peru: web systems and APIs',
-				lead: 'I build management systems and APIs for businesses in Piura, across Peru and abroad.',
+				title: 'Software development services in Peru and abroad',
+				lead: 'I am Josue Correa, a backend developer in Piura, Peru. I build management systems, loan and collections software, APIs and websites for businesses in Piura, across Peru and abroad.',
 				cta: 'Tell me about your project',
 				facts: [
 					{ label: 'Location', value: 'Piura, Peru', icon: 'location' },
@@ -1596,10 +2105,18 @@ const translations = {
 					{
 						id: 'custom-web-systems',
 						service: 'custom-software',
-						name: 'Custom web systems',
+						name: 'Custom software development',
 						summary: 'Management applications built around your process, from day-to-day records to reports.',
 						description:
-							'When operations are spread across spreadsheets, email and chat, I build a single system where every record has a date and an owner.',
+							'A web system built for your process, replacing spreadsheets, email and scattered messages with one place where every record has a date and an owner.',
+					},
+					{
+						id: 'loan-and-collections-software',
+						service: 'loan-collections',
+						name: 'Loan and collections software',
+						summary: 'Applications, assessment, schedules, payments and arrears in one flow, with permissions by role and branch.',
+						description:
+							'Applications, assessment, schedules, payments and arrears in one flow, with permissions by role and branch. It is the kind of system I have built the most.',
 					},
 					{
 						id: 'rest-apis-and-integrations',
@@ -1607,7 +2124,15 @@ const translations = {
 						name: 'REST APIs and integrations',
 						summary: 'APIs for your web frontend and to connect the systems your business already uses.',
 						description:
-							'I design APIs that power a web frontend and connect the systems your business already uses, so data moves on its own instead of being copied by hand.',
+							'REST APIs with Laravel for your web frontend and so the systems you already use pass data to each other, without copying it by hand.',
+					},
+					{
+						id: 'websites-and-landing-pages',
+						service: 'web-pages',
+						name: 'Websites and landing pages',
+						summary: 'Fast business websites and landing pages, with technical SEO and a form that reaches you.',
+						description:
+							'Custom business websites and landing pages, fast, with technical SEO and a contact form backed by its own API. Landing pages from US$160.',
 					},
 				],
 			},
@@ -1652,28 +2177,13 @@ const translations = {
 				title: 'Frequently asked questions',
 				items: [
 					{
-						question: 'What is custom software development?',
-						answer:
-							'It means building a system around your company’s process instead of bending your process to fit generic software. The system does what your operation needs, with your rules, your roles and your reports, and you own the code.',
-					},
-					{
-						question: 'Should I get custom software or an off-the-shelf product?',
-						answer:
-							'If existing software covers your process, starting there is usually cheaper. Custom software makes sense when your rules do not fit that product, when you need several systems connected, or when the spreadsheets you rely on today no longer keep up.',
-					},
-					{
-						question: 'How much does a custom system cost?',
-						answer:
-							'It depends on the scope, meaning how many modules, how many roles and permissions, which reports you need and which systems it integrates with. After a first conversation I send you a proposal with what will be built, the stages and the cost of each one.',
-					},
-					{
 						question: 'How long does it take?',
 						answer:
 							'A small system takes one to two months. A complex system depends on the scope. The proposal sets stages with dates, and at each delivery you see the system working.',
 					},
 					{
 						question: 'Do you work on-site or remotely?',
-						answer: 'On-site in Piura. For the rest of Peru and clients abroad I work remotely, with video calls.',
+						answer: 'On-site in Piura. For the rest of Peru and abroad I work remotely, with video calls.',
 					},
 					{
 						question: 'What happens after delivery?',
