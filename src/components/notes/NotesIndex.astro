@@ -30,9 +30,10 @@ const t = useTranslations(locale).notes;
 	</p>
 </header>
 
-<section class="page-shell border-t border-line py-section" aria-label={t.label}>
+<section class:list={['page-shell border-t border-line pb-section', notes.length === 0 && 'pt-section']} aria-label={t.label}>
+	{/* The section's top rule is the list's first divider, so the first note sits right under it. */}
 	{notes.length > 0 ? (
-		<ul class="border-t border-line">
+		<ul>
 			{notes.map((note) => (
 				<li>
 					<LinkRow

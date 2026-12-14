@@ -30,8 +30,8 @@ const title = brandedTitle.length <= 60 ? brandedTitle : note.title;
 // Each note has its own card with its title, rendered at build time by src/pages/og.
 const socialImage = new URL(noteOgImagePath(note), siteUrl);
 const socialImageAlt = locale === 'es'
-	? `Nota técnica de Josué Correa Quispe: ${note.title}`
-	: `Technical note by Josué Correa Quispe: ${note.title}`;
+	? `Nota de Josué Correa Quispe: ${note.title}`
+	: `Note by Josué Correa Quispe: ${note.title}`;
 const structuredData = createNoteSchema({
 	locale,
 	siteUrl,

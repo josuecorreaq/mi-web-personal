@@ -31,15 +31,15 @@ export const GET: APIRoute = async ({ site }) => {
 		...(enNotes.length > 0 ? [`[Notes](${url(notesPaths.en)})`] : []),
 	];
 	const notesSection = hasNotes
-		? `## Technical notes
+		? `## Notes
 
-- ${indexLinks.join(' / ')}: technical notes drawn from the case studies above.
+- ${indexLinks.join(' / ')}: notes for business owners and developers, drawn from real projects and the case studies above.
 ${noteLines.join('\n')}
 
 `
 		: '';
 	const indexablePages = hasNotes
-		? 'the two services indexes, the eight service pages (four per language), the four case-study pages and the technical notes listed above'
+		? 'the two services indexes, the eight service pages (four per language), the four case-study pages and the notes listed above'
 		: 'the two services indexes, the eight service pages (four per language) and the four case-study pages listed above';
 	const feeds = [
 		...(esNotes.length > 0 ? [`- [Notas RSS](${url(getNotesFeedPath('es'))})`] : []),

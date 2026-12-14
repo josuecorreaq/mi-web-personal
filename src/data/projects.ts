@@ -108,7 +108,6 @@ const projectDefinitions = [
 
 export const projectPageCopy = {
 	es: {
-		back: 'Volver a proyectos',
 		role: 'Rol',
 		stack: 'Tecnologías',
 		context: 'Contexto operativo',
@@ -125,7 +124,6 @@ export const projectPageCopy = {
 		contactAction: 'Contáctame',
 	},
 	en: {
-		back: 'Back to projects',
 		role: 'Role',
 		stack: 'Technologies',
 		context: 'Operational context',

@@ -10,16 +10,17 @@ const { label, items, class: className } = Astro.props;
 ---
 
 <nav aria-label={label} class={className}>
-	<ol class="flex flex-wrap items-center gap-x-2 font-mono text-[0.8125rem] text-muted">
+	<ol class="flex items-center gap-x-2 font-mono text-[0.8125rem] text-muted">
 		{items.map((item, index) => (
-			<li class="flex items-center gap-x-2">
+			// The links keep their width; a long last crumb (a note's title) shortens on one line instead of wrapping.
+			<li class:list={['flex items-center gap-x-2', item.href ? 'shrink-0' : 'min-w-0']}>
 				{index > 0 && <span aria-hidden="true">›</span>}
 				{item.href ? (
 					<a href={item.href} class="inline-flex min-h-11 items-center transition-colors hover:text-accent">
 						{item.label}
 					</a>
 				) : (
-					<span aria-current="page" class="text-ink">{item.label}</span>
+					<span aria-current="page" class="truncate text-ink">{item.label}</span>
 				)}
 			</li>
 		))}
