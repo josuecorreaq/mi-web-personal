@@ -1,6 +1,6 @@
 ---
-import ArrowLeft from '@lucide/astro/icons/arrow-left';
 import { render } from 'astro:content';
+import Breadcrumbs from '../common/Breadcrumbs.astro';
 import ContactBand from '../common/ContactBand.astro';
 import LinkRow from '../common/LinkRow.astro';
 import MetaList from '../common/MetaList.astro';
@@ -17,6 +17,7 @@ interface Props {
 
 const { locale, note } = Astro.props;
 const t = useTranslations(locale).notes;
+const services = useTranslations(locale).services;
 const { Content } = await render(note.entry);
 const project = note.project ? getProjectById(locale, note.project) : undefined;
 const meta = [
@@ -28,19 +29,19 @@ const meta = [
 	// Drafts only reach the dev server; the mark keeps one from passing for a published note there.
 	...(note.entry.data.draft ? [locale === 'es' ? 'Borrador' : 'Draft'] : []),
 ];
+// Same trail as the note's BreadcrumbList in createNoteSchema.
+const crumbs = [
+	{ label: services.breadcrumbHome, href: getLocalePath(locale) },
+	{ label: t.label, href: notesPaths[locale] },
+	{ label: note.title },
+];
 ---
 
 <article>
 	<header class="page-shell pb-section pt-[clamp(1.5rem,4vw,3rem)]">
-		<a
-			href={notesPaths[locale]}
-			class="group inline-flex min-h-11 items-center gap-2 font-mono text-[0.8125rem] text-muted transition-colors hover:text-accent"
-		>
-			<ArrowLeft class="size-4 transition-transform duration-200 group-hover:-translate-x-[3px]" aria-hidden="true" stroke-width={1.8} />
-			{t.back}
-		</a>
+		<Breadcrumbs label={services.breadcrumbLabel} items={crumbs} />
 
-		<MetaList items={meta} class="mt-block font-mono text-[0.8125rem] text-muted" />
+		<MetaList items={meta} class="mt-6 font-mono text-[0.8125rem] text-muted" />
 		<h1 class="ml-(--optical-inset) mt-4.5 max-w-[18em] text-balance type-page-title" data-animate-text="words">
 			{note.title}
 		</h1>
@@ -79,7 +80,7 @@ const meta = [
 		action={t.contactAction}
 		href={`${getLocalePath(locale)}#contacto`}
 		secondaryHref={servicesPaths[locale]}
-		secondaryAction={useTranslations(locale).services.teaserAction}
+		secondaryAction={services.teaserAction}
 	/>
 </article>
 

@@ -213,6 +213,12 @@ export const createProjectSchema = ({
 				{
 					'@type': 'ListItem',
 					position: 2,
+					name: locale === 'es' ? 'Proyectos' : 'Projects',
+					item: new URL(locale === 'es' ? '/#proyectos' : '/en/#proyectos', siteUrl).toString(),
+				},
+				{
+					'@type': 'ListItem',
+					position: 3,
 					name: projectName,
 					item: pageUrl.toString(),
 				},
