@@ -1,12 +1,17 @@
 ---
+import RichText from '../common/RichText.astro';
+import type { Locale } from '../../i18n/config';
+import type { RichText as RichTextCopy } from '../../i18n/translations';
 
 interface Props {
 	name: string;
-	items: readonly { readonly question: string; readonly answer: string }[];
+	/** `more` closes the answer with a pointer to another page; the schema keeps only `answer`. */
+	items: readonly { readonly question: string; readonly answer: string; readonly more?: RichTextCopy }[];
+	locale: Locale;
 	class?: string;
 }
 
-const { name, items, class: className } = Astro.props;
+const { name, items, locale, class: className } = Astro.props;
 ---
 
 <div class:list={['border-t border-line', className]}>
@@ -35,7 +40,10 @@ const { name, items, class: className } = Astro.props;
 					<path class="faq-toggle-bar" d="M18 13v10" />
 				</svg>
 			</summary>
-			<p class="faq-answer max-w-[38em] pb-6 text-pretty leading-relaxed text-muted">{item.answer}</p>
+			<p class="faq-answer max-w-[38em] pb-6 text-pretty leading-relaxed text-muted">
+				{item.answer}
+				{item.more && <>{' '}<RichText text={item.more} locale={locale} /></>}
+			</p>
 		</details>
 	))}
 </div>

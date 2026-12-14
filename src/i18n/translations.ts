@@ -1,4 +1,1065 @@
 import type { Locale } from './config';
+import type { Project } from '../data/projects';
+import type { LinkTarget, ServiceId } from '../data/services';
+
+/** Copy that may carry inline links to other pages of the site, resolved when the page renders. */
+export type RichText = string | readonly (string | { readonly label: string; readonly to: LinkTarget })[];
+
+/** One service page. The rows render in order; each one may open with prose, list labelled items, cite case studies and close with prose. */
+export interface ServicePageCopy {
+	/** Short name for the nav, the breadcrumbs and the footer. */
+	readonly name: string;
+	/** One line under the name in the header's services menu: what the service is for. */
+	readonly tagline: string;
+	/** Anchor of the link a case study gives to this page. */
+	readonly projectLink?: string;
+	readonly meta: { readonly title: string; readonly description: string };
+	readonly hero: { readonly title: string; readonly lead: string; readonly cta: string };
+	readonly sections: readonly {
+		readonly id: string;
+		readonly title: string;
+		readonly intro?: RichText;
+		readonly items?: readonly { readonly label: string; readonly value: RichText }[];
+		readonly projects?: readonly { readonly project: Project['id']; readonly text: string }[];
+		readonly body?: RichText;
+	}[];
+	readonly faq: readonly {
+		readonly question: string;
+		/** Plain text: it also goes into the FAQPage schema. */
+		readonly answer: string;
+		/** A closing pointer shown on the page only. */
+		readonly more?: RichText;
+	}[];
+	readonly cta: { readonly title: string; readonly copy: string; readonly action: string };
+	readonly schema: {
+		readonly name: string;
+		readonly serviceType: string;
+		readonly description: string;
+		readonly audience?: string;
+	};
+}
+
+/** Service pages by language; a language shows them once it has its copy here. */
+export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageCopy>>> = {
+	es: {
+		'custom-software': {
+			name: 'Software a medida',
+			tagline: 'Sistemas internos para tus operaciones',
+			meta: {
+				title: 'Desarrollo de software a medida en Perú | Josué Correa',
+				description:
+					'Desarrollo de software a medida en Piura y todo Perú. Sistemas web de gestión con tus datos en un solo lugar, permisos por rol y reportes que salen solos.',
+			},
+			hero: {
+				title: 'Desarrollo de software a medida para empresas en Piura y todo Perú',
+				lead: 'Construyo software a medida para tu proceso, no al revés. Un sistema web de gestión que reemplaza el Excel, los correos y los mensajes sueltos, con fecha y responsable en cada registro.',
+				cta: 'Cuéntame tu proyecto',
+			},
+			sections: [
+				{
+					id: 'cuando-conviene',
+					title: 'Cuándo te conviene un sistema a medida',
+					intro: 'Si alguno de estos casos te suena, tu operación ya superó a las hojas de cálculo.',
+					items: [
+						{
+							label: 'Excel como sistema',
+							value: 'La operación depende de archivos que se copian, se pisan y nadie sabe cuál es la versión buena.',
+						},
+						{
+							label: 'Aprobaciones por chat',
+							value: 'Las autorizaciones llegan por WhatsApp o correo, y después no queda registro de quién aprobó qué ni cuándo.',
+						},
+						{
+							label: 'Reportes a mano',
+							value: 'Cada cierre de mes alguien arma los reportes copiando datos de varios lados.',
+						},
+						{
+							label: 'Datos escritos dos veces',
+							value: 'Los mismos datos se cargan en programas distintos porque no se comunican.',
+						},
+					],
+					body: 'Un sistema a medida reúne los datos en un solo lugar, con reglas que se aplican siempre igual.',
+				},
+				{
+					id: 'que-incluye',
+					title: 'Qué incluye un sistema a medida',
+					items: [
+						{
+							label: 'Registros con fecha y responsable',
+							value: 'Cada operación queda guardada con quién la hizo y cuándo.',
+						},
+						{
+							label: 'Permisos por rol',
+							value: 'Cada persona ve y hace solo lo que le corresponde, validado en el servidor.',
+						},
+						{ label: 'Historial consultable', value: 'Puedes revisar qué cambió, quién lo cambió y cuándo.' },
+						{
+							label: 'Reportes y PDFs',
+							value: 'Constancias y reportes generados desde los datos del sistema, sin armarlos a mano.',
+						},
+						{
+							label: 'Panel web',
+							value: 'Una interfaz en React que tu equipo usa desde el navegador, sin instalar nada.',
+						},
+					],
+				},
+				{
+					id: 'que-construyo',
+					title: 'Qué sistemas construyo',
+					items: [
+						{
+							label: 'Operación interna',
+							value: 'Registros diarios, aprobaciones y seguimiento de tareas que hoy viven en Excel, correo o WhatsApp.',
+						},
+						{
+							label: 'Pagos y desembolsos',
+							value: 'Registro, validación y aprobación de pagos con historial de quién hizo qué.',
+						},
+						{
+							label: 'Créditos y cobranzas',
+							value: [
+								'El ciclo completo de un préstamo, con su propia página de ',
+								{ label: 'sistema de cobranzas y créditos', to: { service: 'loan-collections' } },
+								'.',
+							],
+						},
+						{
+							label: 'Reportes y documentos',
+							value: 'Reportes, constancias y PDFs que salen de los datos del sistema.',
+						},
+					],
+					body: [
+						'Si tu sistema necesita conectarse con otros que ya usas, lo resuelvo con una API; lo explico en ',
+						{ label: 'APIs e integraciones', to: { service: 'api-development' } },
+						'.',
+					],
+				},
+				{
+					id: 'de-excel-a-sistema',
+					title: 'De Excel a un sistema web sin parar la operación',
+					body: [
+						'No hace falta apagar el Excel un viernes y encender el sistema el lunes. Convierto las reglas que hoy viven en fórmulas y en la cabeza de tu equipo en validaciones del sistema, y migro los datos por etapas, un flujo a la vez, con la hoja como respaldo mientras la operación sigue. Lo cuento con detalle en ',
+						{
+							label: 'Migrar de Excel a un sistema web sin parar la operación',
+							to: { note: 'migrar-de-excel-a-sistema-web' },
+						},
+						'.',
+					],
+				},
+				{
+					id: 'como-lo-construyo',
+					title: 'Cómo lo construyo para que crezca sin romperse',
+					body: [
+						'Separo el sistema por dominios del negocio, cada uno con sus propias reglas, y protejo esas fronteras con pruebas automatizadas. Así puedo agregar un módulo nuevo o cambiar uno existente sin romper el resto. Uso Laravel, PHP y MySQL en el backend y React en el frontend. La arquitectura está explicada en ',
+						{ label: 'Monolito modular en Laravel', to: { note: 'monolito-modular-laravel' } },
+						'.',
+					],
+				},
+				{
+					id: 'sistemas-construidos',
+					title: 'Sistemas que ya construí',
+					projects: [
+						{
+							project: 'financial-disbursement-management',
+							text: 'En producción en una entidad del sector financiero. Redujo un 50 % los pasos manuales al validar pagos, con 147 endpoints REST y 21 suites de pruebas.',
+						},
+						{
+							project: 'credit-management-platform',
+							text: 'Trece dominios de negocio, acceso por usuario, rol y sede, y 115 tests que vigilan las fronteras entre módulos.',
+						},
+					],
+				},
+				{
+					id: 'a-medida-o-ya-hecho',
+					title: '¿Sistema a medida o software ya hecho?',
+					body: 'Si un software existente cubre tu proceso, suele ser más barato empezar por ahí. Un sistema a medida conviene cuando tus reglas no encajan en ese software, cuando necesitas conectar varios sistemas o cuando dependes de hojas de cálculo que ya no alcanzan. En la primera conversación te digo con franqueza cuál de los dos te conviene.',
+				},
+			],
+			faq: [
+				{
+					question: '¿Qué es el desarrollo de software a medida?',
+					answer:
+						'Es construir un sistema pensado para el proceso de tu empresa, en lugar de adaptar tu proceso a un programa genérico. Hace lo que tu operación necesita, con tus reglas, tus roles y tus reportes, y el código queda a tu nombre.',
+				},
+				{
+					question: '¿Puedo empezar por una parte del sistema?',
+					answer:
+						'Sí. La propuesta divide el sistema en etapas, y la primera puede ser el módulo que hoy te causa más problemas. En cada entrega ves el avance funcionando.',
+				},
+				{
+					question: '¿Cuánto cuesta un sistema a medida?',
+					answer:
+						'Depende del alcance, es decir de cuántos módulos, roles y reportes tenga y con qué sistemas se integre. Después de una primera conversación te envío una propuesta con el alcance, las etapas y el costo de cada una.',
+				},
+			],
+			cta: {
+				title: '¿Tienes un proceso que ordenar?',
+				copy: 'Cuéntame cómo funciona hoy y te envío una propuesta.',
+				action: 'Cuéntame tu proyecto',
+			},
+			schema: {
+				name: 'Desarrollo de software a medida',
+				serviceType: 'Desarrollo de software a medida',
+				description:
+					'Sistemas web de gestión hechos a la medida del proceso de cada empresa, con permisos por rol, historial y reportes.',
+			},
+		},
+		'loan-collections': {
+			name: 'Sistema de cobranzas y créditos',
+			tagline: 'Cartera, pagos y moras en un solo lugar',
+			projectLink: 'Sistema de cobranzas y créditos a medida',
+			meta: {
+				title: 'Sistema de cobranzas y créditos a medida | Josué Correa',
+				description:
+					'Software de cobranza y créditos a medida. Solicitudes, evaluación, cronogramas, pagos y mora en un solo sistema, con permisos por rol y por sede.',
+			},
+			hero: {
+				title: 'Sistema de cobranzas y créditos a medida para financieras y empresas que prestan',
+				lead: 'Construyo el sistema de créditos y cobranza que lleva cada préstamo desde la solicitud hasta el último pago, con permisos por rol y por sede. Ya construí dos así, y uno está en producción en una entidad del sector financiero.',
+				cta: 'Cuéntame cómo gestionas tu cartera hoy',
+			},
+			sections: [
+				{
+					id: 'cartera-en-excel',
+					title: 'Cuando la cartera vive en Excel',
+					items: [
+						{
+							label: 'Cuotas calculadas a mano',
+							value: 'Cada cronograma depende de una fórmula que alguien copió, y un error se repite en todos los créditos.',
+						},
+						{
+							label: 'Pagos validados por mensaje',
+							value: 'Caja avisa por WhatsApp, alguien actualiza la hoja y nadie sabe después quién validó qué.',
+						},
+						{
+							label: 'Mora que se descubre tarde',
+							value: 'Sin un registro único, los atrasos aparecen recién al armar el reporte.',
+						},
+						{
+							label: 'Una versión por sede',
+							value: 'Cada oficina lleva su propio archivo y los números nunca cuadran al cierre.',
+						},
+					],
+				},
+				{
+					id: 'que-cubre',
+					title: 'Qué cubre el sistema',
+					items: [
+						{
+							label: 'Solicitudes y admisión',
+							value: 'Registro del cliente y de la solicitud, con sus documentos y su estado.',
+						},
+						{
+							label: 'Evaluación',
+							value: 'Evaluación diferenciada según el tipo de cliente, con la decisión y quién la tomó.',
+						},
+						{ label: 'Desembolso', value: 'Aprobación y registro del desembolso, sin archivos locales.' },
+						{ label: 'Cronograma de pagos', value: 'Cuotas calculadas por el sistema con las reglas de tu entidad.' },
+						{ label: 'Pagos y validación', value: 'Registro y validación de cada pago con fecha y responsable.' },
+						{ label: 'Cobranza y mora', value: 'Seguimiento de cuotas vencidas y cálculo de la mora.' },
+						{ label: 'Reprogramación', value: 'Cambios de cronograma registrados, sin perder el historial.' },
+						{
+							label: 'Cartera y reportes',
+							value: 'Reportes financieros que salen de los registros, no de hojas paralelas.',
+						},
+					],
+				},
+				{
+					id: 'permisos',
+					title: 'Cada persona ve solo lo que le corresponde',
+					body: 'El acceso se controla por usuario, por rol y por sede. Un asesor ve su cartera, caja registra pagos, y el administrador ve todas las sedes. Los permisos se validan en el servidor, no solo en la pantalla, y cada operación queda en el historial con fecha y responsable.',
+				},
+				{
+					id: 'resultados',
+					title: 'Resultados en sistemas reales',
+					projects: [
+						{
+							project: 'financial-disbursement-management',
+							text: 'En producción en una entidad del sector financiero. 50 % menos pasos manuales al validar pagos, 147 endpoints REST para préstamos, pagos, cuotas, cartera, moras y reprogramación, y 21 suites de pruebas sobre las reglas críticas.',
+						},
+						{
+							project: 'credit-management-platform',
+							text: 'Del ingreso del cliente al seguimiento de cartera, en trece dominios de negocio, con 115 tests que vigilan las fronteras entre módulos.',
+						},
+					],
+				},
+				{
+					id: 'comercial-o-a-medida',
+					title: '¿Software de cobranza comercial o a medida?',
+					body: 'Un software de cobranza comercial sirve si tu política de créditos encaja en lo que trae. Un sistema a medida conviene cuando tienes reglas propias de evaluación, productos con condiciones distintas o varias sedes con permisos diferentes, o cuando necesitas que el sistema se conecte con lo que ya usas. Además, el código queda a tu nombre y no pagas licencias por usuario.',
+				},
+			],
+			faq: [
+				{
+					question: '¿Sirve para cooperativas, cajas o casas de préstamo?',
+					answer:
+						'Sí. Si prestas dinero y lo cobras en cuotas, el flujo es el mismo, de la solicitud y la evaluación al desembolso, el cronograma y la cobranza. Lo que cambia son tus reglas, y esas se construyen a tu medida.',
+				},
+				{
+					question: '¿Puedo pasar mi cartera actual desde Excel?',
+					answer:
+						'Sí, por etapas y sin detener la operación. El sistema toma un flujo a la vez, por ejemplo los pagos, mientras la hoja queda como respaldo.',
+					more: [
+						'Lo explico en ',
+						{ label: 'Migrar de Excel a un sistema web', to: { note: 'migrar-de-excel-a-sistema-web' } },
+						'.',
+					],
+				},
+				{
+					question: '¿Cómo sé que los cálculos son correctos?',
+					answer:
+						'Las reglas críticas, como pagos, moras, reprogramaciones y el cálculo de cuotas, quedan cubiertas por pruebas automatizadas que se ejecutan con cada cambio.',
+				},
+			],
+			cta: {
+				title: '¿Tu cartera todavía depende de hojas de cálculo?',
+				copy: 'Cuéntame cómo registras los pagos y qué parte de la cobranza sigue en Excel o se hace a mano.',
+				action: 'Cuéntame tu proceso',
+			},
+			schema: {
+				name: 'Sistema de cobranzas y créditos a medida',
+				serviceType: 'Software de cobranzas y créditos',
+				description:
+					'Sistema web a medida para gestionar solicitudes, evaluación, desembolsos, cronogramas, pagos, mora y reportes de cartera, con permisos por usuario, rol y sede.',
+				audience: 'Financieras, cooperativas y empresas que otorgan créditos',
+			},
+		},
+		'api-development': {
+			name: 'APIs e integraciones',
+			tagline: 'Conecta tus sistemas entre sí',
+			projectLink: 'Desarrollo de APIs REST',
+			meta: {
+				title: 'Desarrollo de APIs REST e integraciones | Josué Correa',
+				description:
+					'Desarrollo de APIs REST con Laravel para tu frontend web y para conectar sistemas que hoy no se comunican. Autenticación, permisos y pruebas incluidos.',
+			},
+			hero: {
+				title: 'Desarrollo de APIs REST e integración de sistemas con Laravel',
+				lead: 'Desarrollo APIs que sostienen tu frontend web y conectan los sistemas que ya usas, para que los datos dejen de copiarse a mano.',
+				cta: 'Cuéntame qué sistemas necesitas conectar',
+			},
+			sections: [
+				{
+					id: 'para-que-sirve',
+					title: 'Para qué te sirve una API',
+					items: [
+						{
+							label: 'Un frontend que no depende de hojas ni de procesos manuales',
+							value: 'Tu aplicación web lee y guarda datos en un backend con reglas claras.',
+						},
+						{
+							label: 'Sistemas que se hablan',
+							value: 'Si hoy el mismo dato se escribe dos veces en programas distintos, una integración lo pasa de uno a otro.',
+						},
+						{
+							label: 'Reportes y documentos al momento',
+							value: 'La API genera reportes y PDFs desde los datos, sin armarlos a mano.',
+						},
+					],
+				},
+				{
+					id: 'que-construyo',
+					title: 'Qué construyo',
+					items: [
+						{
+							label: 'APIs REST para frontends web',
+							value: 'El backend completo de una aplicación en React o en el framework que uses.',
+						},
+						{
+							label: 'Integración entre sistemas internos',
+							value: 'Conexión entre los sistemas de tu empresa que hoy no se comunican.',
+						},
+						{
+							label: 'Backend para un frontend que ya tienes',
+							value: 'Si tu equipo ya tiene la interfaz, construyo la API que la alimenta.',
+						},
+						{ label: 'Reportes y PDFs desde la API', value: 'Documentos generados con los datos del sistema.' },
+					],
+				},
+				{
+					id: 'como-la-diseno',
+					title: 'Cómo diseño una API que no se rompe',
+					items: [
+						{
+							label: 'Autenticación y permisos en el servidor',
+							value: 'Cada ruta comprueba quién eres y qué puedes hacer; la pantalla no decide.',
+						},
+						{
+							label: 'Validación de cada petición',
+							value: 'Los datos se validan antes de tocar la base de datos.',
+						},
+						{
+							label: 'Contrato de rutas con pruebas',
+							value: [
+								'Un test congela las rutas públicas de la API, así puedo reorganizar el backend sin romper a quien la consume. Lo explico en ',
+								{ label: 'Contrato de rutas en Laravel', to: { note: 'contrato-de-rutas-laravel' } },
+								'.',
+							],
+						},
+						{
+							label: 'Reglas de negocio separadas del HTTP',
+							value: 'La API recibe la petición y la entrega a un caso de uso, de modo que la lógica se prueba sola.',
+						},
+					],
+				},
+				{
+					id: 'apis-construidas',
+					title: 'APIs que ya construí',
+					projects: [
+						{
+							project: 'financial-disbursement-management',
+							text: 'En producción en una entidad del sector financiero, con 147 endpoints REST sobre sesión JWT para préstamos, pagos, cuotas, cartera, moras y reprogramación, y 21 suites de pruebas sobre las reglas críticas.',
+						},
+						{
+							project: 'credit-management-platform',
+							text: 'API de trece módulos protegida por un test de contrato, para migrar la arquitectura por fases sin romper el frontend.',
+						},
+					],
+				},
+			],
+			faq: [
+				{
+					question: '¿Puedes conectar mi sistema con otro que ya uso?',
+					answer:
+						'Depende de lo que ofrezca ese otro sistema, que puede ser una API, exportaciones de archivos o acceso a su base de datos. Lo reviso en la primera conversación y te digo qué opción es viable antes de cotizar.',
+				},
+				{
+					question: '¿Trabajas solo el backend si ya tengo frontend?',
+					answer: 'Sí. Me integro con tu equipo, acordamos las rutas y construyo la API que tu interfaz necesita.',
+				},
+				{
+					question: '¿Cómo proteges una API?',
+					answer:
+						'Las rutas privadas exigen autenticación y comprueban los permisos en el servidor. Un test verifica que las rutas incluidas en el contrato conserven su método, URI, controlador y middleware de seguridad, así que si un cambio quita una protección, la prueba falla antes de publicarse.',
+				},
+			],
+			cta: {
+				title: '¿Tienes sistemas que no se hablan entre sí?',
+				copy: 'Cuéntame cuáles son y qué datos necesitas mover.',
+				action: 'Cuéntame tu proyecto',
+			},
+			schema: {
+				name: 'Desarrollo de APIs REST e integraciones',
+				serviceType: 'Desarrollo de APIs',
+				description:
+					'APIs REST con Laravel para frontends web e integración entre sistemas, con autenticación, permisos en el servidor y pruebas automatizadas.',
+			},
+		},
+		'web-pages': {
+			name: 'Páginas web y landings',
+			tagline: 'Webs rápidas con SEO técnico',
+			meta: {
+				title: 'Diseño de páginas web y landings en Perú | Josué Correa',
+				description:
+					'Páginas web y landing pages a medida en Piura y todo Perú. Rápidas, con SEO técnico y un formulario conectado a un backend propio. Landing desde S/ 599.',
+			},
+			hero: {
+				title: 'Páginas web y landings para empresas en Piura y todo Perú',
+				lead: 'Hago webs y landing pages a medida, sin plantillas, que cargan rápido y cumplen los requisitos técnicos de Google.',
+				cta: 'Cuéntame tu proyecto',
+			},
+			sections: [
+				{
+					id: 'cuando-conviene',
+					title: 'Cuándo te conviene una web nueva',
+					intro: 'Si alguno de estos casos te suena, tu web te está costando clientes.',
+					items: [
+						{
+							label: 'Tarda en cargar',
+							value: 'La gente se va antes de verla, sobre todo desde el celular con datos móviles.',
+						},
+						{
+							label: 'No apareces en Google',
+							value: 'Cuando buscan lo que vendes, aparece tu competencia y tú no.',
+						},
+						{
+							label: 'Campañas sin destino',
+							value: 'Lanzas una campaña y no tienes una página a la que mandar el tráfico.',
+						},
+						{
+							label: 'Formulario que falla',
+							value: 'El formulario de tu web no te avisa o se llena de spam.',
+						},
+					],
+				},
+				{
+					id: 'que-hago',
+					title: 'Qué hago',
+					items: [
+						{
+							label: 'Landing de captación',
+							value: 'Una página para una campaña o producto, con formulario y SEO básico, publicada en tu dominio. Desde S/ 599, lista en 1 semana.',
+						},
+						{
+							label: 'Web corporativa',
+							value: 'Hasta cinco páginas para presentar tu empresa, tus servicios y tu contacto, con SEO técnico. Desde S/ 1 999, lista en 3 semanas.',
+						},
+						{
+							label: 'Mejora de una web existente',
+							value: 'Velocidad, SEO técnico o rehacerla. La reviso primero y te paso un precio cerrado.',
+						},
+					],
+				},
+				{
+					id: 'como-estan-hechas',
+					title: 'Cómo están hechas',
+					body: 'Están hechas con Astro, sin plantillas ni constructores visuales. El resultado es HTML ligero que carga rápido en un celular con datos móviles. El formulario lo recibe un backend propio con protección contra bots, y cada mensaje queda guardado aunque falle el correo. No usan cookies de seguimiento.',
+				},
+				{
+					id: 'un-ejemplo',
+					title: 'Un ejemplo que puedes revisar',
+					body: [
+						'Esta misma web. Está en dos idiomas, tiene datos estructurados para Google, una imagen para redes por cada nota y política de seguridad de contenido. El formulario de contacto usa una API en Laravel hecha por mí. Puedes ',
+						{ label: 'medirla en PageSpeed Insights', to: { href: 'https://pagespeed.web.dev/report?url=https://josuecorreaq.com/' } },
+						' y ver el resultado tú mismo.',
+					],
+				},
+			],
+			faq: [
+				{
+					question: '¿Qué incluye el precio?',
+					answer:
+						'Diseño, desarrollo, textos ajustados contigo, formulario, SEO técnico y publicación en tu dominio. El dominio y el hosting se pagan aparte y quedan a tu nombre.',
+				},
+				{
+					question: '¿Puedo editar la web yo mismo?',
+					answer:
+						'Los cambios de texto o imágenes que pidas en el primer mes van incluidos. Después puedo hacerlos por encargo, o dejarte un panel de edición si lo necesitas a menudo.',
+				},
+				{
+					question: '¿Por qué no WordPress?',
+					answer:
+						'Una web en Astro no tiene plugins que actualizar ni panel que proteger, y carga más rápido. Si ya tienes WordPress y prefieres mantenerlo, lo revisamos en la primera conversación.',
+				},
+				{
+					question: '¿Ayudas con los textos?',
+					answer:
+						'Sí. Tú me cuentas tu negocio y yo los ordeno para que se entiendan rápido y respondan lo que busca tu cliente.',
+				},
+			],
+			cta: {
+				title: '¿Necesitas una web que traiga clientes?',
+				copy: 'Cuéntame qué vendes y a quién quieres llegar.',
+				action: 'Cuéntame tu proyecto',
+			},
+			schema: {
+				name: 'Diseño y desarrollo de páginas web y landings',
+				serviceType: 'Desarrollo web',
+				description:
+					'Páginas web corporativas y landing pages a medida con Astro, rápidas, con SEO técnico y un formulario conectado a un backend propio.',
+			},
+		},
+	},
+	en: {
+		'custom-software': {
+			name: 'Custom software',
+			tagline: 'Internal systems for your operations',
+			meta: {
+				title: 'Custom Software Development in Peru | Josue Correa',
+				description:
+					'Custom software development for businesses in Peru and abroad. Web management systems with your data in one place, role-based permissions and reports that build themselves.',
+			},
+			hero: {
+				title: 'Custom software development for businesses in Peru and abroad',
+				lead: 'I build custom software around your process, not the other way around. A web management system that replaces spreadsheets, email threads and scattered messages, with a date and an owner on every record.',
+				cta: 'Tell me about your project',
+			},
+			sections: [
+				{
+					id: 'when-it-fits',
+					title: 'When a custom system makes sense',
+					intro: 'If any of these sounds familiar, your operation has outgrown spreadsheets.',
+					items: [
+						{
+							label: 'Spreadsheets as the system',
+							value: 'Operations depend on files that get copied and overwritten, and nobody knows which version is the right one.',
+						},
+						{
+							label: 'Approvals over chat',
+							value: 'Sign-offs arrive by WhatsApp or email, and afterwards there is no record of who approved what or when.',
+						},
+						{
+							label: 'Reports by hand',
+							value: 'At every month-end someone builds the reports by copying data from several places.',
+						},
+						{
+							label: 'Data entered twice',
+							value: 'The same data is typed into different programs because they do not talk to each other.',
+						},
+					],
+					body: 'A custom system brings the data into one place, with rules that are applied the same way every time.',
+				},
+				{
+					id: 'what-it-includes',
+					title: 'What a custom system includes',
+					items: [
+						{
+							label: 'Records with a date and an owner',
+							value: 'Every operation is saved with who did it and when.',
+						},
+						{
+							label: 'Role-based permissions',
+							value: 'Each person sees and does only what their role allows, checked on the server.',
+						},
+						{ label: 'Searchable history', value: 'You can review what changed, who changed it and when.' },
+						{
+							label: 'Reports and PDFs',
+							value: 'Certificates and reports generated from the system’s data, not assembled by hand.',
+						},
+						{
+							label: 'Web dashboard',
+							value: 'A React interface your team uses from the browser, with nothing to install.',
+						},
+					],
+				},
+				{
+					id: 'what-i-build',
+					title: 'Systems I build',
+					items: [
+						{
+							label: 'Internal operations',
+							value: 'Daily records, approvals and task tracking that live today in spreadsheets, email or WhatsApp.',
+						},
+						{
+							label: 'Payments and disbursements',
+							value: 'Recording, validating and approving payments, with a history of who did what.',
+						},
+						{
+							label: 'Loans and collections',
+							value: [
+								'The full life of a loan, with its own page on ',
+								{ label: 'loan and collections software', to: { service: 'loan-collections' } },
+								'.',
+							],
+						},
+						{
+							label: 'Reports and documents',
+							value: 'Reports, certificates and PDFs generated from the system’s data.',
+						},
+					],
+					body: [
+						'If your system needs to connect with others you already use, I solve it with an API; I explain how in ',
+						{ label: 'APIs and integrations', to: { service: 'api-development' } },
+						'.',
+					],
+				},
+				{
+					id: 'from-spreadsheets',
+					title: 'From spreadsheets to a web system without stopping operations',
+					body: [
+						'There is no need to switch the spreadsheet off on Friday and the system on on Monday. I turn the rules that live today in formulas and in your team’s heads into validations in the system, and I move the data in stages, one workflow at a time, with the spreadsheet as a fallback while operations continue. I go into detail in ',
+						{
+							label: 'Moving from Excel to a web system without stopping operations',
+							to: { note: 'excel-to-web-system' },
+						},
+						'.',
+					],
+				},
+				{
+					id: 'how-i-build-it',
+					title: 'How I build it to grow without breaking',
+					body: [
+						'I split the system by business domain, each with its own rules, and guard those boundaries with automated tests. That way I can add a new module or change an existing one without breaking the rest. I use Laravel, PHP and MySQL on the backend and React on the frontend. The architecture is explained in ',
+						{ label: 'A modular monolith in Laravel', to: { note: 'modular-monolith-laravel' } },
+						'.',
+					],
+				},
+				{
+					id: 'systems-built',
+					title: 'Systems I have built',
+					projects: [
+						{
+							project: 'financial-disbursement-management',
+							text: 'In production at a financial institution. It cut manual steps in payment validation by 50 %, with 147 REST endpoints and 21 test suites.',
+						},
+						{
+							project: 'credit-management-platform',
+							text: 'Thirteen business domains, access by user, role and branch, and 115 tests guarding the boundaries between modules.',
+						},
+					],
+				},
+				{
+					id: 'custom-or-off-the-shelf',
+					title: 'Custom system or off-the-shelf software?',
+					body: 'If existing software covers your process, starting there is usually cheaper. A custom system makes sense when your rules do not fit that software, when you need to connect several systems, or when the spreadsheets you rely on no longer keep up. In our first conversation I will tell you honestly which of the two suits you.',
+				},
+			],
+			faq: [
+				{
+					question: 'What is custom software development?',
+					answer:
+						'It means building a system around your company’s process instead of bending your process to fit generic software. It does what your operation needs, with your rules, your roles and your reports, and you own the code.',
+				},
+				{
+					question: 'Can I start with one part of the system?',
+					answer:
+						'Yes. The proposal splits the system into stages, and the first one can be the module that causes you the most trouble today. At every delivery you see the progress working.',
+				},
+				{
+					question: 'How much does a custom system cost?',
+					answer:
+						'It depends on the scope, meaning how many modules, roles and reports it has and which systems it integrates with. After a first conversation I send you a proposal with the scope, the stages and the cost of each one.',
+				},
+			],
+			cta: {
+				title: 'Have a process that needs order?',
+				copy: 'Tell me how it works today and I will send you a proposal.',
+				action: 'Tell me about your project',
+			},
+			schema: {
+				name: 'Custom software development',
+				serviceType: 'Custom software development',
+				description:
+					'Web management systems built around each company’s process, with role-based permissions, history and reports.',
+			},
+		},
+		'loan-collections': {
+			name: 'Loan and collections software',
+			tagline: 'Portfolio, payments and arrears in one place',
+			projectLink: 'Custom loan and collections software',
+			meta: {
+				title: 'Custom Loan and Collections Software | Josue Correa',
+				description:
+					'Custom loan management and collections software. Applications, assessment, payment schedules, payments and arrears in one system, with permissions by role and branch.',
+			},
+			hero: {
+				title: 'Custom loan and collections software for lenders',
+				lead: 'I build the lending and collections system that takes every loan from application to final payment, with permissions by role and branch. I have built two of them, and one is in production at a financial institution.',
+				cta: 'Tell me how you manage your portfolio today',
+			},
+			sections: [
+				{
+					id: 'portfolio-in-spreadsheets',
+					title: 'When the portfolio lives in spreadsheets',
+					items: [
+						{
+							label: 'Installments calculated by hand',
+							value: 'Every schedule depends on a formula someone copied, and one mistake repeats across every loan.',
+						},
+						{
+							label: 'Payments confirmed by message',
+							value: 'The cashier sends a WhatsApp, someone updates the sheet, and later nobody knows who validated what.',
+						},
+						{
+							label: 'Arrears found too late',
+							value: 'Without a single record, late payments only show up when the report is put together.',
+						},
+						{
+							label: 'One version per branch',
+							value: 'Each office keeps its own file and the numbers never add up at closing.',
+						},
+					],
+				},
+				{
+					id: 'what-it-covers',
+					title: 'What the system covers',
+					items: [
+						{
+							label: 'Applications and intake',
+							value: 'Client and application records, with their documents and status.',
+						},
+						{
+							label: 'Assessment',
+							value: 'Assessment tailored to each type of client, with the decision and who made it.',
+						},
+						{ label: 'Disbursement', value: 'Approval and recording of the disbursement, without local files.' },
+						{ label: 'Payment schedule', value: 'Installments calculated by the system with your institution’s rules.' },
+						{ label: 'Payments and validation', value: 'Every payment recorded and validated with a date and an owner.' },
+						{ label: 'Collections and arrears', value: 'Tracking of overdue installments and calculation of late fees.' },
+						{ label: 'Rescheduling', value: 'Schedule changes recorded without losing the history.' },
+						{
+							label: 'Portfolio and reports',
+							value: 'Financial reports that come from the records, not from parallel spreadsheets.',
+						},
+					],
+				},
+				{
+					id: 'permissions',
+					title: 'Everyone sees only what they should',
+					body: 'Access is controlled by user, by role and by branch. An advisor sees their own portfolio, the cashier records payments, and the administrator sees every branch. Permissions are checked on the server, not only on screen, and every operation stays in the history with a date and an owner.',
+				},
+				{
+					id: 'results',
+					title: 'Results in real systems',
+					projects: [
+						{
+							project: 'financial-disbursement-management',
+							text: 'In production at a financial institution. 50 % fewer manual steps in payment validation, 147 REST endpoints for loans, payments, installments, portfolio, arrears and rescheduling, and 21 test suites on the critical rules.',
+						},
+						{
+							project: 'credit-management-platform',
+							text: 'From client intake to portfolio tracking, across thirteen business domains, with 115 tests guarding the boundaries between modules.',
+						},
+					],
+				},
+				{
+					id: 'off-the-shelf-or-custom',
+					title: 'Off-the-shelf collections software or a custom system?',
+					body: 'Off-the-shelf collections software works if your credit policy fits what it offers. A custom system makes sense when you have your own assessment rules, products with different terms or several branches with different permissions, or when the system has to connect with what you already use. You also own the code and pay no per-user licenses.',
+				},
+			],
+			faq: [
+				{
+					question: 'Does it work for credit unions, savings banks or lending businesses?',
+					answer:
+						'Yes. If you lend money and collect it in installments, the flow is the same, from application and assessment to disbursement, schedule and collections. What changes are your rules, and those are built to fit you.',
+				},
+				{
+					question: 'Can I move my current portfolio from Excel?',
+					answer:
+						'Yes, in stages and without stopping operations. The system takes over one workflow at a time, payments for example, while the spreadsheet stays as a fallback.',
+					more: [
+						'I explain how in ',
+						{ label: 'Moving from Excel to a web system', to: { note: 'excel-to-web-system' } },
+						'.',
+					],
+				},
+				{
+					question: 'How do I know the calculations are right?',
+					answer:
+						'The critical rules, such as payments, late fees, rescheduling and installment calculation, are covered by automated tests that run on every change.',
+				},
+			],
+			cta: {
+				title: 'Does your portfolio still depend on spreadsheets?',
+				copy: 'Tell me how you record payments and which part of collections still runs in Excel or by hand.',
+				action: 'Tell me about your process',
+			},
+			schema: {
+				name: 'Custom loan and collections software',
+				serviceType: 'Loan management and collections software',
+				description:
+					'A custom web system to manage loan applications, assessment, disbursements, payment schedules, payments, arrears and portfolio reports, with permissions by user, role and branch.',
+				audience: 'Lenders, credit unions and businesses that grant loans',
+			},
+		},
+		'api-development': {
+			name: 'APIs and integrations',
+			tagline: 'Connect your systems to each other',
+			projectLink: 'REST API development',
+			meta: {
+				title: 'REST API Development and Integrations | Josue Correa',
+				description:
+					'REST API development with Laravel for your web frontend and to connect systems that do not talk to each other today. Authentication, permissions and tests included.',
+			},
+			hero: {
+				title: 'REST API development and system integration with Laravel',
+				lead: 'I build APIs that power your web frontend and connect the systems you already use, so data stops being copied by hand.',
+				cta: 'Tell me which systems you need to connect',
+			},
+			sections: [
+				{
+					id: 'what-an-api-does',
+					title: 'What an API does for you',
+					items: [
+						{
+							label: 'A frontend that does not depend on spreadsheets or manual steps',
+							value: 'Your web application reads and saves data through a backend with clear rules.',
+						},
+						{
+							label: 'Systems that talk to each other',
+							value: 'If the same data is typed twice into different programs today, an integration moves it from one to the other.',
+						},
+						{
+							label: 'Reports and documents on demand',
+							value: 'The API generates reports and PDFs from the data, without assembling them by hand.',
+						},
+					],
+				},
+				{
+					id: 'what-i-build',
+					title: 'What I build',
+					items: [
+						{
+							label: 'REST APIs for web frontends',
+							value: 'The full backend of an application in React or the framework you use.',
+						},
+						{
+							label: 'Integration between internal systems',
+							value: 'Connections between your company’s systems that do not talk to each other today.',
+						},
+						{
+							label: 'A backend for a frontend you already have',
+							value: 'If your team already has the interface, I build the API that feeds it.',
+						},
+						{ label: 'Reports and PDFs from the API', value: 'Documents generated from the system’s data.' },
+					],
+				},
+				{
+					id: 'how-i-design-it',
+					title: 'How I design an API that does not break',
+					items: [
+						{
+							label: 'Authentication and permissions on the server',
+							value: 'Every route checks who you are and what you are allowed to do; the screen does not decide.',
+						},
+						{
+							label: 'Validation of every request',
+							value: 'Data is validated before it touches the database.',
+						},
+						{
+							label: 'A route contract with tests',
+							value: [
+								'A test freezes the API’s public routes, so I can reorganize the backend without breaking whoever consumes it. I explain how in ',
+								{ label: 'A route contract in Laravel', to: { note: 'laravel-route-contract' } },
+								'.',
+							],
+						},
+						{
+							label: 'Business rules kept apart from HTTP',
+							value: 'The API receives the request and hands it to a use case, so the logic can be tested on its own.',
+						},
+					],
+				},
+				{
+					id: 'apis-built',
+					title: 'APIs I have built',
+					projects: [
+						{
+							project: 'financial-disbursement-management',
+							text: 'In production at a financial institution, with 147 REST endpoints behind a JWT session for loans, payments, installments, portfolio, arrears and rescheduling, and 21 test suites on the critical rules.',
+						},
+						{
+							project: 'credit-management-platform',
+							text: 'A thirteen-module API guarded by a contract test, so the architecture could be migrated in phases without breaking the frontend.',
+						},
+					],
+				},
+			],
+			faq: [
+				{
+					question: 'Can you connect my system with another one I already use?',
+					answer:
+						'It depends on what that other system offers, which may be an API, file exports or access to its database. I review it in our first conversation and tell you which option is viable before quoting.',
+				},
+				{
+					question: 'Do you work only on the backend if I already have a frontend?',
+					answer: 'Yes. I work alongside your team, we agree on the routes and I build the API your interface needs.',
+				},
+				{
+					question: 'How do you secure an API?',
+					answer:
+						'Private routes require authentication and check permissions on the server. A test verifies that the routes in the contract keep their method, URI, controller and security middleware, so if a change removes a protection, the test fails before it ships.',
+				},
+			],
+			cta: {
+				title: 'Have systems that do not talk to each other?',
+				copy: 'Tell me which ones they are and what data you need to move.',
+				action: 'Tell me about your project',
+			},
+			schema: {
+				name: 'REST API development and integrations',
+				serviceType: 'API development',
+				description:
+					'REST APIs with Laravel for web frontends and integration between systems, with authentication, server-side permissions and automated tests.',
+			},
+		},
+		'web-pages': {
+			name: 'Websites and landing pages',
+			tagline: 'Fast websites with technical SEO',
+			meta: {
+				title: 'Website and Landing Page Development | Josue Correa',
+				description:
+					'Custom websites and landing pages for businesses in Peru and abroad. Fast, with technical SEO and a contact form backed by its own API. Landing pages from US$160.',
+			},
+			hero: {
+				title: 'Websites and landing pages for businesses in Peru and abroad',
+				lead: 'I build custom websites and landing pages, with no templates, that load fast and meet Google’s technical requirements.',
+				cta: 'Tell me about your project',
+			},
+			sections: [
+				{
+					id: 'when-you-need-one',
+					title: 'When you need a new website',
+					intro: 'If any of these sounds familiar, your website is costing you clients.',
+					items: [
+						{
+							label: 'It loads slowly',
+							value: 'People leave before they see it, especially on a phone with mobile data.',
+						},
+						{
+							label: 'You do not show up on Google',
+							value: 'When people search for what you sell, your competitors appear and you do not.',
+						},
+						{
+							label: 'Campaigns with nowhere to land',
+							value: 'You launch a campaign and have no page to send the traffic to.',
+						},
+						{
+							label: 'A form that fails',
+							value: 'Your website’s form does not notify you, or it fills up with spam.',
+						},
+					],
+				},
+				{
+					id: 'what-i-do',
+					title: 'What I do',
+					items: [
+						{
+							label: 'Lead-generation landing page',
+							value: 'A page for a campaign or product, with a form and basic SEO, published on your domain. From US$160, ready in 1 week.',
+						},
+						{
+							label: 'Business website',
+							value: 'Up to five pages to present your company, your services and how to reach you, with technical SEO. From US$540, ready in 3 weeks.',
+						},
+						{
+							label: 'Improving an existing website',
+							value: 'Speed, technical SEO or a rebuild. I review it first and send you a fixed price.',
+						},
+					],
+				},
+				{
+					id: 'how-they-are-built',
+					title: 'How they are built',
+					body: 'They are built with Astro, with no templates or visual builders. The result is lightweight HTML that loads fast on a phone with mobile data. The form is received by its own backend with bot protection, and every message is saved even if the email fails. They use no tracking cookies.',
+				},
+				{
+					id: 'an-example',
+					title: 'An example you can check',
+					body: [
+						'This very website. It is in two languages, has structured data for Google, a social image for every note and a content security policy. The contact form uses a Laravel API I built. You can ',
+						{ label: 'test it on PageSpeed Insights', to: { href: 'https://pagespeed.web.dev/report?url=https://josuecorreaq.com/en/' } },
+						' and see the result for yourself.',
+					],
+				},
+			],
+			faq: [
+				{
+					question: 'What does the price include?',
+					answer:
+						'Design, development, copy refined with you, the form, technical SEO and publishing on your domain. The domain and hosting are paid separately and stay in your name.',
+				},
+				{
+					question: 'Can I edit the website myself?',
+					answer:
+						'Text or image changes you ask for in the first month are included. After that I can make them on request, or set up an editing panel if you need it often.',
+				},
+				{
+					question: 'Why not WordPress?',
+					answer:
+						'An Astro website has no plugins to update and no admin panel to protect, and it loads faster. If you already have WordPress and prefer to keep it, we can look at it in our first conversation.',
+				},
+				{
+					question: 'Do you help with the copy?',
+					answer:
+						'Yes. You tell me about your business and I organize the copy so it reads quickly and answers what your clients are looking for.',
+				},
+			],
+			cta: {
+				title: 'Need a website that brings in clients?',
+				copy: 'Tell me what you sell and who you want to reach.',
+				action: 'Tell me about your project',
+			},
+			schema: {
+				name: 'Website and landing page design and development',
+				serviceType: 'Web development',
+				description:
+					'Custom business websites and landing pages built with Astro, fast, with technical SEO and a contact form backed by its own API.',
+			},
+		},
+	},
+};
 
 const translations = {
 	es: {
@@ -334,16 +1395,22 @@ const translations = {
 		},
 		services: {
 			meta: {
-				title: 'Desarrollo de software a medida en Perú | Josué Correa',
+				title: 'Servicios de desarrollo de software en Piura | Josué Correa',
 				description:
-					'Desarrollo de software a medida en Perú: sistemas web de gestión y APIs REST con Laravel, PHP y MySQL. Presencial en Piura o remoto en todo el país.',
+					'Desarrollo de software en Piura y todo Perú. Sistemas a medida, software de cobranzas y créditos, APIs con Laravel, y páginas web y landings. Presencial o remoto.',
 			},
 			label: 'Servicios',
-			teaser: 'Desarrollo de software a medida: sistemas web y APIs para empresas en Piura, en todo Perú y en el extranjero.',
+			teaser: 'Desarrollo de software a medida, con sistemas web, APIs y páginas web para empresas en Piura, en todo Perú y en el extranjero.',
 			teaserAction: 'Ver servicios',
+			footerAll: 'Todos los servicios',
+			menuLabel: 'Mostrar los servicios',
+			breadcrumbLabel: 'Ruta de navegación',
+			breadcrumbHome: 'Inicio',
+			projectLinkEyebrow: '¿Necesitas un sistema así?',
+			languageIndex: 'Ver los servicios en inglés',
 			hero: {
-				title: 'Desarrollo de software a medida en Perú: sistemas web y APIs',
-				lead: 'Construyo sistemas de gestión y APIs para empresas en Piura, en todo Perú y en el extranjero.',
+				title: 'Servicios de desarrollo de software en Piura y todo Perú',
+				lead: 'Soy Josué Correa, desarrollador backend en Piura. Construyo sistemas de gestión, software de cobranzas y créditos, APIs y páginas web para empresas de Piura, del resto de Perú y del extranjero.',
 				cta: 'Cuéntame tu proyecto',
 				facts: [
 					{ label: 'Ubicación', value: 'Piura, Perú', icon: 'location' },
@@ -351,79 +1418,39 @@ const translations = {
 				],
 			},
 			offer: {
+				title: 'Qué hago',
 				items: [
 					{
 						id: 'sistemas-web-a-medida',
-						name: 'Sistemas web a medida',
+						service: 'custom-software',
+						name: 'Desarrollo de software a medida',
 						summary: 'Aplicaciones de gestión hechas a la medida de tu proceso, desde el registro diario hasta los reportes.',
 						description:
-							'Cuando la operación vive repartida entre Excel, correo y mensajería, construyo un solo sistema donde cada registro tiene fecha y responsable.',
-						points: [
-							'Un sistema en lugar de hojas de cálculo y mensajes sueltos.',
-							'Permisos por rol: cada persona ve y hace solo lo que le corresponde.',
-							'Historial consultable de cada operación.',
-							'Reportes y PDFs generados desde los datos del sistema.',
-						],
+							'Un sistema web hecho para tu proceso, que reemplaza las hojas de Excel, los correos y los mensajes sueltos por un solo lugar donde cada registro tiene fecha y responsable.',
+					},
+					{
+						id: 'sistema-de-cobranzas-y-creditos',
+						service: 'loan-collections',
+						name: 'Sistema de cobranzas y créditos',
+						summary: 'Solicitudes, evaluación, cronogramas, pagos y mora en un solo flujo, con permisos por rol y por sede.',
+						description:
+							'Solicitudes, evaluación, cronogramas, pagos y mora en un solo flujo, con permisos por rol y por sede. Es el tipo de sistema que más he construido.',
 					},
 					{
 						id: 'apis-rest-e-integraciones',
-						name: 'APIs REST e integraciones',
+						service: 'api-development',
+						name: 'APIs e integraciones',
 						summary: 'APIs para tu frontend web y para conectar los sistemas que tu negocio ya usa.',
 						description:
-							'Diseño APIs que sostienen un frontend web y conectan los sistemas que ya usa tu negocio, para que los datos viajen solos en lugar de copiarse a mano.',
-						points: [
-							'APIs REST para frontends web, con autenticación y permisos validados en el servidor.',
-							'Integración entre sistemas internos que hoy no se comunican.',
-							'Reportes y PDFs servidos desde la API.',
-							'Rutas cubiertas por pruebas, para cambiar el sistema sin romper a quien lo consume.',
-						],
-					},
-				],
-			},
-			problems: {
-				title: '¿Te suena alguno de estos problemas?',
-				items: [
-					{
-						label: 'Excel como sistema',
-						value: 'La operación depende de hojas de cálculo que se copian, se pisan y nadie sabe cuál es la versión buena.',
+							'APIs REST con Laravel para tu frontend web y para que los sistemas que ya usas se pasen los datos solos, sin copiarlos a mano.',
 					},
 					{
-						label: 'Aprobaciones por chat',
-						value: 'Las autorizaciones llegan por WhatsApp o correo, y después no queda registro de quién aprobó qué ni cuándo.',
-					},
-					{
-						label: 'Reportes a mano',
-						value: 'Cada cierre de mes alguien arma los reportes copiando datos de varios lados: horas de trabajo y errores que nadie revisa.',
-					},
-					{
-						label: 'Sistemas sin conexión',
-						value: 'Los mismos datos se escriben dos veces en programas distintos porque no se comunican entre sí.',
-					},
-				],
-				answer: 'Un sistema a medida resuelve justo eso: un solo lugar para los datos, con permisos por rol, historial de cada operación y reportes que salen solos.',
-			},
-			useCases: {
-				title: 'Qué sistemas construyo',
-				items: [
-					{
-						label: 'Créditos y cobranzas',
-						value: 'Solicitudes, evaluación, cronogramas y cobranza en un solo flujo, con permisos por rol. Ya construí una plataforma así con trece dominios y 115 tests de arquitectura.',
-					},
-					{
-						label: 'Pagos y desembolsos',
-						value: 'Registro, validación y aprobación de pagos con historial de quién hizo qué. En un sistema de desembolsos con 147 endpoints REST, esto redujo un 50 % los pasos manuales al validar pagos.',
-					},
-					{
-						label: 'Operación interna',
-						value: 'Registros diarios, aprobaciones y seguimiento de tareas que hoy viven en Excel, correo o WhatsApp, reunidos en un sistema con fecha y responsable.',
-					},
-					{
-						label: 'Reportes y documentos',
-						value: 'Reportes, constancias y PDFs generados desde los datos del sistema, sin armarlos a mano.',
-					},
-					{
-						label: 'Integraciones',
-						value: 'APIs que conectan tu sistema con otros que ya usas, para que los datos no se copien a mano entre uno y otro.',
+						id: 'paginas-web-y-landings',
+						service: 'web-pages',
+						name: 'Páginas web y landings',
+						summary: 'Webs corporativas y landing pages rápidas, con SEO técnico y un formulario que te llega.',
+						description:
+							'Webs corporativas y landing pages a medida, rápidas, con SEO técnico y un formulario conectado a un backend propio. Landing desde S/ 599.',
 					},
 				],
 			},
@@ -468,24 +1495,9 @@ const translations = {
 				title: 'Preguntas frecuentes',
 				items: [
 					{
-						question: '¿Qué es el desarrollo de software a medida?',
-						answer:
-							'Es construir un sistema pensado para el proceso de tu empresa, en lugar de adaptar tu proceso a un programa genérico. El sistema hace lo que tu operación necesita, con tus reglas, tus roles y tus reportes, y el código queda a tu nombre.',
-					},
-					{
-						question: '¿Me conviene un sistema a medida o un software ya hecho?',
-						answer:
-							'Si un software existente cubre tu proceso, suele ser más barato empezar por ahí. Un sistema a medida conviene cuando tus reglas no encajan en ese software, cuando necesitas conectar varios sistemas o cuando hoy dependes de hojas de cálculo que ya no alcanzan.',
-					},
-					{
-						question: '¿Cuánto cuesta un sistema a medida?',
-						answer:
-							'Depende del alcance: cuántos módulos tiene, cuántos roles y permisos, qué reportes necesitas y con qué sistemas se integra. Después de una primera conversación te envío una propuesta con lo que se construye, las etapas y el costo de cada una.',
-					},
-					{
 						question: '¿Cuánto tarda?',
 						answer:
-							'Una landing page toma entre una semana y 10 días. Un sistema pequeño, de uno a dos meses. Un sistema complejo depende del alcance: la propuesta fija etapas con fechas, y en cada entrega ves el sistema funcionando.',
+							'Un sistema pequeño toma de uno a dos meses. Un sistema complejo depende del alcance. La propuesta fija etapas con fechas, y en cada entrega ves el sistema funcionando.',
 					},
 					{
 						question: '¿Trabajas presencial o remoto?',
@@ -1065,16 +2077,22 @@ const translations = {
 		},
 		services: {
 			meta: {
-				title: 'Custom Software Development in Peru | Josue Correa',
+				title: 'Software Development Services in Peru | Josue Correa',
 				description:
-					'Custom software development: web management systems and REST APIs built with Laravel, PHP and MySQL for businesses in Peru and abroad. Remote, UTC−5.',
+					'Software development for businesses in Peru and abroad. Custom systems, loan and collections software, Laravel APIs, and websites and landing pages. Remote, UTC−5.',
 			},
 			label: 'Services',
-			teaser: 'Custom software development: web systems and APIs for businesses in Piura, across Peru and abroad.',
+			teaser: 'Custom software development, with web systems, APIs and websites for businesses in Piura, across Peru and abroad.',
 			teaserAction: 'See services',
+			footerAll: 'All services',
+			menuLabel: 'Show the services',
+			breadcrumbLabel: 'Breadcrumb',
+			breadcrumbHome: 'Home',
+			projectLinkEyebrow: 'Need a system like this?',
+			languageIndex: 'See the services in Spanish',
 			hero: {
-				title: 'Custom software development in Peru: web systems and APIs',
-				lead: 'I build management systems and APIs for businesses in Piura, across Peru and abroad.',
+				title: 'Software development services in Peru and abroad',
+				lead: 'I am Josue Correa, a backend developer in Piura, Peru. I build management systems, loan and collections software, APIs and websites for businesses in Piura, across Peru and abroad.',
 				cta: 'Tell me about your project',
 				facts: [
 					{ label: 'Location', value: 'Piura, Peru', icon: 'location' },
@@ -1082,79 +2100,39 @@ const translations = {
 				],
 			},
 			offer: {
+				title: 'What I do',
 				items: [
 					{
 						id: 'custom-web-systems',
-						name: 'Custom web systems',
+						service: 'custom-software',
+						name: 'Custom software development',
 						summary: 'Management applications built around your process, from day-to-day records to reports.',
 						description:
-							'When operations are spread across spreadsheets, email and chat, I build a single system where every record has a date and an owner.',
-						points: [
-							'One system instead of spreadsheets and scattered messages.',
-							'Role-based permissions: each person sees and does only what their role allows.',
-							'A searchable history of every operation.',
-							'Reports and PDFs generated from the system’s data.',
-						],
+							'A web system built for your process, replacing spreadsheets, email and scattered messages with one place where every record has a date and an owner.',
+					},
+					{
+						id: 'loan-and-collections-software',
+						service: 'loan-collections',
+						name: 'Loan and collections software',
+						summary: 'Applications, assessment, schedules, payments and arrears in one flow, with permissions by role and branch.',
+						description:
+							'Applications, assessment, schedules, payments and arrears in one flow, with permissions by role and branch. It is the kind of system I have built the most.',
 					},
 					{
 						id: 'rest-apis-and-integrations',
+						service: 'api-development',
 						name: 'REST APIs and integrations',
 						summary: 'APIs for your web frontend and to connect the systems your business already uses.',
 						description:
-							'I design APIs that power a web frontend and connect the systems your business already uses, so data moves on its own instead of being copied by hand.',
-						points: [
-							'REST APIs for web frontends, with authentication and permissions enforced on the server.',
-							'Integrations between internal systems that don’t talk to each other today.',
-							'Reports and PDFs served from the API.',
-							'Routes covered by tests, so the system can change without breaking whoever consumes it.',
-						],
-					},
-				],
-			},
-			problems: {
-				title: 'Does any of this sound familiar?',
-				items: [
-					{
-						label: 'Excel as the system',
-						value: 'Operations run on spreadsheets that get copied and overwritten, and nobody knows which version is the right one.',
+							'REST APIs with Laravel for your web frontend and so the systems you already use pass data to each other, without copying it by hand.',
 					},
 					{
-						label: 'Approvals over chat',
-						value: 'Sign-offs arrive by WhatsApp or email, and afterwards there is no record of who approved what, or when.',
-					},
-					{
-						label: 'Hand-built reports',
-						value: 'Every month-end someone assembles reports by copying data from several places: hours of work and errors nobody checks.',
-					},
-					{
-						label: 'Disconnected systems',
-						value: 'The same data is typed twice into different programs because they do not talk to each other.',
-					},
-				],
-				answer: 'A custom system solves exactly that: one place for the data, with role-based permissions, a history of every operation and reports that build themselves.',
-			},
-			useCases: {
-				title: 'What I build',
-				items: [
-					{
-						label: 'Lending and collections',
-						value: 'Applications, assessment, payment schedules and collections in one flow, with role-based permissions. I have built a platform like this with thirteen domains and 115 architecture tests.',
-					},
-					{
-						label: 'Payments and disbursements',
-						value: 'Recording, validating and approving payments with a history of who did what. In a disbursement system with 147 REST endpoints, this cut manual steps in payment validation by 50%.',
-					},
-					{
-						label: 'Internal operations',
-						value: 'Daily records, approvals and task tracking that live in spreadsheets, email or chat today, brought into one system with a date and an owner.',
-					},
-					{
-						label: 'Reports and documents',
-						value: 'Reports, certificates and PDFs generated from the system’s data instead of being assembled by hand.',
-					},
-					{
-						label: 'Integrations',
-						value: 'APIs that connect your system with the ones you already use, so data is not copied by hand between them.',
+						id: 'websites-and-landing-pages',
+						service: 'web-pages',
+						name: 'Websites and landing pages',
+						summary: 'Fast business websites and landing pages, with technical SEO and a form that reaches you.',
+						description:
+							'Custom business websites and landing pages, fast, with technical SEO and a contact form backed by its own API. Landing pages from US$160.',
 					},
 				],
 			},
@@ -1199,28 +2177,13 @@ const translations = {
 				title: 'Frequently asked questions',
 				items: [
 					{
-						question: 'What is custom software development?',
-						answer:
-							'It means building a system around your company’s process instead of bending your process to fit generic software. The system does what your operation needs, with your rules, your roles and your reports, and you own the code.',
-					},
-					{
-						question: 'Should I get custom software or an off-the-shelf product?',
-						answer:
-							'If existing software covers your process, starting there is usually cheaper. Custom software makes sense when your rules do not fit that product, when you need several systems connected, or when the spreadsheets you rely on today no longer keep up.',
-					},
-					{
-						question: 'How much does a custom system cost?',
-						answer:
-							'It depends on the scope: how many modules, how many roles and permissions, which reports you need and which systems it integrates with. After a first conversation I send you a proposal with what will be built, the stages and the cost of each one.',
-					},
-					{
 						question: 'How long does it take?',
 						answer:
-							'A landing page takes one week to 10 days. A small system takes one to two months. A complex system depends on the scope: the proposal sets stages with dates, and at each delivery you see the system working.',
+							'A small system takes one to two months. A complex system depends on the scope. The proposal sets stages with dates, and at each delivery you see the system working.',
 					},
 					{
 						question: 'Do you work on-site or remotely?',
-						answer: 'On-site in Piura. For the rest of Peru and clients abroad I work remotely, with video calls.',
+						answer: 'On-site in Piura. For the rest of Peru and abroad I work remotely, with video calls.',
 					},
 					{
 						question: 'What happens after delivery?',

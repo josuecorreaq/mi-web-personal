@@ -1,13 +1,15 @@
 import type { APIRoute } from 'astro';
 import { getNotes, getNotesFeedPath, notesPaths, type Note } from '../data/notes';
 import { PROJECT_LAST_MODIFIED } from '../data/projects';
-import { SERVICES_LAST_MODIFIED } from '../data/services';
+import { SERVICES_LAST_MODIFIED, getServiceById, type ServiceId } from '../data/services';
 
 // llms.txt for AI assistants. The profile, services and case studies are curated by hand here; the
 // notes are listed from the collection, so a new one never goes missing.
 export const GET: APIRoute = async ({ site }) => {
 	const origin = site ?? new URL('https://josuecorreaq.com');
 	const url = (path: string) => new URL(path, origin).toString();
+	// Service pages take their path from the catalog, so a renamed slug cannot leave a stale link here.
+	const serviceUrl = (id: ServiceId, locale: 'es' | 'en' = 'es') => url(getServiceById(locale, id)!.path);
 	const [esNotes, enNotes] = await Promise.all([getNotes('es'), getNotes('en')]);
 	const hasNotes = esNotes.length + enNotes.length > 0;
 	const translationOf = (note: Note, notes: readonly Note[]) =>
@@ -37,8 +39,8 @@ ${noteLines.join('\n')}
 `
 		: '';
 	const indexablePages = hasNotes
-		? 'the two services pages, the four case-study pages and the technical notes listed above'
-		: 'the two services pages and the four case-study pages listed above';
+		? 'the two services indexes, the eight service pages (four per language), the four case-study pages and the technical notes listed above'
+		: 'the two services indexes, the eight service pages (four per language) and the four case-study pages listed above';
 	const feeds = [
 		...(esNotes.length > 0 ? [`- [Notas RSS](${url(getNotesFeedPath('es'))})`] : []),
 		...(enNotes.length > 0 ? [`- [Notes RSS](${url(getNotesFeedPath('en'))})`] : []),
@@ -79,13 +81,17 @@ ${noteLines.join('\n')}
 
 ## Services
 
-- [Servicios](https://josuecorreaq.com/servicios/) / [English](https://josuecorreaq.com/en/services/): custom software development in Piura, Peru: services, what I build, process and FAQ.
+- [Servicios](https://josuecorreaq.com/servicios/) / [English](https://josuecorreaq.com/en/services/): software development and web design services in Piura and across Peru: what I do, systems built, process, where I work and FAQ.
+- [Desarrollo de software a medida](${serviceUrl('custom-software')}) / [Custom software development](${serviceUrl('custom-software', 'en')}): custom web management systems built around each company's process, with role-based permissions, history, reports and a phased move off Excel.
+- [Sistema de cobranzas y créditos a medida](${serviceUrl('loan-collections')}) / [Custom loan and collections software](${serviceUrl('loan-collections', 'en')}): lending and collections software covering applications, assessment, disbursement, payment schedules, payments, arrears and portfolio reports, with access by user, role and branch.
+- [Desarrollo de APIs REST e integraciones](${serviceUrl('api-development')}) / [REST API development and integrations](${serviceUrl('api-development', 'en')}): Laravel REST APIs for web frontends and integrations between systems, with server-side authentication and permissions, a route contract test and automated tests.
+- [Páginas web y landings](${serviceUrl('web-pages')}) / [Websites and landing pages](${serviceUrl('web-pages', 'en')}): custom business websites and landing pages built with Astro, with technical SEO and a contact form backed by its own API. Landing pages from S/ 599 (about US$160) in one week; business websites from S/ 1,999 (about US$540) in three weeks.
 - What I build: lending and collections, payments and disbursements, internal operations, reports and documents, and integrations between systems.
 - Custom web systems: a single system in place of spreadsheets, email and chat, with role-based permissions, a searchable history of every operation, and reports and PDFs generated from the system's data.
 - REST APIs and integrations: REST APIs for web frontends with authentication and permissions enforced on the server, integrations between internal systems, and reports and PDFs served from the API.
 - Work mode: on-site in Piura; remote for the rest of Peru and clients abroad (Peru time, UTC−5).
 - Process: initial conversation, proposal with scope and stages, built in reviewable deliveries, go-live with an included warranty period. Projects are quoted by scope; no fixed public prices.
-- Typical timelines: a landing page takes one week to 10 days; a small system, one to two months; complex systems depend on the scope.
+- Typical timelines: a small system takes one to two months; complex systems depend on the scope.
 
 ## Experience
 

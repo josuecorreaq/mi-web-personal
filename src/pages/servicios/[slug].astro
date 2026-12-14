@@ -1,0 +1,53 @@
+---
+import ServiceDetailPage from '../../components/services/ServiceDetailPage.astro';
+import { serviceOgImagePath } from '../../data/og';
+import { createServiceDetailSchema } from '../../data/schema';
+import { getServiceById, getServiceStaticPaths, servicesPaths, type Service } from '../../data/services';
+import { useTranslations } from '../../i18n/translations';
+import PageLayout from '../../layouts/PageLayout.astro';
+
+export const getStaticPaths = () => getServiceStaticPaths('es');
+
+interface Props {
+	service: Service;
+}
+
+const { service } = Astro.props;
+const t = useTranslations('es').services;
+const siteUrl = new URL('/', Astro.site ?? Astro.url);
+const servicesUrl = new URL(servicesPaths.es, siteUrl);
+// The same service in English, found by its id; without it the switch falls back to the English index.
+const translation = getServiceById('en', service.id);
+// Each service has its own card with its heading, rendered at build time by src/pages/og.
+const socialImage = new URL(serviceOgImagePath('es', service), siteUrl);
+const socialImageAlt = `Servicio de Josué Correa Quispe: ${service.hero.title}`;
+const structuredData = createServiceDetailSchema({
+	locale: 'es',
+	siteUrl,
+	pageUrl: new URL(service.path, siteUrl),
+	servicesUrl,
+	title: service.meta.title,
+	description: service.meta.description,
+	labels: { home: t.breadcrumbHome, services: t.label, page: service.name },
+	service: service.schema,
+	faq: service.faq,
+	datePublished: service.datePublished,
+	dateModified: service.dateModified,
+});
+---
+
+<PageLayout
+	locale="es"
+	title={service.meta.title}
+	description={service.meta.description}
+	path={service.path}
+	alternatePath={translation?.path ?? servicesPaths.en}
+	hreflang={translation !== undefined}
+	languageLabel={translation ? undefined : t.languageIndex}
+	structuredData={structuredData}
+	socialImage={socialImage}
+	socialImageAlt={socialImageAlt}
+	currentSection="servicios"
+>
+	<ServiceDetailPage locale="es" service={service} />
+</PageLayout>

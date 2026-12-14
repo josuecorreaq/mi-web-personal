@@ -2,7 +2,7 @@
 import Icon, { type IconName } from '../common/Icon.astro';
 import { getLocalePath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
-import { servicesPaths } from '../../data/services';
+import { getServices, servicesPaths } from '../../data/services';
 import { privacyPaths } from '../../data/privacy';
 import { getNotes, notesPaths } from '../../data/notes';
 import { social } from '../../data/social';
@@ -30,16 +30,23 @@ const basePath = getLocalePath(locale);
 // as raw XML, and feed readers find it through the <link rel="alternate"> in the notes pages' head.
 const latestNotes = (await getNotes(locale)).slice(0, 2);
 const showNotes = latestNotes.length > 0;
+const servicePages = getServices(locale);
 // Short groups, not a link farm: what I offer, what I write (once there is a note), where to find me,
 // and the legal page. Site navigation is left to the sticky header.
 const groups: { id: string; title: string; links: FooterLink[] }[] = [
 	{
 		id: 'footer-services',
 		title: t.nav.services,
-		links: t.services.offer.items.map((service) => ({
-			label: service.name,
-			href: `${servicesPaths[locale]}#${service.id}`,
-		})),
+		// Each service page, then the index; a language without service pages points at the index anchors.
+		links: servicePages.length > 0
+			? [
+					...servicePages.map((service) => ({ label: service.name, href: service.path })),
+					{ label: t.services.footerAll, href: servicesPaths[locale] },
+				]
+			: t.services.offer.items.map((service) => ({
+					label: service.name,
+					href: `${servicesPaths[locale]}#${service.id}`,
+				})),
 	},
 	...(showNotes
 		? [

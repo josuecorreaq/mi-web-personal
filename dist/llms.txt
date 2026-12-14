@@ -26,13 +26,17 @@
 
 ## Services
 
-- [Servicios](https://josuecorreaq.com/servicios/) / [English](https://josuecorreaq.com/en/services/): custom software development in Piura, Peru: services, what I build, process and FAQ.
+- [Servicios](https://josuecorreaq.com/servicios/) / [English](https://josuecorreaq.com/en/services/): software development and web design services in Piura and across Peru: what I do, systems built, process, where I work and FAQ.
+- [Desarrollo de software a medida](https://josuecorreaq.com/servicios/software-a-medida/) / [Custom software development](https://josuecorreaq.com/en/services/custom-software-development/): custom web management systems built around each company's process, with role-based permissions, history, reports and a phased move off Excel.
+- [Sistema de cobranzas y créditos a medida](https://josuecorreaq.com/servicios/sistema-de-cobranzas-y-creditos/) / [Custom loan and collections software](https://josuecorreaq.com/en/services/loan-management-software/): lending and collections software covering applications, assessment, disbursement, payment schedules, payments, arrears and portfolio reports, with access by user, role and branch.
+- [Desarrollo de APIs REST e integraciones](https://josuecorreaq.com/servicios/desarrollo-de-apis/) / [REST API development and integrations](https://josuecorreaq.com/en/services/api-development/): Laravel REST APIs for web frontends and integrations between systems, with server-side authentication and permissions, a route contract test and automated tests.
+- [Páginas web y landings](https://josuecorreaq.com/servicios/paginas-web-y-landings/) / [Websites and landing pages](https://josuecorreaq.com/en/services/websites-and-landing-pages/): custom business websites and landing pages built with Astro, with technical SEO and a contact form backed by its own API. Landing pages from S/ 599 (about US$160) in one week; business websites from S/ 1,999 (about US$540) in three weeks.
 - What I build: lending and collections, payments and disbursements, internal operations, reports and documents, and integrations between systems.
 - Custom web systems: a single system in place of spreadsheets, email and chat, with role-based permissions, a searchable history of every operation, and reports and PDFs generated from the system's data.
 - REST APIs and integrations: REST APIs for web frontends with authentication and permissions enforced on the server, integrations between internal systems, and reports and PDFs served from the API.
 - Work mode: on-site in Piura; remote for the rest of Peru and clients abroad (Peru time, UTC−5).
 - Process: initial conversation, proposal with scope and stages, built in reviewable deliveries, go-live with an included warranty period. Projects are quoted by scope; no fixed public prices.
-- Typical timelines: a landing page takes one week to 10 days; a small system, one to two months; complex systems depend on the scope.
+- Typical timelines: a small system takes one to two months; complex systems depend on the scope.
 
 ## Experience
 
@@ -55,7 +59,7 @@
 
 - Josué Correa Quispe is a backend developer based in Piura, Peru, focused on Laravel, PHP, MySQL and REST APIs for business process automation.
 - His portfolio presents two financial systems: a disbursement management system in production and a modular credit management platform under construction.
-- The canonical indexable pages are the two portfolio home pages (https://josuecorreaq.com/ and https://josuecorreaq.com/en/), the two services pages, the four case-study pages and the technical notes listed above.
+- The canonical indexable pages are the two portfolio home pages (https://josuecorreaq.com/ and https://josuecorreaq.com/en/), the two services indexes, the eight service pages (four per language), the four case-study pages and the technical notes listed above.
 
 ## Optional
 
@@ -64,4 +68,4 @@
 - [Notas RSS](https://josuecorreaq.com/notas/rss.xml)
 - [Notes RSS](https://josuecorreaq.com/en/notes/rss.xml)
 
-Last updated: 2026-12-11
+Last updated: 2026-12-14

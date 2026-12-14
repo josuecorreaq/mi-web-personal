@@ -2,7 +2,7 @@ import type { APIRoute } from 'astro';
 import { PROJECT_LAST_MODIFIED, projectRoutePairs } from '../data/projects';
 import { getNoteRoutePairs, getNotesLastModified, notesPaths } from '../data/notes';
 import { privacyRoutePair } from '../data/privacy';
-import { servicesRoutePair } from '../data/services';
+import { serviceRoutePairs, servicesRoutePair } from '../data/services';
 
 // A page exists in one language or both; only a page with both lists them as hreflang alternates.
 interface LocalizedPage {
@@ -44,6 +44,10 @@ export const GET: APIRoute = async ({ site }) => {
 			...servicesRoutePair,
 			priority: '0.9',
 		},
+		...serviceRoutePairs.map((service) => ({
+			...service,
+			priority: '0.8',
+		})),
 		...projectRoutePairs.map((project) => ({
 			...project,
 			priority: '0.8',

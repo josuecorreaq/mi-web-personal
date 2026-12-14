@@ -1,0 +1,29 @@
+---
+import RichText from '../common/RichText.astro';
+import type { Locale } from '../../i18n/config';
+import type { RichText as RichTextCopy } from '../../i18n/translations';
+
+// Ruled rows with a monospace label and its explanation: problems, modules, where I work.
+interface Props {
+	items: readonly { readonly label: string; readonly value: RichTextCopy }[];
+	locale: Locale;
+	class?: string;
+}
+
+const { items, locale, class: className } = Astro.props;
+---
+
+<dl class:list={['border-t border-line', className]}>
+	{items.map((item, index) => (
+		<div
+			class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5"
+			data-animate-reveal="up"
+			data-animate-reveal-delay={index * 80}
+		>
+			<dt class="w-44 shrink-0 text-pretty pt-[0.15rem] font-mono text-[0.8125rem]">{item.label}</dt>
+			<dd class="min-w-0 flex-[1_1_18rem] text-pretty leading-relaxed text-muted">
+				<RichText text={item.value} locale={locale} />
+			</dd>
+		</div>
+	))}
+</dl>

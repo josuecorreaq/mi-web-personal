@@ -9,6 +9,13 @@ export const detailRow = {
 	prose: 'max-w-[38em] text-pretty text-lg leading-[1.7] text-muted',
 } as const;
 
+/** Drops a row title onto the first line of the list beside it, once the row has two columns. */
+export const listTitleOffset = {
+	labelled: 'min-[58rem]:pt-4',
+	links: 'min-[58rem]:pt-2',
+	faq: 'min-[58rem]:pt-5',
+} as const;
+
 /** Small monospace label above a heading or a group. */
 export const monoLabel = 'font-mono text-[0.8125rem] text-muted';
 

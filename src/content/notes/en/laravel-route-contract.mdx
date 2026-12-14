@@ -2,6 +2,7 @@
 title: 'A Laravel route contract that keeps the frontend working'
 description: How I froze the 152 routes of a Laravel API in a test that pins method, URI, controller and middleware, so modules could move without breaking the frontend.
 datePublished: 2026-12-11
+dateModified: 2026-12-14
 translationKey: route-contract-test
 tags:
   - Laravel
@@ -19,7 +20,7 @@ The risk in a migration like this is not that something stops compiling. It is t
 
 ## What the contract pins
 
-The contract test freezes **all 152 routes** of the API. For each one it pins four things.
+In October 2026, when I first wrote this note, the contract test froze **all 152 routes** the API had. Today there are 236, and all of them are in the contract. For each one it pins four things.
 
 - **Method and URI.** This is what the frontend calls. If they change, the frontend breaks.
 - **Controller and action.** Where the request lands. Moving it to another controller has to be a decision, not a side effect of reorganizing folders.
@@ -105,7 +106,7 @@ The general rule does not know which permission belongs to each route. It only r
 
 It catches changes to the shape of the API. A renamed URI, a different verb, a controller that moved by accident and, above all, a middleware that got lost.
 
-It does not check what each endpoint returns or the business rules. The feature tests cover that. The boundaries between modules are watched by another **110 architecture tests**, which fail if an undeclared dependency between modules appears or if a raw query touches tables owned by someone else.
+It does not check what each endpoint returns or the business rules. The feature tests cover that. The boundaries between modules are watched by the **architecture tests**, 110 in October and 115 today, which fail if an undeclared dependency between modules appears or if a raw query touches tables owned by someone else.
 
 ## When it gets updated
 
