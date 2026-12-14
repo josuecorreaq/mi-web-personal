@@ -124,6 +124,19 @@ const crumbs = [
 		font-size: 0.875em;
 	}
 
+	/* On touch screens each link fills its row and reaches the site's 44px minimum target. */
+	@media (pointer: coarse) {
+		.note-toc li + li {
+			margin-top: 0;
+		}
+
+		.note-toc a {
+			display: block;
+			min-height: 2.75rem;
+			padding-block: calc((2.75rem - 1.5em) / 2);
+		}
+	}
+
 	.note-toc a {
 		text-decoration: underline;
 		text-decoration-color: var(--color-line);
@@ -308,6 +321,13 @@ const crumbs = [
 		font-family: var(--font-mono);
 		font-size: 0.8125rem;
 		font-weight: 500;
+	}
+
+	/* Row labels of a comparison table read as body text, not as the mono column headers. */
+	.note-prose :global(th[scope='row']) {
+		font-family: inherit;
+		font-size: inherit;
+		font-weight: 600;
 	}
 
 	.note-prose :global(img:not(figure *)) {

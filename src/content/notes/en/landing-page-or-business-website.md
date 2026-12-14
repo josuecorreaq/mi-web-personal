@@ -1,5 +1,5 @@
 ---
-title: 'Landing page or business website, which one you need'
+title: 'Landing page or business website: Which do you need?'
 description: A landing page sells one thing and a business website presents your whole business. When each one makes sense, what it includes and what it costs to start.
 datePublished: 2026-12-14
 translationKey: landing-vs-corporate-website
@@ -39,10 +39,10 @@ Beyond the number of pages, these are the differences that change your decision.
 
 |  | Landing page | Business website |
 | --- | --- | --- |
-| **Goal** | One specific action, like requesting a quote | Present the whole business and build trust |
-| **Where visitors come from** | Your ads and social media | Google, for each of your services |
-| **What you need to have** | A clear offer, prices and real photos | Copy for each service and about your company |
-| **Price and timeline** | From US$160, ready in 1 week | From US$540 for up to five pages, ready in 3 weeks |
+| Goal | One specific action, like requesting a quote | Present the whole business and build trust |
+| Where visitors come from | Your ads and social media | Google, for each of your services |
+| What you need to have | A clear offer, prices and real photos | Copy for each service and about your company |
+| Price and timeline | From US$160, ready in 1 week | From US$540 for up to five pages, ready in 3 weeks |
 
 These are the prices I work with. The domain and hosting are paid separately and registered in your name.
 

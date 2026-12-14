@@ -2,6 +2,8 @@
 import { defineConfig, fontProviders } from 'astro/config';
 import mdx from '@astrojs/mdx';
 import tailwindcss from '@tailwindcss/vite';
+import { satteri } from '@astrojs/markdown-satteri';
+import rowHeaders from './src/plugins/row-headers.mjs';
 
 export default defineConfig({
 	site: 'https://josuecorreaq.com',
@@ -13,6 +15,8 @@ export default defineConfig({
 	},
 	markdown: {
 		syntaxHighlight: 'prism',
+		// Sätteri is Astro's Markdown processor; MDX inherits its plugins.
+		processor: satteri({ hastPlugins: [rowHeaders] }),
 	},
 	fonts: [
 		{

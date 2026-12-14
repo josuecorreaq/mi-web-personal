@@ -57,11 +57,11 @@ No toda web ayuda. Una página lenta, que se ve mal en el celular o que no dice 
 
 - **Que cargue rápido.** Mucha gente navega con datos móviles y señal irregular. Si la página tarda, se va.
 - **Que se vea bien en el celular.** Es donde la va a abrir la mayoría de tus clientes.
-- **Tu Perfil de Empresa en Google enlazado.** Antes se llamaba Google My Business. Es gratis y es lo que te hace aparecer en el mapa cuando alguien busca "cerca de mí". La ficha y la web deben tener el mismo nombre, dirección y teléfono.
+- **Tu Perfil de Empresa en Google, si atiendes en persona.** Antes se llamaba Google My Business. Es gratis y te ayuda a aparecer en el mapa cuando alguien busca "cerca de mí", aunque Google solo lo da a negocios que reciben o visitan a sus clientes. Mantén el mismo nombre y teléfono en la ficha y en la web, y si atiendes en un local, también la misma dirección.
 - **Un contacto claro en cada página.** WhatsApp, teléfono o formulario, sin tener que buscarlo.
 - **Lo básico de SEO**, es decir, del posicionamiento en Google. Un título y una descripción en cada página que digan qué haces y dónde, para que Google sepa en qué búsquedas mostrarte.
 
-Un ejemplo es esta misma web. Está hecha con Astro, una herramienta que genera páginas livianas y sin plugins que haya que actualizar. En Lighthouse, la prueba de Google que mide velocidad y buenas prácticas, obtiene entre 98 y 100 puntos. Puedes medir cualquier web, incluida la de tu competencia, en [PageSpeed Insights](https://pagespeed.web.dev/).
+Un ejemplo es esta misma web. Está hecha con Astro, una herramienta que genera páginas livianas y sin plugins que haya que actualizar. Puedes medir su velocidad, o la de cualquier otra web, incluida la de tu competencia, con [PageSpeed Insights](https://pagespeed.web.dev/), la prueba gratuita de Google.
 
 ## Preguntas frecuentes
 

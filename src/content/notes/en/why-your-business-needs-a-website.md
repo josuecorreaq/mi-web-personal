@@ -57,11 +57,11 @@ Not every website helps. A page that is slow, looks wrong on a phone or doesn't 
 
 - **It loads fast.** Many people browse on mobile data with a patchy signal. If the page takes too long, they leave.
 - **It looks right on a phone.** That's where most of your customers will open it.
-- **Your Google Business Profile, linked.** It used to be called Google My Business. It's free, and it's what puts you on the map when someone searches "near me". The profile and the website should show the same name, address and phone number.
+- **Your Google Business Profile, if you serve customers in person.** It used to be called Google My Business. It's free and helps you show up on the map when someone searches "near me", though Google only grants it to businesses that meet or visit their customers. Keep the same name and phone number on the profile and the website, and if you serve customers at your premises, the same address too.
 - **A clear way to get in touch on every page.** WhatsApp, phone or a form, without having to hunt for it.
 - **The SEO basics**, that is, what helps Google rank you. A title and a description on each page that say what you do and where, so Google knows which searches to show you in.
 
-This very website is an example. It's built with Astro, a tool that produces lightweight pages with no plugins to keep updating. In Lighthouse, Google's test of speed and good practices, it scores between 98 and 100. You can test any website, your competitors' included, in [PageSpeed Insights](https://pagespeed.web.dev/).
+This very website is an example. It's built with Astro, a tool that produces lightweight pages with no plugins to keep updating. You can test its speed, or that of any other website, your competitors' included, with [PageSpeed Insights](https://pagespeed.web.dev/), Google's free test.
 
 ## Frequently asked questions
 
@@ -75,7 +75,7 @@ A landing page can be ready in a week and a website with several pages in about 
 
 ### Is a landing page enough for me?
 
-If you sell one main product or service, yes. If you offer several different services, a website with one page for each is the better choice. I explain it with examples, prices and timelines in [landing page or business website, which one your business needs](/en/notes/landing-page-or-business-website/).
+If you sell one main product or service, yes. If you offer several different services, a website with one page for each is the better choice. I explain it with examples, prices and timelines in [landing page or business website, which do you need?](/en/notes/landing-page-or-business-website/).
 
 ### If I have a website, do I drop social media?
 

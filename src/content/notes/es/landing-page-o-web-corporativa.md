@@ -39,10 +39,10 @@ Más allá de la cantidad de páginas, estas son las diferencias que cambian tu 
 
 |  | Landing page | Web corporativa |
 | --- | --- | --- |
-| **Objetivo** | Una acción concreta, como pedir una cotización | Presentar todo el negocio y generar confianza |
-| **De dónde vienen las visitas** | De tus anuncios y redes | De Google, por cada uno de tus servicios |
-| **Qué necesitas tener** | Una oferta clara, precios y fotos reales | Textos de cada servicio y de tu empresa |
-| **Precio y plazo** | Desde S/ 599, lista en 1 semana | Desde S/ 1 999 hasta cinco páginas, lista en 3 semanas |
+| Objetivo | Una acción concreta, como pedir una cotización | Presentar todo el negocio y generar confianza |
+| De dónde vienen las visitas | De tus anuncios y redes | De Google, por cada uno de tus servicios |
+| Qué necesitas tener | Una oferta clara, precios y fotos reales | Textos de cada servicio y de tu empresa |
+| Precio y plazo | Desde S/ 599, lista en 1 semana | Desde S/ 1 999 hasta cinco páginas, lista en 3 semanas |
 
 Los precios son los de mi forma de trabajar. El dominio y el hosting se pagan aparte y quedan a tu nombre.
 
