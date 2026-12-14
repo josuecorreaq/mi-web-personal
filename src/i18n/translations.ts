@@ -1561,13 +1561,13 @@ const translations = {
 		},
 		notes: {
 			meta: {
-				title: 'Notas técnicas: Laravel, APIs y arquitectura | Josué Correa',
+				title: 'Notas sobre páginas web y sistemas | Josué Correa',
 				description:
-					'Notas de backend escritas desde proyectos reales: tests de contrato, arquitectura modular, APIs REST y Laravel, con el código y las decisiones detrás.',
+					'Notas para dueños de negocio y desarrolladores, desde proyectos reales. Por qué tener web, landing o web corporativa, migrar de Excel y backend con Laravel.',
 			},
 			label: 'Notas',
-			title: 'Notas técnicas',
-			lead: 'Notas de backend escritas desde los sistemas que construyo: el problema, la decisión y cómo se prueba.',
+			title: 'Notas',
+			lead: 'Lo que aprendo construyendo webs y sistemas para negocios, contado para quien los usa y para quien los programa.',
 			empty: 'Todavía no hay notas publicadas.',
 			emptyAlternate: 'Leer las notas en inglés',
 			published: 'Publicada',
@@ -1576,7 +1576,7 @@ const translations = {
 			toc: 'En esta nota',
 			relatedProject: 'Caso de estudio relacionado',
 			projectNotes: 'Notas sobre este proyecto',
-			feedTitle: 'Notas técnicas de Josué Correa',
+			feedTitle: 'Notas de Josué Correa',
 			contact: '¿Tu sistema tiene un problema parecido?',
 			contactCopy: 'Cuéntame el flujo y las reglas que necesitas resolver, y conversemos cómo abordarlo.',
 			contactAction: 'Contáctame',
@@ -2242,13 +2242,13 @@ const translations = {
 		},
 		notes: {
 			meta: {
-				title: 'Technical notes on Laravel and APIs | Josue Correa',
+				title: 'Notes on websites and business systems | Josue Correa',
 				description:
-					'Backend notes drawn from real projects: contract tests, modular architecture, REST APIs and Laravel, with the code and the decisions behind them.',
+					'Notes for business owners and developers, from real projects. Why a website matters, landing page or business website, Excel migration and Laravel backends.',
 			},
 			label: 'Notes',
-			title: 'Technical notes',
-			lead: 'Backend notes drawn from the systems I build: the problem, the decision, and how it is tested.',
+			title: 'Notes',
+			lead: 'What I learn building websites and systems for businesses, written for the people who use them and the people who code them.',
 			empty: 'No notes published in English yet.',
 			emptyAlternate: 'Read the notes in Spanish',
 			published: 'Published',
@@ -2257,7 +2257,7 @@ const translations = {
 			toc: 'In this note',
 			relatedProject: 'Related case study',
 			projectNotes: 'Notes on this project',
-			feedTitle: 'Technical notes by Josue Correa',
+			feedTitle: 'Notes by Josue Correa',
 			contact: 'Does your system have a similar problem?',
 			contactCopy: 'Tell me about the workflow and the rules you need to solve, and let’s discuss how to approach it.',
 			contactAction: 'Get in touch',

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>Notas técnicas de Josué Correa</title>
+		<title>Notas de Josué Correa</title>
 		<link>https://josuecorreaq.com/notas/</link>
-		<description>Notas de backend escritas desde proyectos reales: tests de contrato, arquitectura modular, APIs REST y Laravel, con el código y las decisiones detrás.</description>
+		<description>Notas para dueños de negocio y desarrolladores, desde proyectos reales. Por qué tener web, landing o web corporativa, migrar de Excel y backend con Laravel.</description>
 		<language>es-PE</language>
 		<lastBuildDate>Mon, 14 Dec 2026 05:00:00 GMT</lastBuildDate>
 		<atom:link href="https://josuecorreaq.com/notas/rss.xml" rel="self" type="application/rss+xml" />

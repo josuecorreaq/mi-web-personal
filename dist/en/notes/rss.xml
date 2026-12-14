@@ -1,12 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
 	<channel>
-		<title>Technical notes by Josue Correa</title>
+		<title>Notes by Josue Correa</title>
 		<link>https://josuecorreaq.com/en/notes/</link>
-		<description>Backend notes drawn from real projects: contract tests, modular architecture, REST APIs and Laravel, with the code and the decisions behind them.</description>
+		<description>Notes for business owners and developers, from real projects. Why a website matters, landing page or business website, Excel migration and Laravel backends.</description>
 		<language>en-US</language>
 		<lastBuildDate>Mon, 14 Dec 2026 05:00:00 GMT</lastBuildDate>
 		<atom:link href="https://josuecorreaq.com/en/notes/rss.xml" rel="self" type="application/rss+xml" />
+		<item>
+			<title>Landing page or business website, which one you need</title>
+			<link>https://josuecorreaq.com/en/notes/landing-page-or-business-website/</link>
+			<guid isPermaLink="true">https://josuecorreaq.com/en/notes/landing-page-or-business-website/</guid>
+			<description>A landing page sells one thing and a business website presents your whole business. When each one makes sense, what it includes and what it costs to start.</description>
+			<pubDate>Mon, 14 Dec 2026 05:00:00 GMT</pubDate>
+			<category>Websites</category>
+			<category>Small business</category>
+		</item>
+		<item>
+			<title>Why your business needs a website, not just social media</title>
+			<link>https://josuecorreaq.com/en/notes/why-your-business-needs-a-website/</link>
+			<guid isPermaLink="true">https://josuecorreaq.com/en/notes/why-your-business-needs-a-website/</guid>
+			<description>Your customers search Google before they message you. What your business gains from its own website over social media alone, and what it needs at minimum.</description>
+			<pubDate>Mon, 14 Dec 2026 05:00:00 GMT</pubDate>
+			<category>Websites</category>
+			<category>Small business</category>
+		</item>
 		<item>
 			<title>A Laravel route contract that keeps the frontend working</title>
 			<link>https://josuecorreaq.com/en/notes/laravel-route-contract/</link>

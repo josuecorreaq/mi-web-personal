@@ -14,6 +14,7 @@ service: web-pages
 Cuando decides llevar tu negocio a internet, una de las primeras dudas es qué tipo de página necesitas. Te hablan de landing page, de web corporativa, de página de una sola sección, y no siempre queda claro en qué se diferencian ni cuál conviene para tu negocio.
 
 La respuesta corta es que dependen de lo que quieres lograr. Una landing está hecha para que una persona haga una sola cosa, como pedir una cotización o escribirte por WhatsApp. Una web corporativa está hecha para presentar tu negocio completo y aparecer en Google con cada uno de tus servicios.
+
 ## Qué es una landing page
 
 Una landing es una página única con un solo objetivo. Todo lo que tiene, el título, las fotos, los precios y el botón, empuja hacia una misma acción. Por eso no suele tener un menú con muchas opciones, porque cada enlace extra es una salida.
