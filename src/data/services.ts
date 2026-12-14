@@ -20,8 +20,8 @@ export const servicesRoutePair = {
 	lastmod: SERVICES_LAST_MODIFIED,
 };
 
-export const serviceIds = ['custom-software', 'loan-collections', 'api-development', 'web-pages'] as const;
-export type ServiceId = (typeof serviceIds)[number];
+export { serviceIds, type ServiceId } from './service-ids';
+import type { ServiceId } from './service-ids';
 
 /** A service page exists in the languages listed in `slugs`; each language's copy is in `servicePages`. */
 const serviceDefinitions: readonly {

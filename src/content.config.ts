@@ -2,6 +2,7 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { projectIds } from './data/projects';
+import { serviceIds } from './data/service-ids';
 
 // YAML reads an unquoted 2026-10-13 as a date at UTC midnight; either way it ends up as the bare
 // YYYY-MM-DD the rest of the site works with.
@@ -27,6 +28,11 @@ const notes = defineCollection({
 		tags: z.array(z.string()).default([]),
 		/** The case study the note comes from; both pages link to each other. */
 		project: z.enum(projectIds).optional(),
+		/** The closing contact band's heading and text, for a note written for business owners. */
+		contactTitle: z.string().optional(),
+		contactCopy: z.string().optional(),
+		/** The service the band's second link opens, in place of the services index. */
+		service: z.enum(serviceIds).optional(),
 		/** Drafts render in dev and stay out of the production build. */
 		draft: z.boolean().default(false),
 	}),

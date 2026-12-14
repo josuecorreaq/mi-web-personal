@@ -6,7 +6,7 @@ import LinkRow from '../common/LinkRow.astro';
 import MetaList from '../common/MetaList.astro';
 import { formatNoteDate, notesPaths, type Note } from '../../data/notes';
 import { getProjectById } from '../../data/projects';
-import { servicesPaths } from '../../data/services';
+import { getServiceById, servicesPaths } from '../../data/services';
 import { getLocalePath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 
@@ -18,7 +18,13 @@ interface Props {
 const { locale, note } = Astro.props;
 const t = useTranslations(locale).notes;
 const services = useTranslations(locale).services;
-const { Content } = await render(note.entry);
+const { Content, headings } = await render(note.entry);
+// The note's sections, listed under the lead once there are enough of them to need a map.
+const toc = headings.filter((heading) => heading.depth === 2);
+const showToc = toc.length >= 3;
+const { contactTitle, contactCopy, service: serviceId } = note.entry.data;
+// A note can close on one service; without a page in this language the link stays on the index.
+const service = serviceId ? getServiceById(locale, serviceId) : undefined;
 const project = note.project ? getProjectById(locale, note.project) : undefined;
 const meta = [
 	{ text: `${t.published} ${formatNoteDate(locale, note.datePublished)}`, datetime: note.datePublished },
@@ -52,6 +58,22 @@ const crumbs = [
 		>
 			{note.description}
 		</p>
+
+		{showToc && (
+			<nav
+				class="mt-block max-w-[43rem] border border-line p-[clamp(1.25rem,3vw,1.75rem)]"
+				aria-labelledby="note-toc-title"
+			>
+				<p id="note-toc-title" class="font-mono text-[0.8125rem] text-muted">{t.toc}</p>
+				<ol class="note-toc mt-3">
+					{toc.map((heading) => (
+						<li>
+							<a href={`#${heading.slug}`}>{heading.text}</a>
+						</li>
+					))}
+				</ol>
+			</nav>
+		)}
 	</header>
 
 	<div class="page-shell border-t border-line py-section">
@@ -75,16 +97,46 @@ const crumbs = [
 
 	<ContactBand
 		id="note-contact"
-		title={t.contact}
-		copy={t.contactCopy}
+		title={contactTitle ?? t.contact}
+		copy={contactCopy ?? t.contactCopy}
 		action={t.contactAction}
 		href={`${getLocalePath(locale)}#contacto`}
-		secondaryHref={servicesPaths[locale]}
-		secondaryAction={services.teaserAction}
+		secondaryHref={service?.path ?? servicesPaths[locale]}
+		secondaryAction={service?.name ?? services.teaserAction}
 	/>
 </article>
 
 <style>
+	.note-toc {
+		padding-left: 1.4em;
+		list-style: decimal;
+		color: var(--color-ink);
+		line-height: 1.5;
+	}
+
+	.note-toc li + li {
+		margin-top: 0.4em;
+	}
+
+	.note-toc li::marker {
+		color: var(--color-muted);
+		font-family: var(--font-mono);
+		font-size: 0.875em;
+	}
+
+	.note-toc a {
+		text-decoration: underline;
+		text-decoration-color: var(--color-line);
+		text-underline-offset: 0.25em;
+		transition: color 160ms ease;
+	}
+
+	@media (hover: hover) {
+		.note-toc a:hover {
+			color: var(--color-accent);
+		}
+	}
+
 	/* The rendered Markdown carries no classes, so the prose is styled from its container. It reads at
 	   the same size and measure as the case studies' rows; code, tables and figures may run wider. */
 	.note-prose {

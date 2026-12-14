@@ -148,6 +148,16 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://josuecorreaq.com/notas/" />
 	</url>
 	<url>
+		<loc>https://josuecorreaq.com/notas/landing-page-o-web-corporativa/</loc>
+		<lastmod>2026-12-14</lastmod>
+		<priority>0.7</priority>
+	</url>
+	<url>
+		<loc>https://josuecorreaq.com/notas/por-que-tu-negocio-necesita-pagina-web/</loc>
+		<lastmod>2026-12-14</lastmod>
+		<priority>0.7</priority>
+	</url>
+	<url>
 		<loc>https://josuecorreaq.com/notas/contrato-de-rutas-laravel/</loc>
 		<lastmod>2026-12-14</lastmod>
 		<priority>0.7</priority>
