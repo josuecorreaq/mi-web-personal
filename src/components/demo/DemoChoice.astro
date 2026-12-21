@@ -1,0 +1,28 @@
+---
+// A row of radios drawn as ruled boxes; the chosen one takes the ink border and a filled mark.
+interface Props {
+	name: string;
+	legend: string;
+	options: readonly { readonly value: string; readonly label: string; readonly description?: string }[];
+	selected: string;
+	class?: string;
+}
+
+const { name, legend, options, selected, class: className } = Astro.props;
+---
+
+<fieldset class="min-w-0">
+	<legend class="text-[0.9375rem] font-medium">{legend}</legend>
+	<div class:list={['mt-1.5 grid gap-2', className]}>
+		{options.map((option) => (
+			<label class="group flex min-h-12 cursor-pointer items-start gap-3 border border-line px-3.5 py-3 transition-colors hover:border-field has-checked:border-accent has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent">
+				<input type="radio" name={name} value={option.value} checked={option.value === selected} class="peer sr-only" />
+				<span class="mt-[0.3rem] grid size-4 shrink-0 place-items-center border border-field peer-checked:border-accent after:size-2 after:bg-accent after:opacity-0 peer-checked:after:opacity-100" aria-hidden="true"></span>
+				<span class="min-w-0">
+					<span class="block font-medium">{option.label}</span>
+					{option.description && <span class="mt-0.5 block text-pretty text-[0.9375rem] leading-snug text-muted">{option.description}</span>}
+				</span>
+			</label>
+		))}
+	</div>
+</fieldset>

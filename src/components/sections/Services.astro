@@ -1,40 +1,48 @@
 ---
 import ActionLink from '../common/ActionLink.astro';
 import LinkRow from '../common/LinkRow.astro';
-import { getOfferItems, servicesPaths } from '../../data/services';
+import { demoPaths } from '../../data/demo';
+import { getOfferItems, servicesPaths, type ServiceId } from '../../data/services';
 import type { Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
-import { detailRow } from '../../styles/classes';
 
 interface Props {
 	locale: Locale;
 }
 
 const { locale } = Astro.props;
-const t = useTranslations(locale).services;
+const { services: t, demo } = useTranslations(locale);
 const servicesPath = servicesPaths[locale];
+// The two services that lead the site open the list; all four share one size.
+const leadIds: readonly ServiceId[] = ['loan-collections', 'custom-software'];
+const items = getOfferItems(locale);
+const offer = [
+	...leadIds.map((id) => items.find((item) => item.service === id)!),
+	...items.filter((item) => !leadIds.includes(item.service)),
+];
 ---
 
 <section id="servicios" class="page-shell border-t border-line py-section">
-	<div class={detailRow.row}>
-		<div class="min-w-0 flex-[0_1_20rem]">
-			<h2 class="type-section-title">{t.label}</h2>
-			<p class="mt-4 max-w-[28em] text-pretty text-muted">{t.teaser}</p>
-			<ActionLink href={servicesPath} variant="text" class="mt-5">{t.teaserAction}</ActionLink>
+	<div class="flex flex-wrap items-center justify-between gap-x-12 gap-y-3">
+		<h2 class="type-section-title">{t.label}</h2>
+		<div class="max-w-[28em]">
+			<p class="text-pretty text-muted">{t.teaser}</p>
+			<ActionLink href={servicesPath} variant="text">{t.teaserAction}</ActionLink>
 		</div>
-
-		<ul class:list={[detailRow.body, 'border-t border-line']}>
-			{getOfferItems(locale).map((service, index) => (
-				<li data-animate-reveal="up" data-animate-reveal-delay={index * 80}>
-					<LinkRow
-						href={service.page?.path ?? `${servicesPath}#${service.id}`}
-						title={service.name}
-						description={service.summary}
-						event={{ type: 'service-card', service: service.service }}
-						class="border-b border-line"
-					/>
-				</li>
-			))}
-		</ul>
 	</div>
+
+	<ul class="mt-block grid border-t border-line lg:grid-cols-2">
+		{offer.map((item) => (
+			<li class="border-b border-line lg:odd:border-r lg:odd:pr-10 lg:even:pl-10">
+				<LinkRow
+					href={item.page?.path ?? `${servicesPath}#${item.id}`}
+					title={item.name}
+					description={item.summary}
+					event={{ type: 'service-card', service: item.service }}
+					class="h-full"
+				/>
+			</li>
+		))}
+	</ul>
+	<ActionLink href={demoPaths[locale]} variant="text" class="mt-6">{demo.linkAction}</ActionLink>
 </section>

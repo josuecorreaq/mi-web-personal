@@ -9,9 +9,3 @@ export const privacyPaths: Record<Locale, string> = {
 	es: '/privacidad/',
 	en: '/en/privacy/',
 };
-
-export const privacyRoutePair = {
-	es: privacyPaths.es,
-	en: privacyPaths.en,
-	lastmod: PRIVACY_LAST_MODIFIED,
-};

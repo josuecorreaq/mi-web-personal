@@ -2,7 +2,9 @@
 import type { Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 import { privacyPaths } from '../../data/privacy';
+import { getServices } from '../../data/services';
 import { social } from '../../data/social';
+import FieldError from '../common/FieldError.astro';
 import Icon from '../common/Icon.astro';
 
 interface Props {
@@ -15,6 +17,9 @@ const contactEndpoint = import.meta.env.PUBLIC_CONTACT_API_URL ?? '/api/contact'
 const turnstileSiteKey = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
 const fieldId = (name: string) => `${locale}-contact-${name}`;
 const statusId = fieldId('status');
+const errorId = (name: string) => `${fieldId(name)}-error`;
+// Path of each service page with its name, so the form can open with the service the visitor comes from.
+const serviceNames = Object.fromEntries(getServices(locale).map((service) => [service.path, service.name]));
 const channels = [
 	{ label: t.contact.email, value: social.email, href: `mailto:${social.email}`, icon: 'email', external: false },
 	{ label: t.contact.github, value: `@${social.github.handle.replace('github.com/', '')}`, href: social.github.url, icon: 'github', external: true },
@@ -27,7 +32,7 @@ const channelIconClass = 'grid size-8 flex-none place-items-center sm:size-10';
 const channelValueClass =
 	'link-rule block w-fit max-w-full font-display text-[clamp(1rem,1.8vw,1.375rem)] font-heading leading-[1.3] [overflow-wrap:anywhere]';
 const fieldClass =
-	'min-h-12 w-full border border-on-drench bg-transparent px-3.5 py-3 text-base text-on-drench placeholder:text-drench-muted focus:outline-2 focus:outline-offset-2 focus:outline-on-drench';
+	'min-h-12 w-full border border-on-drench bg-transparent px-3.5 py-3 text-base text-on-drench placeholder:text-drench-muted focus:outline-2 focus:outline-offset-2 focus:outline-on-drench aria-invalid:shadow-[inset_0_0_0_1px_currentColor]';
 ---
 
 <section id="contacto" class="drench bg-drench text-on-drench">
@@ -40,36 +45,8 @@ const fieldClass =
 		</h2>
 
 		<div class="mt-block flex flex-wrap gap-x-20 gap-y-block">
-			<div class="min-w-0 flex-[1_1_23rem]" data-animate-reveal="up" data-animate-reveal-delay="120">
-				<p class="font-mono text-[0.8125rem] text-drench-muted">{t.contact.channelsLabel}</p>
-				<ul class="mt-4 border-t border-on-drench/30">
-					{channels.map((channel) => (
-						<li class="border-b border-on-drench/30">
-							<a
-								href={channel.href}
-								target={channel.external ? '_blank' : undefined}
-								rel={channel.external ? 'noopener noreferrer' : undefined}
-								class={channelLinkClass}
-							>
-								<span class={channelIconClass}>
-									<Icon name={channel.icon} class="size-5" />
-								</span>
-								<span class="min-w-0 flex-auto">
-									<span class="block font-mono text-[0.78rem] text-drench-muted">{channel.label}</span>
-									<span class={channelValueClass}>{channel.value}</span>
-								</span>
-								<Icon name="arrow-up-right" class="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]" />
-								{channel.external && <span class="sr-only">, {t.contact.open}</span>}
-							</a>
-						</li>
-					))}
-				</ul>
-			</div>
-
 			<form
 				class="grid min-w-0 flex-[1_1_27rem] gap-4.5"
-				data-animate-reveal="up"
-				data-animate-reveal-delay="200"
 				action={contactEndpoint}
 				method="post"
 				aria-describedby={statusId}
@@ -84,6 +61,8 @@ const fieldClass =
 				data-turnstile-error-message={t.contact.form.turnstileError}
 				data-modal-success-title={t.contact.form.successTitle}
 				data-modal-error-title={t.contact.form.errorTitle}
+				data-service-label={t.contact.form.serviceOfInterest}
+				data-service-names={JSON.stringify(serviceNames)}
 				data-turnstile-enabled={turnstileSiteKey ? 'true' : 'false'}
 			>
 				<div class="flex flex-wrap gap-4.5">
@@ -100,8 +79,12 @@ const fieldClass =
 							placeholder={t.contact.form.namePlaceholder}
 							title={t.contact.form.nameInvalid}
 							data-no-digits
+							data-required-message={t.contact.form.nameRequired}
+							data-invalid-message={t.contact.form.nameInvalid}
+							aria-describedby={errorId('name')}
 							class={fieldClass}
 						/>
+						<FieldError id={errorId('name')} />
 					</div>
 					<div class="grid min-w-0 flex-[1_1_12.5rem] gap-1.5">
 						<label class="text-[0.9375rem] font-medium" for={fieldId('email')}>{t.contact.form.email}</label>
@@ -113,8 +96,12 @@ const fieldClass =
 							maxlength="254"
 							autocomplete="email"
 							placeholder={t.contact.form.emailPlaceholder}
+							data-required-message={t.contact.form.emailRequired}
+							data-invalid-message={t.contact.form.emailInvalid}
+							aria-describedby={errorId('email')}
 							class={fieldClass}
 						/>
+						<FieldError id={errorId('email')} />
 					</div>
 				</div>
 				<div class="grid gap-1.5">
@@ -127,8 +114,12 @@ const fieldClass =
 						maxlength="2000"
 						rows="4"
 						placeholder={t.contact.form.messagePlaceholder}
+						data-required-message={t.contact.form.messageRequired}
+						data-invalid-message={t.contact.form.messageShort}
+						aria-describedby={errorId('message')}
 						class:list={[fieldClass, 'min-h-33 resize-y leading-relaxed']}
 					></textarea>
+					<FieldError id={errorId('message')} />
 				</div>
 				<div class="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
 					<label for={fieldId('website')}>{t.contact.form.website}</label>
@@ -235,6 +226,32 @@ const fieldClass =
 					</div>
 				</dialog>
 			</form>
+
+			<div class="min-w-0 flex-[1_1_23rem]">
+				<p class="font-mono text-[0.8125rem] text-drench-muted">{t.contact.channelsLabel}</p>
+				<ul class="mt-4 border-t border-on-drench/30">
+					{channels.map((channel) => (
+						<li class="border-b border-on-drench/30">
+							<a
+								href={channel.href}
+								target={channel.external ? '_blank' : undefined}
+								rel={channel.external ? 'noopener noreferrer' : undefined}
+								class={channelLinkClass}
+							>
+								<span class={channelIconClass}>
+									<Icon name={channel.icon} class="size-5" />
+								</span>
+								<span class="min-w-0 flex-auto">
+									<span class="block font-mono text-[0.78rem] text-drench-muted">{channel.label}</span>
+									<span class={channelValueClass}>{channel.value}</span>
+								</span>
+								<Icon name="arrow-up-right" class="size-5 shrink-0 transition-transform duration-200 group-hover:translate-x-[3px] group-hover:-translate-y-[3px]" />
+								{channel.external && <span class="sr-only">, {t.contact.open}</span>}
+							</a>
+						</li>
+					))}
+				</ul>
+			</div>
 		</div>
 	</div>
 </section>

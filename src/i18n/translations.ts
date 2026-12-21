@@ -20,6 +20,14 @@ export interface ServicePageCopy {
 		readonly title: string;
 		readonly intro?: RichText;
 		readonly items?: readonly { readonly label: string; readonly value: RichText }[];
+		/** What the page sells at a published price, with the contact button right under it. */
+		readonly plans?: readonly {
+			readonly name: string;
+			readonly value: string;
+			readonly price: string;
+			readonly time?: string;
+		}[];
+		readonly plansNote?: string;
 		readonly projects?: readonly { readonly project: Project['id']; readonly text: string }[];
 		readonly body?: RichText;
 	}[];
@@ -36,6 +44,8 @@ export interface ServicePageCopy {
 		readonly serviceType: string;
 		readonly description: string;
 		readonly audience?: string;
+		/** Published starting prices, the same ones the page shows. */
+		readonly offers?: readonly { readonly name: string; readonly minPrice: number; readonly currency: 'PEN' | 'USD' }[];
 	};
 }
 
@@ -165,7 +175,7 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 						},
 						{
 							project: 'credit-management-platform',
-							text: 'Trece dominios de negocio, acceso por usuario, rol y sede, y 115 tests que vigilan las fronteras entre módulos.',
+							text: 'En producción en la misma entidad. Trece dominios de negocio, acceso por usuario, rol y sede, y 115 tests que vigilan las fronteras entre módulos.',
 						},
 					],
 				},
@@ -209,13 +219,13 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 			tagline: 'Cartera, pagos y moras en un solo lugar',
 			projectLink: 'Sistema de cobranzas y créditos a medida',
 			meta: {
-				title: 'Sistema de cobranzas y créditos a medida | Josué Correa',
+				title: 'Sistema de préstamos y cobranzas a medida | Josué Correa',
 				description:
 					'Software de cobranza y créditos a medida. Solicitudes, evaluación, cronogramas, pagos y mora en un solo sistema, con permisos por rol y por sede.',
 			},
 			hero: {
 				title: 'Sistema de cobranzas y créditos a medida para financieras y empresas que prestan',
-				lead: 'Construyo el sistema de créditos y cobranza que lleva cada préstamo desde la solicitud hasta el último pago, con permisos por rol y por sede. Ya construí dos así, y uno está en producción en una entidad del sector financiero.',
+				lead: 'Construyo el sistema de créditos y cobranza que lleva cada préstamo desde la solicitud hasta el último pago, con permisos por rol y por sede. Ya construí dos así y los dos están en producción en una entidad del sector financiero.',
 				cta: 'Cuéntame cómo gestionas tu cartera hoy',
 			},
 			sections: [
@@ -263,6 +273,11 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 							value: 'Reportes financieros que salen de los registros, no de hojas paralelas.',
 						},
 					],
+					body: [
+						'Puedes ver el cálculo de cuotas funcionando en esta ',
+						{ label: 'demo de cronograma de pagos', to: { page: 'demo' } },
+						', con su PDF.',
+					],
 				},
 				{
 					id: 'permisos',
@@ -279,7 +294,7 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 						},
 						{
 							project: 'credit-management-platform',
-							text: 'Del ingreso del cliente al seguimiento de cartera, en trece dominios de negocio, con 115 tests que vigilan las fronteras entre módulos.',
+							text: 'En producción en la misma entidad. Del ingreso del cliente al seguimiento de cartera, en trece dominios de negocio, con 115 tests que vigilan las fronteras entre módulos.',
 						},
 					],
 				},
@@ -449,7 +464,7 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 			name: 'Páginas web y landings',
 			tagline: 'Webs rápidas con SEO técnico',
 			meta: {
-				title: 'Diseño de páginas web y landings en Perú | Josué Correa',
+				title: 'Diseño de páginas web en Piura y Perú | Josué Correa',
 				description:
 					'Páginas web y landing pages a medida en Piura y todo Perú. Rápidas, con SEO técnico y un formulario conectado a un backend propio. Landing desde S/ 599.',
 			},
@@ -459,6 +474,30 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 				cta: 'Cuéntame tu proyecto',
 			},
 			sections: [
+				{
+					id: 'que-hago',
+					title: 'Qué hago y cuánto cuesta',
+					plans: [
+						{
+							name: 'Landing de captación',
+							value: 'Una página para una campaña o producto, con formulario y SEO básico, publicada en tu dominio.',
+							price: 'Desde S/ 599',
+							time: 'Lista en 1 semana',
+						},
+						{
+							name: 'Web corporativa',
+							value: 'Hasta cinco páginas para presentar tu empresa, tus servicios y tu contacto, con SEO técnico.',
+							price: 'Desde S/ 1 999',
+							time: 'Lista en 3 semanas',
+						},
+						{
+							name: 'Mejora de una web existente',
+							value: 'Velocidad, SEO técnico o rehacerla. La reviso primero y te paso un precio cerrado.',
+							price: 'Según revisión',
+						},
+					],
+					plansNote: 'El dominio y el hosting se pagan aparte y quedan a tu nombre.',
+				},
 				{
 					id: 'cuando-conviene',
 					title: 'Cuándo te conviene una web nueva',
@@ -479,24 +518,6 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 						{
 							label: 'Formulario que falla',
 							value: 'El formulario de tu web no te avisa o se llena de spam.',
-						},
-					],
-				},
-				{
-					id: 'que-hago',
-					title: 'Qué hago',
-					items: [
-						{
-							label: 'Landing de captación',
-							value: 'Una página para una campaña o producto, con formulario y SEO básico, publicada en tu dominio. Desde S/ 599, lista en 1 semana.',
-						},
-						{
-							label: 'Web corporativa',
-							value: 'Hasta cinco páginas para presentar tu empresa, tus servicios y tu contacto, con SEO técnico. Desde S/ 1 999, lista en 3 semanas.',
-						},
-						{
-							label: 'Mejora de una web existente',
-							value: 'Velocidad, SEO técnico o rehacerla. La reviso primero y te paso un precio cerrado.',
 						},
 					],
 				},
@@ -547,6 +568,10 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 				serviceType: 'Desarrollo web',
 				description:
 					'Páginas web corporativas y landing pages a medida con Astro, rápidas, con SEO técnico y un formulario conectado a un backend propio.',
+				offers: [
+					{ name: 'Landing de captación', minPrice: 599, currency: 'PEN' },
+					{ name: 'Web corporativa', minPrice: 1999, currency: 'PEN' },
+				],
 			},
 		},
 	},
@@ -674,7 +699,7 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 						},
 						{
 							project: 'credit-management-platform',
-							text: 'Thirteen business domains, access by user, role and branch, and 115 tests guarding the boundaries between modules.',
+							text: 'In production at the same institution. Thirteen business domains, access by user, role and branch, and 115 tests guarding the boundaries between modules.',
 						},
 					],
 				},
@@ -724,7 +749,7 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 			},
 			hero: {
 				title: 'Custom loan and collections software for lenders',
-				lead: 'I build the lending and collections system that takes every loan from application to final payment, with permissions by role and branch. I have built two of them, and one is in production at a financial institution.',
+				lead: 'I build the lending and collections system that takes every loan from application to final payment, with permissions by role and branch. I have built two of them and both are in production at a financial institution.',
 				cta: 'Tell me how you manage your portfolio today',
 			},
 			sections: [
@@ -772,6 +797,11 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 							value: 'Financial reports that come from the records, not from parallel spreadsheets.',
 						},
 					],
+					body: [
+						'You can see installments being worked out in this ',
+						{ label: 'payment schedule demo', to: { page: 'demo' } },
+						', PDF included.',
+					],
 				},
 				{
 					id: 'permissions',
@@ -788,7 +818,7 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 						},
 						{
 							project: 'credit-management-platform',
-							text: 'From client intake to portfolio tracking, across thirteen business domains, with 115 tests guarding the boundaries between modules.',
+							text: 'In production at the same institution. From client intake to portfolio tracking, across thirteen business domains, with 115 tests guarding the boundaries between modules.',
 						},
 					],
 				},
@@ -969,6 +999,30 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 			},
 			sections: [
 				{
+					id: 'what-i-do',
+					title: 'What I do and what it costs',
+					plans: [
+						{
+							name: 'Lead-generation landing page',
+							value: 'A page for a campaign or product, with a form and basic SEO, published on your domain.',
+							price: 'From US$160',
+							time: 'Ready in 1 week',
+						},
+						{
+							name: 'Business website',
+							value: 'Up to five pages to present your company, your services and how to reach you, with technical SEO.',
+							price: 'From US$540',
+							time: 'Ready in 3 weeks',
+						},
+						{
+							name: 'Improving an existing website',
+							value: 'Speed, technical SEO or a rebuild. I review it first and send you a fixed price.',
+							price: 'After a review',
+						},
+					],
+					plansNote: 'The domain and hosting are paid separately and stay in your name.',
+				},
+				{
 					id: 'when-you-need-one',
 					title: 'When you need a new website',
 					intro: 'If any of these sounds familiar, your website is costing you clients.',
@@ -988,24 +1042,6 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 						{
 							label: 'A form that fails',
 							value: 'Your website’s form does not notify you, or it fills up with spam.',
-						},
-					],
-				},
-				{
-					id: 'what-i-do',
-					title: 'What I do',
-					items: [
-						{
-							label: 'Lead-generation landing page',
-							value: 'A page for a campaign or product, with a form and basic SEO, published on your domain. From US$160, ready in 1 week.',
-						},
-						{
-							label: 'Business website',
-							value: 'Up to five pages to present your company, your services and how to reach you, with technical SEO. From US$540, ready in 3 weeks.',
-						},
-						{
-							label: 'Improving an existing website',
-							value: 'Speed, technical SEO or a rebuild. I review it first and send you a fixed price.',
 						},
 					],
 				},
@@ -1056,6 +1092,10 @@ export const servicePages: Partial<Record<Locale, Record<ServiceId, ServicePageC
 				serviceType: 'Web development',
 				description:
 					'Custom business websites and landing pages built with Astro, fast, with technical SEO and a contact form backed by its own API.',
+				offers: [
+					{ name: 'Lead-generation landing page', minPrice: 160, currency: 'USD' },
+					{ name: 'Business website', minPrice: 540, currency: 'USD' },
+				],
 			},
 		},
 	},
@@ -1083,15 +1123,23 @@ const translations = {
 			homeLabel: 'Josué Correa, inicio',
 		},
 		hero: {
-			lead: 'Soy Josué Correa, desarrollador backend.',
-			statement: 'Convierto procesos manuales en sistemas claros que crecen',
-			statementMark: 'sin romperse',
-			contactCta: 'Contáctame',
+			title: 'Convierto procesos manuales en sistemas claros que crecen',
+			titleMark: 'sin romperse',
+			intro: 'Soy Josué Correa, desarrollador backend.',
+			contactCta: 'Cuéntame tu proyecto',
 			projectsCta: 'Ver proyectos',
 			profileAlt: 'Retrato de Josué Correa',
 			facts: [
 				{ label: 'Ubicación', value: 'Piura, Perú', icon: 'location' },
 				{ label: 'Disponibilidad', value: 'Presencial o remoto', icon: 'circle-check' },
+			],
+		},
+		reasons: {
+			title: 'Por qué trabajar conmigo',
+			items: [
+				{ label: 'Trato directo', value: 'Hablas con quien construye tu sistema, sin vendedores ni intermediarios.' },
+				{ label: 'Experiencia en préstamos', value: 'Conozco préstamos, cuotas, pagos y mora por dos sistemas reales en producción.' },
+				{ label: 'El código es tuyo', value: 'Queda a nombre de tu empresa y no pagas licencias por usuario.' },
 			],
 		},
 		approach: {
@@ -1124,7 +1172,7 @@ const translations = {
 		},
 		experience: {
 			title: 'Trayectoria',
-			copy: 'De un sistema en producción a una arquitectura que crece por fases.',
+			copy: 'De un primer sistema en producción a una plataforma que crece por fases.',
 			currentLabel: 'En curso',
 			items: [
 				{
@@ -1132,7 +1180,7 @@ const translations = {
 					range: 'De enero a hoy',
 					current: true,
 					role: 'Desarrollador de software',
-					organization: 'Proyecto independiente',
+					organization: 'Entidad del sector financiero',
 					project: 'Plataforma Integral de Gestión Crediticia',
 					highlights: [
 						'Arquitectura modular de trece dominios.',
@@ -1177,7 +1225,7 @@ const translations = {
 			},
 			experience: [
 				{
-					organization: 'Proyecto independiente',
+					organization: 'Entidad del sector financiero',
 					location: 'Piura, Perú',
 					role: 'Desarrollador de software',
 					period: 'Enero de 2026 a la actualidad',
@@ -1242,7 +1290,7 @@ const translations = {
 		},
 		projects: {
 			title: 'Proyectos',
-			copy: 'Dos sistemas en operación real. Uno en producción, otro en construcción.',
+			copy: 'Dos sistemas en producción, y uno de ellos sigue creciendo por fases.',
 			labels: {
 				architecture: 'Arquitectura',
 				layers: 'capas',
@@ -1307,7 +1355,7 @@ const translations = {
 				{
 					name: 'Plataforma Integral de Gestión Crediticia',
 					year: '2026',
-					client: 'Proyecto independiente',
+					client: 'Sector financiero',
 					coreLayer: 2,
 					objective: 'Cubrir el ciclo crediticio completo, de la admisión y la evaluación hasta los créditos y el seguimiento de cartera, sobre una base modular que crece por fases.',
 					context: 'Trece dominios de negocio con reglas propias, evaluación diferenciada por tipo de cliente y accesos delimitados por usuario, rol y sede.',
@@ -1362,7 +1410,7 @@ const translations = {
 						},
 					],
 					architecture: {
-						version: 'En desarrollo',
+						version: 'Producción, en evolución',
 						layers: [
 							{
 								name: 'Http',
@@ -1530,9 +1578,15 @@ const translations = {
 				message: 'Mensaje',
 				website: 'Sitio web',
 				namePlaceholder: 'Tu nombre',
+				nameRequired: 'Escribe tu nombre.',
 				nameInvalid: 'El nombre no debe contener números.',
+				emailRequired: 'Escribe tu email para poder responderte.',
+				emailInvalid: 'Revisa el email. Debe tener esta forma: nombre@dominio.com.',
+				messageRequired: 'Cuéntame qué necesitas.',
+				messageShort: 'Añade un poco más de detalle, al menos 10 caracteres.',
 				emailPlaceholder: 'tu@email.com',
 				messagePlaceholder: 'Cuéntame brevemente qué necesitas construir o mejorar.',
+				serviceOfInterest: 'Servicio de interés',
 				submit: 'Enviar mensaje',
 				sending: 'Enviando...',
 				success: 'Mensaje recibido. Te responderé pronto.',
@@ -1582,6 +1636,135 @@ const translations = {
 			contactAction: 'Contáctame',
 			languageIndex: 'Ver las notas en inglés',
 			languageHome: 'Ir al sitio en inglés',
+		},
+		demo: {
+			meta: {
+				title: 'Cronograma de pagos con PDF, demo | Josué Correa',
+				description:
+					'Crea un crédito de prueba, elige cuota francesa o partes iguales y descarga su cronograma de pagos en PDF. Una demo con datos ficticios.',
+			},
+			label: 'Demo de cronograma',
+			title: 'Crea un crédito de prueba y descarga su cronograma',
+			lead: 'Una muestra pequeña de lo que hace un sistema de créditos. Cambia los datos, compara los dos tipos de cuota y llévate el PDF.',
+			linkAction: 'Probar la demo del cronograma de pagos',
+			form: {
+				title: 'Nuevo crédito',
+				client: 'Cliente',
+				clientExample: 'Negocio y Servicios Josué Correa',
+				clientHint: 'Usa un nombre inventado. Lo que escribas no sale de tu navegador.',
+				clientRequired: 'Escribe un nombre para el cronograma.',
+				amount: 'Monto',
+				amountRequired: 'Escribe el monto del crédito.',
+				amountInvalid: 'El monto va de 500 a 500 000, con dos decimales como máximo.',
+				rate: 'Tasa de interés (%)',
+				rateHint: 'Por todo el plazo del crédito.',
+				rateRequired: 'Escribe la tasa de interés.',
+				rateInvalid: 'La tasa va de 0 a 100 %, con dos decimales como máximo.',
+				installments: 'Número de cuotas',
+				installmentsRequired: 'Escribe cuántas cuotas tendrá.',
+				installmentsInvalid: 'Puede tener de 1 a 60 cuotas, en números enteros.',
+				date: 'Fecha de desembolso',
+				dateRequired: 'Elige la fecha de desembolso.',
+				dateInvalid: 'Elige una fecha entre 2020 y 2099.',
+				grace: 'Días de gracia',
+				graceRequired: 'Escribe los días de gracia, o 0 si no hay.',
+				graceInvalid: 'Puede tener de 0 a 90 días, en números enteros.',
+				start: 'Fecha de inicio',
+				startHint: 'Desembolso más días de gracia.',
+				frequency: 'Frecuencia de pago',
+				frequencies: {
+					monthly: { label: 'Mensual', count: '{count} cuotas mensuales', countOne: '1 cuota mensual' },
+					biweekly: { label: 'Catorcenal', count: '{count} cuotas catorcenales', countOne: '1 cuota catorcenal' },
+					weekly: { label: 'Semanal', count: '{count} cuotas semanales', countOne: '1 cuota semanal' },
+				},
+				method: 'Tipo de cuota',
+				methods: {
+					french: {
+						label: 'Sistema francés',
+						description: 'El interés se calcula sobre el saldo, así que baja con cada pago.',
+					},
+					equal: {
+						label: 'Partes iguales',
+						description: 'El interés se calcula sobre el monto inicial y se divide igual entre las cuotas.',
+					},
+				},
+				submit: 'Crear crédito',
+				notice: 'Es una simulación con datos ficticios, no una oferta de crédito.',
+				noScript: 'La demo necesita JavaScript para calcular el cronograma.',
+			},
+			preview: {
+				title: 'Cuota',
+				compare: {
+					more: 'Con {method} pagarías {difference} más en total.',
+					less: 'Con {method} pagarías {difference} menos en total.',
+					same: 'Con {method} pagarías lo mismo en total.',
+					french: 'el sistema francés',
+					equal: 'partes iguales',
+				},
+			},
+			result: {
+				download: 'Descargar PDF',
+				downloadError: 'No se pudo generar el PDF. Inténtalo otra vez.',
+			},
+			document: {
+				title: 'Cronograma de pagos',
+				client: 'Cliente',
+				amount: 'Monto',
+				method: 'Tipo de cuota',
+				rate: 'Tasa de interés',
+				rateValue: '{rate}\u00a0%',
+				monthlyRate: 'Tasa mensual',
+				payment: 'Cuota',
+				installments: 'Plazo',
+				disbursement: 'Desembolso',
+				grace: 'Días de gracia',
+				start: 'Fecha de inicio',
+				interestTotal: 'Interés total',
+				total: 'Total a pagar',
+				totals: 'TOTAL',
+				columns: ['N°', 'F. VENCIMIENTO', 'CAPITAL', 'INTERÉS', 'CUOTA', 'SALDO'],
+				disclaimer: 'Demostración con datos ficticios, sin valor contractual.',
+				pageLabel: 'Página {page} de {pages}',
+				fileName: 'cronograma',
+			},
+			how: {
+				title: 'Cómo se calcula',
+				items: [
+					{
+						label: 'Sistema francés',
+						value: 'Todas las cuotas son iguales. A cada una le toca la tasa dividida entre el número de cuotas, aplicada al saldo que queda. Por eso al inicio pagas más interés y al final más capital.',
+					},
+					{
+						label: 'Partes iguales',
+						value: 'El interés es el monto inicial por la tasa. Capital e interés se dividen entre el número de cuotas.',
+					},
+					{
+						label: 'Tasa mensual',
+						value: 'Es la tasa del crédito entre el número de cuotas, por las cuotas que caben en un mes. Son cuatro semanales, dos catorcenales o una mensual.',
+					},
+					{
+						label: 'Días de gracia',
+						value: 'Corren desde el desembolso y en esta demo no generan interés. Al terminar empieza el crédito, y la primera cuota vence un periodo después.',
+					},
+					{
+						label: 'Redondeo',
+						value: 'Cada importe se redondea al céntimo y la última cuota recoge la diferencia, para que el saldo termine en cero.',
+					},
+					{
+						label: 'En un sistema real',
+						value: [
+							'Se suman tus reglas de mora, feriados, seguros o cuotas especiales, con permisos e historial. Lo cuento en ',
+							{ label: 'Sistema de cobranzas y créditos', to: { service: 'loan-collections' } },
+							'.',
+						],
+					},
+				],
+			},
+			cta: {
+				title: '¿Tus créditos tienen otras reglas?',
+				copy: 'Cuéntame cómo calculas las cuotas hoy y qué documentos entregas a tus clientes.',
+				action: 'Cuéntame cómo los manejas',
+			},
 		},
 		privacy: {
 			meta: {
@@ -1766,15 +1949,23 @@ const translations = {
 			homeLabel: 'Josue Correa, home',
 		},
 		hero: {
-			lead: 'I’m Josue Correa, a backend developer.',
-			statement: 'I turn manual processes into clear systems that grow',
-			statementMark: 'without breaking',
-			contactCta: 'Get in touch',
+			title: 'I turn manual processes into clear systems that grow',
+			titleMark: 'without breaking',
+			intro: 'I’m Josue Correa, a backend developer.',
+			contactCta: 'Tell me about your project',
 			projectsCta: 'View projects',
 			profileAlt: 'Portrait of Josue Correa',
 			facts: [
 				{ label: 'Location', value: 'Piura, Peru', icon: 'location' },
 				{ label: 'Availability', value: 'On-site or remote', icon: 'circle-check' },
+			],
+		},
+		reasons: {
+			title: 'Why work with me',
+			items: [
+				{ label: 'Direct contact', value: 'You talk to the person who builds your system, with no salespeople or intermediaries.' },
+				{ label: 'Lending experience', value: 'I know loans, installments, payments and arrears from two real systems in production.' },
+				{ label: 'You own the code', value: 'It belongs to your company, and you pay no per-user licenses.' },
 			],
 		},
 		approach: {
@@ -1806,7 +1997,7 @@ const translations = {
 		},
 		experience: {
 			title: 'Experience',
-			copy: 'From a system in production to an architecture that grows in phases.',
+			copy: 'From a first system in production to a platform that grows in phases.',
 			currentLabel: 'Ongoing',
 			items: [
 				{
@@ -1814,7 +2005,7 @@ const translations = {
 					range: 'January to now',
 					current: true,
 					role: 'Software Developer',
-					organization: 'Independent project',
+					organization: 'Financial-sector organization',
 					project: 'End-to-End Credit Management Platform',
 					highlights: [
 						'Modular architecture across thirteen domains.',
@@ -1859,7 +2050,7 @@ const translations = {
 			},
 			experience: [
 				{
-					organization: 'Independent project',
+					organization: 'Financial-sector organization',
 					location: 'Piura, Peru',
 					role: 'Software Developer',
 					period: 'January 2026 to present',
@@ -1924,7 +2115,7 @@ const translations = {
 		},
 		projects: {
 			title: 'Projects',
-			copy: 'Two systems in real operation. One in production, one being built.',
+			copy: 'Two systems in production, and one of them keeps growing in phases.',
 			labels: {
 				architecture: 'Architecture',
 				layers: 'layers',
@@ -1989,7 +2180,7 @@ const translations = {
 				{
 					name: 'End-to-End Credit Management Platform',
 					year: '2026',
-					client: 'Independent project',
+					client: 'Financial sector',
 					coreLayer: 2,
 					objective: 'Cover the full credit lifecycle, from admission and evaluation to credits and portfolio tracking, on a modular base that grows in phases.',
 					context: 'Thirteen business domains with their own rules, evaluation that differs by client type, and access scoped by user, role and branch.',
@@ -2044,7 +2235,7 @@ const translations = {
 						},
 					],
 					architecture: {
-						version: 'In development',
+						version: 'Production, still evolving',
 						layers: [
 							{
 								name: 'Http',
@@ -2211,9 +2402,15 @@ const translations = {
 				message: 'Message',
 				website: 'Website',
 				namePlaceholder: 'Your name',
+				nameRequired: 'Enter your name.',
 				nameInvalid: 'Name must not contain numbers.',
+				emailRequired: 'Enter your email so I can reply.',
+				emailInvalid: 'Check the email. It should look like name@domain.com.',
+				messageRequired: 'Tell me what you need.',
+				messageShort: 'Add a little more detail, at least 10 characters.',
 				emailPlaceholder: 'you@email.com',
 				messagePlaceholder: 'Briefly tell me what you need to build or improve.',
+				serviceOfInterest: 'Service of interest',
 				submit: 'Send message',
 				sending: 'Sending...',
 				success: 'Message received. I will reply soon.',
@@ -2263,6 +2460,135 @@ const translations = {
 			contactAction: 'Get in touch',
 			languageIndex: 'Ver las notas en español',
 			languageHome: 'Ir al sitio en español',
+		},
+		demo: {
+			meta: {
+				title: 'Payment Schedule Demo with PDF | Josue Correa',
+				description:
+					'Create a sample loan, choose level or evenly split installments and download its payment schedule as a PDF. A demo with made-up data.',
+			},
+			label: 'Schedule demo',
+			title: 'Create a sample loan and download its schedule',
+			lead: 'A small taste of what a lending system does. Change the figures, compare the two types of installment and take the PDF with you.',
+			linkAction: 'Try the payment schedule demo',
+			form: {
+				title: 'New loan',
+				client: 'Client',
+				clientExample: 'Negocio y Servicios Josué Correa',
+				clientHint: 'Use a made-up name. What you type never leaves your browser.',
+				clientRequired: 'Enter a name for the schedule.',
+				amount: 'Amount',
+				amountRequired: 'Enter the loan amount.',
+				amountInvalid: 'The amount goes from 500 to 500,000, with up to two decimals.',
+				rate: 'Interest rate (%)',
+				rateHint: 'For the whole term of the loan.',
+				rateRequired: 'Enter the interest rate.',
+				rateInvalid: 'The rate goes from 0 to 100%, with up to two decimals.',
+				installments: 'Number of installments',
+				installmentsRequired: 'Enter how many installments it has.',
+				installmentsInvalid: 'It can have 1 to 60 installments, in whole numbers.',
+				date: 'Disbursement date',
+				dateRequired: 'Choose the disbursement date.',
+				dateInvalid: 'Choose a date between 2020 and 2099.',
+				grace: 'Grace days',
+				graceRequired: 'Enter the grace days, or 0 if there are none.',
+				graceInvalid: 'It can have 0 to 90 days, in whole numbers.',
+				start: 'Start date',
+				startHint: 'Disbursement plus grace days.',
+				frequency: 'Payment frequency',
+				frequencies: {
+					monthly: { label: 'Monthly', count: '{count} monthly installments', countOne: '1 monthly installment' },
+					biweekly: { label: 'Biweekly', count: '{count} biweekly installments', countOne: '1 biweekly installment' },
+					weekly: { label: 'Weekly', count: '{count} weekly installments', countOne: '1 weekly installment' },
+				},
+				method: 'Type of installment',
+				methods: {
+					french: {
+						label: 'French method',
+						description: 'Interest is worked out on the balance, so it drops with every payment.',
+					},
+					equal: {
+						label: 'Even split',
+						description: 'Interest is worked out on the original amount and split evenly across the installments.',
+					},
+				},
+				submit: 'Create loan',
+				notice: 'This is a simulation with made-up data, not a loan offer.',
+				noScript: 'The demo needs JavaScript to work out the schedule.',
+			},
+			preview: {
+				title: 'Installment',
+				compare: {
+					more: 'With {method} you would pay {difference} more in total.',
+					less: 'With {method} you would pay {difference} less in total.',
+					same: 'With {method} you would pay the same in total.',
+					french: 'the French method',
+					equal: 'an even split',
+				},
+			},
+			result: {
+				download: 'Download PDF',
+				downloadError: 'The PDF could not be created. Please try again.',
+			},
+			document: {
+				title: 'Payment schedule',
+				client: 'Client',
+				amount: 'Amount',
+				method: 'Installment type',
+				rate: 'Interest rate',
+				rateValue: '{rate}%',
+				monthlyRate: 'Monthly rate',
+				payment: 'Installment',
+				installments: 'Term',
+				disbursement: 'Disbursement',
+				grace: 'Grace days',
+				start: 'Start date',
+				interestTotal: 'Total interest',
+				total: 'Total to pay',
+				totals: 'TOTAL',
+				columns: ['NO.', 'DUE DATE', 'PRINCIPAL', 'INTEREST', 'INSTALLMENT', 'BALANCE'],
+				disclaimer: 'Demonstration with made-up data, not a contract.',
+				pageLabel: 'Page {page} of {pages}',
+				fileName: 'payment-schedule',
+			},
+			how: {
+				title: 'How it is worked out',
+				items: [
+					{
+						label: 'French method',
+						value: 'Every installment is the same. Each one takes the rate divided by the number of installments, applied to the balance left. That is why you pay more interest at first and more principal at the end.',
+					},
+					{
+						label: 'Even split',
+						value: 'Interest is the original amount times the rate. Principal and interest are divided by the number of installments.',
+					},
+					{
+						label: 'Monthly rate',
+						value: 'It is the loan rate divided by the number of installments, times the installments that fit in a month. That is four weekly, two biweekly or one monthly.',
+					},
+					{
+						label: 'Grace days',
+						value: 'They run from the disbursement and bear no interest in this demo. The loan starts when they end, and the first installment is due one period later.',
+					},
+					{
+						label: 'Rounding',
+						value: 'Every figure is rounded to the cent and the last installment takes the difference, so the balance ends at zero.',
+					},
+					{
+						label: 'In a real system',
+						value: [
+							'Your own rules are added, such as late fees, holidays, insurance or special installments, with permissions and history. More in ',
+							{ label: 'Loan and collections software', to: { service: 'loan-collections' } },
+							'.',
+						],
+					},
+				],
+			},
+			cta: {
+				title: 'Do your loans follow other rules?',
+				copy: 'Tell me how you work out installments today and which documents you give your clients.',
+				action: 'Tell me how you handle them',
+			},
 		},
 		privacy: {
 			meta: {

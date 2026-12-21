@@ -1,0 +1,15 @@
+---
+import Icon from './Icon.astro';
+
+// The line under a field that scripts/field-errors.ts fills in. The field names it first in `aria-describedby`.
+interface Props {
+	id: string;
+}
+
+const { id } = Astro.props;
+---
+
+<p id={id} class="flex items-start gap-2 text-pretty text-[0.9375rem] font-medium leading-snug" data-field-error hidden>
+	<Icon name="circle-alert" class="mt-[0.2em] size-4 shrink-0" />
+	<span data-field-error-text></span>
+</p>

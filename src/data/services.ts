@@ -1,5 +1,6 @@
 import type { Locale } from '../i18n/config';
 import { servicePages, useTranslations, type ServicePageCopy } from '../i18n/translations';
+import { demoPaths } from './demo';
 import { notesPaths } from './notes';
 import { getProjectById, type Project } from './projects';
 
@@ -37,14 +38,14 @@ const serviceDefinitions: readonly {
 		slugs: { es: 'software-a-medida', en: 'custom-software-development' },
 		projects: [],
 		datePublished: SERVICE_PAGES_PUBLISHED,
-		dateModified: SERVICE_PAGES_PUBLISHED,
+		dateModified: '2026-12-21',
 	},
 	{
 		id: 'loan-collections',
 		slugs: { es: 'sistema-de-cobranzas-y-creditos', en: 'loan-management-software' },
 		projects: ['financial-disbursement-management', 'credit-management-platform'],
 		datePublished: SERVICE_PAGES_PUBLISHED,
-		dateModified: SERVICE_PAGES_PUBLISHED,
+		dateModified: '2026-12-21',
 	},
 	{
 		id: 'api-development',
@@ -59,7 +60,7 @@ const serviceDefinitions: readonly {
 		// No case study yet: the page points to this site itself as its example.
 		projects: [],
 		datePublished: SERVICE_PAGES_PUBLISHED,
-		dateModified: SERVICE_PAGES_PUBLISHED,
+		dateModified: '2026-12-21',
 	},
 ];
 
@@ -126,11 +127,13 @@ export type LinkTarget =
 	| { readonly service: ServiceId }
 	| { readonly note: string }
 	| { readonly project: Project['id'] }
+	| { readonly page: 'demo' }
 	| { readonly href: `https://${string}` };
 
 export const resolveLinkTarget = (locale: Locale, target: LinkTarget): string => {
 	if ('service' in target) return getServiceById(locale, target.service)?.path ?? servicesPaths[locale];
 	if ('note' in target) return `${notesPaths[locale]}${target.note}/`;
+	if ('page' in target) return demoPaths[locale];
 	if ('href' in target) return target.href;
 
 	return getProjectById(locale, target.project)!.path;

@@ -15,10 +15,10 @@ Sitio en producción: [josuecorreaq.com](https://josuecorreaq.com)
 - Animaciones de texto y revelado con Web Animations API.
 - Compatibilidad con `prefers-reduced-motion`.
 - Navegación accesible por teclado y enlace para saltar al contenido.
-- CV consultable en modal sin salir de la página.
+- CV consultable en modal sin salir de la página, salvo en las páginas de servicios, que solo llevan al contacto.
 - Formulario de contacto conectado a un endpoint configurable, con honeypot y Cloudflare Turnstile.
 - Metadatos SEO, URL canónica, etiquetas `hreflang` y datos estructurados JSON-LD.
-- `sitemap.xml` generado en compilación con alternates por idioma.
+- `sitemap.xml` generado en compilación con alternates por idioma. La política de privacidad queda fuera y lleva `noindex`.
 - `robots.txt` y `llms.txt` publicados.
 - Página 404 localizada.
 - Fuentes servidas localmente, sin dependencias de terceros en tiempo de ejecución.
@@ -62,6 +62,7 @@ El servidor de desarrollo estará disponible normalmente en `http://localhost:43
 | --- | --- |
 | `npm run dev` | Inicia el servidor de desarrollo. |
 | `npm run check` | Valida los componentes Astro y los tipos de TypeScript. |
+| `npm test` | Prueba el cálculo de cuotas y el PDF de la demo. |
 | `npm run build` | Genera el sitio estático en `dist/` y escribe la CSP con hashes. |
 | `npm run preview` | Sirve localmente el contenido generado en `dist/`. |
 | `npm run astro -- <comando>` | Ejecuta comandos adicionales del CLI de Astro. |
@@ -70,6 +71,7 @@ Antes de publicar cambios:
 
 ```bash
 npm run check
+npm test
 npm run build
 npm run preview
 ```
@@ -80,7 +82,7 @@ En el build de producción, `src/scripts/conversion-events.ts` envía `POST /api
 
 ## Formulario de contacto
 
-El formulario de contacto envía JSON al endpoint configurado en `PUBLIC_CONTACT_API_URL`.
+El formulario de contacto envía JSON al endpoint configurado en `PUBLIC_CONTACT_API_URL`. Si el visitante llega desde la página de un servicio, el mensaje se abre con ese servicio escrito y editable; el origen sale del `referrer`, sin parámetros en la URL. Cada campo muestra su error debajo al salir de él o al enviar; sin JavaScript queda la validación del navegador.
 
 Para desarrollo local:
 
@@ -100,6 +102,14 @@ Contrato esperado:
 
 La implementación Laravel viva está en `C:\api-josuecorreaq`; su contrato completo está en `C:\api-josuecorreaq\docs\contact-backend-laravel.md`.
 
+## Demo de cronograma de pagos
+
+La demo crea un crédito ficticio, muestra su cronograma y lo descarga en PDF. Todo ocurre en el navegador y no se envía ningún dato.
+
+- `src/scripts/payment-schedule.ts` calcula en céntimos los dos tipos de cuota, el sistema francés (interés sobre el saldo) y partes iguales (interés simple sobre el monto inicial). La tasa es por todo el plazo; la mensual se obtiene al dividirla entre las cuotas y multiplicarla por las que caben en un mes (4 semanales, 2 catorcenales, 1 mensual). La última cuota recoge el redondeo. Los días de gracia no generan interés; solo mueven la fecha de inicio, desde la que se cuentan los vencimientos.
+- `src/scripts/schedule-pdf.ts` escribe el PDF sin librerías y dibuja `public/logo.svg` como vectores. Solo se descarga al pulsar el botón. El logo admite trazados con los comandos M, L, H, V, Q y Z.
+- Los límites y el ejemplo inicial están en `src/data/demo.ts`; las pruebas, en `tests/`.
+
 ## Rutas
 
 | Ruta | Función |
@@ -110,6 +120,8 @@ La implementación Laravel viva está en `C:\api-josuecorreaq`; su contrato comp
 | `/en/services/` | Servicios en inglés. |
 | `/proyectos/<slug>/` | Caso de estudio en español. |
 | `/en/projects/<slug>/` | Caso de estudio en inglés. |
+| `/demo/cronograma-de-pagos/` | Demo del cronograma de pagos en español. |
+| `/en/demo/payment-schedule/` | Demo del cronograma de pagos en inglés. |
 | `/sitemap.xml` | Sitemap generado con alternates `hreflang`. |
 | `/robots.txt` | Directivas de rastreo y referencia al sitemap. |
 | `/llms.txt` | Resumen del sitio para agentes y modelos. |
@@ -142,6 +154,7 @@ grateful-giant/
 │   ├── components/
 │   │   ├── common/            # Piezas compartidas: enlaces de acción, listas, fila enlazada, bloque de contacto, iconos, tema y animaciones
 │   │   ├── cv/                # Documento y modal del CV
+│   │   ├── demo/              # Demo del cronograma de pagos
 │   │   ├── errors/            # Presentación de errores
 │   │   ├── layout/            # Header y footer
 │   │   ├── projects/          # Tarjeta y caso de estudio

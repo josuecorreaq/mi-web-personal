@@ -1,0 +1,249 @@
+---
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import Breadcrumbs from '../common/Breadcrumbs.astro';
+import ContactBand from '../common/ContactBand.astro';
+import Icon from '../common/Icon.astro';
+import LabelledList from '../services/LabelledList.astro';
+import DemoChoice from './DemoChoice.astro';
+import DemoField from './DemoField.astro';
+import { demoCurrency, demoDefaults, demoLimits } from '../../data/demo';
+import { getLocalePath, type Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n/translations';
+import { createSchedule, formatMoney, monthlyRate } from '../../scripts/payment-schedule';
+import type { DemoConfig } from '../../scripts/credit-demo';
+import type { LogoPath } from '../../scripts/schedule-pdf';
+import { action, detailRow, listTitleOffset } from '../../styles/classes';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const translations = useTranslations(locale);
+const t = translations.demo;
+const homePath = getLocalePath(locale);
+const currency = demoCurrency[locale];
+const fieldId = (name: string) => `demo-${name}`;
+
+// The example is worked out here too, so the figures are in the page before any script runs.
+const { amount, ...terms } = demoDefaults;
+const schedule = createSchedule({ ...terms, amount: amount * 100 });
+const other = createSchedule({ ...terms, amount: amount * 100, method: 'equal' });
+const money = (cents: number) => formatMoney(cents, currency);
+const percent = (rate: number) => t.document.rateValue.replace('{rate}', rate.toFixed(2));
+
+// The PDF draws the site's own logo file, so there is a single copy of the mark.
+const svg = await readFile(resolve(process.cwd(), 'public/logo.svg'), 'utf8');
+const logo: LogoPath[] = Array.from(svg.matchAll(/<path class="(\w+)" d="([^"]+)"/g), ([, name, d]) => {
+	const fill = svg.match(new RegExp(`\\.${name}\\{fill:(#[0-9a-f]{6})\\}`, 'i'))?.[1];
+	if (!fill) throw new Error(`public/logo.svg: la clase ${name} no tiene un color #rrggbb.`);
+	return { d, fill };
+});
+if (logo.length === 0) throw new Error('public/logo.svg: no se encontraron trazados para el PDF.');
+
+const config: DemoConfig = {
+	locale,
+	currency,
+	logo,
+	labels: t.document,
+	frequencies: t.form.frequencies,
+	methods: t.form.methods,
+	compare: t.preview.compare,
+};
+---
+
+<article>
+	<header class="page-shell pb-block pt-[clamp(1.5rem,4vw,3rem)]">
+		<Breadcrumbs
+			label={translations.services.breadcrumbLabel}
+			items={[{ label: translations.services.breadcrumbHome, href: homePath }, { label: t.label }]}
+		/>
+		<h1 class="ml-(--optical-inset) mt-6 max-w-[16em] text-balance type-page-title">{t.title}</h1>
+		<p class="mt-[clamp(0.75rem,2vw,1.25rem)] max-w-[36em] text-pretty type-lead text-muted">{t.lead}</p>
+	</header>
+
+	<section class="page-shell border-t border-line py-section" aria-labelledby="demo-new" data-credit-demo data-config={JSON.stringify(config)}>
+		<div class="flex flex-wrap items-start gap-x-16 gap-y-block">
+			<form class="grid min-w-0 flex-[1_1_27rem] gap-6" data-credit-form>
+				<h2 id="demo-new" class="type-row-title">{t.form.title}</h2>
+				<DemoField
+					id={fieldId('client')}
+					name="client"
+					type="text"
+					label={t.form.client}
+					value={t.form.clientExample}
+					maxlength="60"
+					hint={t.form.clientHint}
+					requiredMessage={t.form.clientRequired}
+					invalidMessage={t.form.clientRequired}
+				/>
+				<div class="grid grid-cols-2 gap-x-4.5 gap-y-6">
+					<DemoField
+						id={fieldId('amount')}
+						name="amount"
+						type="number"
+						inputmode="decimal"
+						label={`${t.form.amount} (${currency})`}
+						value={demoDefaults.amount}
+						min={demoLimits.amount.min}
+						max={demoLimits.amount.max}
+						step="0.01"
+						requiredMessage={t.form.amountRequired}
+						invalidMessage={t.form.amountInvalid}
+					/>
+					<DemoField
+						id={fieldId('rate')}
+						name="rate"
+						type="number"
+						inputmode="decimal"
+						label={t.form.rate}
+						hint={t.form.rateHint}
+						value={demoDefaults.rate}
+						min={demoLimits.rate.min}
+						max={demoLimits.rate.max}
+						step="0.01"
+						requiredMessage={t.form.rateRequired}
+						invalidMessage={t.form.rateInvalid}
+					/>
+					<DemoField
+						id={fieldId('installments')}
+						name="installments"
+						type="number"
+						inputmode="numeric"
+						label={t.form.installments}
+						value={demoDefaults.installments}
+						min={demoLimits.installments.min}
+						max={demoLimits.installments.max}
+						step="1"
+						requiredMessage={t.form.installmentsRequired}
+						invalidMessage={t.form.installmentsInvalid}
+					/>
+					<DemoField
+						id={fieldId('date')}
+						name="date"
+						type="date"
+						label={t.form.date}
+						min="2020-01-01"
+						max="2099-12-31"
+						requiredMessage={t.form.dateRequired}
+						invalidMessage={t.form.dateInvalid}
+					/>
+					<DemoField
+						id={fieldId('grace')}
+						name="grace"
+						type="number"
+						inputmode="numeric"
+						label={t.form.grace}
+						value={demoDefaults.graceDays}
+						min={demoLimits.graceDays.min}
+						max={demoLimits.graceDays.max}
+						step="1"
+						requiredMessage={t.form.graceRequired}
+						invalidMessage={t.form.graceInvalid}
+					/>
+					{/* Worked out from the two fields before it, so it is shown and not asked for. */}
+					<div class="grid min-w-0 content-start gap-1.5">
+						<label class="text-[0.9375rem] font-medium" for={fieldId('start')}>{t.form.start}</label>
+						<output
+							id={fieldId('start')}
+							for={`${fieldId('date')} ${fieldId('grace')}`}
+							class="flex min-h-12 items-center border border-line px-3.5 text-base tabular-nums"
+							data-credit-start
+						>—</output>
+						<p class="text-sm leading-snug text-muted">{t.form.startHint}</p>
+					</div>
+				</div>
+				<DemoChoice
+					name="frequency"
+					legend={t.form.frequency}
+					selected={demoDefaults.frequency}
+					options={(['monthly', 'biweekly', 'weekly'] as const).map((value) => ({ value, label: t.form.frequencies[value].label }))}
+					class="sm:grid-cols-3"
+				/>
+				<DemoChoice
+					name="method"
+					legend={t.form.method}
+					selected={demoDefaults.method}
+					options={(['french', 'equal'] as const).map((value) => ({ value, ...t.form.methods[value] }))}
+					class="sm:grid-cols-2"
+				/>
+				<div>
+					<button
+						type="submit"
+						class:list={[action.base, action.primary]}
+					>
+						{t.form.submit}
+						<Icon name="arrow-down" class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-y-[3px]" />
+					</button>
+					<p class="mt-3.5 max-w-[36em] text-pretty text-sm leading-relaxed text-muted">{t.form.notice}</p>
+					<noscript><p class="mt-3 font-medium">{t.form.noScript}</p></noscript>
+				</div>
+			</form>
+
+			<div class="min-w-0 flex-[1_1_20rem] border border-line p-[clamp(1.25rem,3vw,2rem)] lg:sticky lg:top-26">
+				<h2 class="text-[0.9375rem] font-medium text-muted">{t.preview.title}</h2>
+				<div aria-live="polite" aria-atomic="true">
+					<p class="mt-3 font-display text-[clamp(2.25rem,4.4vw,3.25rem)] font-heading leading-none tracking-[-0.03em] tabular-nums [overflow-wrap:anywhere]" data-preview="payment">{money(schedule.payment)}</p>
+					<p class="mt-2.5 text-muted" data-preview="count">{t.form.frequencies[demoDefaults.frequency].count.replace('{count}', String(demoDefaults.installments))}</p>
+					<dl class="mt-6 border-t border-line tabular-nums">
+						{([
+							['monthly-rate', t.document.monthlyRate, percent(monthlyRate(demoDefaults))],
+							['interest', t.document.interestTotal, money(schedule.totalInterest)],
+							['total', t.document.total, money(schedule.total)],
+						] as const).map(([key, label, value]) => (
+							<div class="flex items-baseline justify-between gap-4 border-b border-line py-3">
+								<dt class="text-muted">{label}</dt>
+								<dd class="font-medium" data-preview={key}>{value}</dd>
+							</div>
+						))}
+					</dl>
+					<p class="mt-4 text-pretty text-[0.9375rem] leading-relaxed text-muted" data-preview="compare">
+						{t.preview.compare.more.replace('{method}', t.preview.compare.equal).replace('{difference}', money(other.total - schedule.total))}
+					</p>
+				</div>
+			</div>
+		</div>
+
+		<div class="mt-section" data-credit-result hidden>
+			<div class="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
+				<div>
+					<p class="font-mono text-[0.8125rem] text-muted" data-credit-number></p>
+					<h2 class="mt-2 type-section-title outline-none!" tabindex="-1" data-credit-heading>{t.document.title}</h2>
+				</div>
+				<div>
+					<button
+						type="button"
+						class:list={[action.base, action.primary, 'disabled:cursor-wait disabled:opacity-60']}
+						data-credit-download
+					>
+						{t.result.download}
+						<Icon name="arrow-down" class="size-4 shrink-0 transition-transform duration-200 group-hover:translate-y-[3px]" />
+					</button>
+					<p class="mt-2 text-[0.9375rem] font-medium" role="status" data-credit-status data-error={t.result.downloadError}></p>
+				</div>
+			</div>
+			<dl class="mt-block grid grid-cols-2 gap-x-6 gap-y-5 lg:grid-cols-4" data-credit-facts></dl>
+			<div class="mt-block overflow-x-auto focus-visible:outline-2 focus-visible:outline-accent" tabindex="0" role="region" aria-label={t.document.title}>
+				<table class="w-full border-collapse whitespace-nowrap text-center text-[0.8125rem] tabular-nums sm:text-[0.9375rem] lg:w-auto [&_:is(td,th)]:px-2 [&_:is(td,th)]:py-3 lg:[&_:is(td,th)]:px-8 max-sm:[&_thead_th]:whitespace-normal [&_thead]:bg-elevated [&_:is(thead_th,tfoot)]:font-semibold [&_tbody_th]:font-normal [&_tbody_tr:nth-child(odd)]:bg-surface [&_tfoot]:bg-line">
+					<thead>
+						<tr>{t.document.columns.map((column) => <th scope="col">{column}</th>)}</tr>
+					</thead>
+					<tbody data-credit-rows></tbody>
+					<tfoot><tr data-credit-totals></tr></tfoot>
+				</table>
+			</div>
+		</div>
+	</section>
+
+	<section class="page-shell border-t border-line py-section" aria-labelledby="demo-how">
+		<div class={detailRow.row}>
+			<h2 id="demo-how" class:list={[detailRow.title, listTitleOffset.labelled]}>{t.how.title}</h2>
+			<LabelledList items={t.how.items} locale={locale} class={detailRow.body} />
+		</div>
+	</section>
+
+	<ContactBand id="demo-contact" title={t.cta.title} copy={t.cta.copy} action={t.cta.action} href={`${homePath}#contacto`} />
+</article>
+
+<script src="../../scripts/credit-demo.ts"></script>

@@ -18,9 +18,11 @@ interface Props {
 	alternatePath?: string;
 	languageLabel?: string;
 	currentSection?: string;
+	/** Off on the service pages: a client there needs the contact, not the CV. */
+	showCv?: boolean;
 }
 
-const { locale, isLanding = true, alternatePath, languageLabel, currentSection } = Astro.props;
+const { locale, isLanding = true, alternatePath, languageLabel, currentSection, showCv = true } = Astro.props;
 const t = useTranslations(locale);
 const basePath = getLocalePath(locale);
 const sectionHref = (targetId: string) =>
@@ -33,8 +35,8 @@ const sectionItem = (id: string, label: string): NavItem => ({
 	scrollTarget: scrollTarget(id),
 	current: !isLanding && id === currentSection,
 });
-// Services is a page of its own, like the notes: a real link, also on the landing (so the scroll spy
-// leaves it out), with the service pages underneath once this language has them. The parent link
+// Services is a page of its own, like the notes: a real link, also on the landing (where the scroll spy
+// still marks it while its section is being read), with the service pages underneath once this language has them. The parent link
 // itself leads to the index, so the menu lists only the pages.
 const servicePages = getServices(locale);
 const servicesItem: NavItem = {
@@ -55,9 +57,9 @@ const servicesItem: NavItem = {
 		: undefined,
 };
 const sectionItems: NavItem[] = [
+	servicesItem,
 	sectionItem('proyectos', t.nav.projects),
 	sectionItem('enfoque', t.nav.approach),
-	servicesItem,
 	sectionItem('trayectoria', t.nav.trajectory),
 	sectionItem('contacto', t.nav.contact),
 ];
@@ -93,7 +95,7 @@ const navItems: NavItem[] = (await hasNotes(locale))
 				<ThemeToggle locale={locale} />
 			</div>
 
-			<CvButton locale={locale} />
+			{showCv && <CvButton locale={locale} />}
 
 			<MobileMenu locale={locale} items={navItems} />
 		</div>
@@ -105,8 +107,11 @@ const navItems: NavItem[] = (await hasNotes(locale))
 	// header only toggles aria-current and data-direction; CSS draws and animates the marks.
 	document.querySelectorAll<HTMLElement>('[data-site-header][data-scroll-spy]').forEach((header) => {
 		const nav = header.querySelector<HTMLElement>('[data-nav]');
-		// Only the links that scroll to a landing section take part; Services and Notes are pages.
-		const links = [...header.querySelectorAll<HTMLAnchorElement>('[data-nav-link][data-scroll-target]')];
+		// Every link whose section is on the landing takes part, also Services, which leads to its page.
+		// Notes has no section here. The menu lists them in the order of the page.
+		const links = [...header.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')].filter((link) =>
+			document.getElementById(link.dataset.navLink ?? ''),
+		);
 		const order = [...new Set(links.map((link) => link.dataset.navLink ?? ''))];
 		const sections = order
 			.map((id) => document.getElementById(id))

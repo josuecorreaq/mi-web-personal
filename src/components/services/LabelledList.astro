@@ -14,12 +14,8 @@ const { items, locale, class: className } = Astro.props;
 ---
 
 <dl class:list={['border-t border-line', className]}>
-	{items.map((item, index) => (
-		<div
-			class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5"
-			data-animate-reveal="up"
-			data-animate-reveal-delay={index * 80}
-		>
+	{items.map((item) => (
+		<div class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5">
 			<dt class="w-44 shrink-0 text-pretty pt-[0.15rem] font-mono text-[0.8125rem]">{item.label}</dt>
 			<dd class="min-w-0 flex-[1_1_18rem] text-pretty leading-relaxed text-muted">
 				<RichText text={item.value} locale={locale} />

@@ -1,0 +1,32 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import FieldError from '../common/FieldError.astro';
+
+interface Props extends HTMLAttributes<'input'> {
+	id: string;
+	label: string;
+	hint?: string;
+	requiredMessage: string;
+	invalidMessage: string;
+}
+
+const { id, label, hint, requiredMessage, invalidMessage, ...attrs } = Astro.props;
+const errorId = `${id}-error`;
+const hintId = `${id}-hint`;
+---
+
+<div class="grid min-w-0 content-start gap-1.5">
+	<label class="text-[0.9375rem] font-medium" for={id}>{label}</label>
+	<input
+		id={id}
+		required
+		autocomplete="off"
+		data-required-message={requiredMessage}
+		data-invalid-message={invalidMessage}
+		aria-describedby={hint ? `${errorId} ${hintId}` : errorId}
+		class="min-h-12 w-full border border-field bg-transparent px-3.5 py-3 text-base tabular-nums text-ink focus:outline-2 focus:outline-offset-2 focus:outline-accent aria-invalid:border-ink aria-invalid:shadow-[inset_0_0_0_1px_currentColor]"
+		{...attrs}
+	/>
+	{hint && <p id={hintId} class="text-sm leading-snug text-muted">{hint}</p>}
+	<FieldError id={errorId} />
+</div>

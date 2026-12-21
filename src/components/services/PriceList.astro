@@ -1,0 +1,33 @@
+---
+import ActionLink from '../common/ActionLink.astro';
+import type { ServicePageCopy } from '../../i18n/translations';
+
+// What a service sells at a published price: the figure in plain sight and the contact right under it.
+interface Props {
+	plans: NonNullable<ServicePageCopy['sections'][number]['plans']>;
+	note?: string;
+	action: string;
+	href: string;
+}
+
+const { plans, note, action, href } = Astro.props;
+---
+
+<ul class="border-t border-line">
+	{plans.map((plan) => (
+		<li class="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-3 border-b border-line py-6">
+			<div class="min-w-0 flex-[1_1_18rem]">
+				<h3 class="text-balance type-link-title">{plan.name}</h3>
+				<p class="mt-1.5 max-w-[34em] text-pretty leading-relaxed text-muted">{plan.value}</p>
+			</div>
+			<p class="flex-[0_0_11rem]">
+				<span class="block whitespace-nowrap type-link-title tabular-nums">{plan.price}</span>
+				{plan.time && <span class="mt-1 block text-[0.9375rem] text-muted">{plan.time}</span>}
+			</p>
+		</li>
+	))}
+</ul>
+<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+	<ActionLink href={href}>{action}</ActionLink>
+	{note && <p class="min-w-0 flex-[1_1_16rem] text-pretty text-[0.9375rem] text-muted">{note}</p>}
+</div>
