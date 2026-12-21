@@ -1,3 +1,5 @@
+import { bindFieldErrors } from './field-errors';
+
 type TurnstileApi = {
 	render: (container: string | HTMLElement, options: TurnstileRenderOptions) => string;
 	reset: (container?: string | HTMLElement) => void;
@@ -128,6 +130,22 @@ const readJsonSafely = async (response: Response): Promise<ValidationResponse | 
 	}
 };
 
+// A visitor who arrives from a service page finds that service already written in the message, in plain
+// sight and editable. The origin comes from the referrer, so the links need no parameters.
+const prefillService = (form: HTMLFormElement) => {
+	const message = form.querySelector<HTMLTextAreaElement>('textarea[name="message"]');
+
+	if (!message || message.value || !document.referrer) return;
+
+	const referrer = new URL(document.referrer);
+	if (referrer.origin !== window.location.origin) return;
+
+	const names = JSON.parse(form.dataset.serviceNames ?? '{}') as Record<string, string>;
+	const service = names[referrer.pathname];
+
+	if (service) message.value = `${form.dataset.serviceLabel}: ${service}\n\n`;
+};
+
 const bindContactForm = (form: HTMLFormElement) => {
 	const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
 	const submitText = form.querySelector<HTMLElement>('[data-submit-text]');
@@ -142,6 +160,7 @@ const bindContactForm = (form: HTMLFormElement) => {
 	const submitLabel = form.dataset.submitLabel ?? submitText?.textContent ?? '';
 	const sendingLabel = form.dataset.sendingLabel ?? submitLabel;
 	const isTurnstileEnabled = form.dataset.turnstileEnabled === 'true';
+	const validateFields = bindFieldErrors(form);
 
 	const setStatus = (message = '') => {
 		if (!status) return;
@@ -193,7 +212,7 @@ const bindContactForm = (form: HTMLFormElement) => {
 	form.addEventListener('submit', async (event) => {
 		event.preventDefault();
 
-		if (!form.reportValidity()) return;
+		if (!validateFields()) return;
 
 		if (isTurnstileEnabled) {
 			try {
@@ -268,6 +287,7 @@ document.querySelectorAll<HTMLInputElement>('[data-no-digits]').forEach((input) 
 });
 
 document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+	prefillService(form);
 	lazyRenderTurnstile(form);
 	bindContactForm(form);
 });

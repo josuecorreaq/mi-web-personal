@@ -52,6 +52,7 @@ const {
 	socialImageAlt,
 	languageLabel,
 } = Astro.props;
+const showCv = currentSection !== 'servicios';
 const siteUrl = new URL('/', Astro.site ?? Astro.url);
 const canonical = new URL(path, siteUrl);
 const alternate = new URL(alternatePath, siteUrl);
@@ -91,12 +92,13 @@ const alternateUrls = locale === 'es'
 		alternatePath={alternatePath}
 		languageLabel={languageLabel}
 		currentSection={currentSection}
+		showCv={showCv}
 	/>
 	<main id="contenido">
 		<slot />
 	</main>
 	<Footer locale={locale} tone="drench" />
-	<CvModal locale={locale} />
+	{showCv && <CvModal locale={locale} />}
 	<TextAnimations />
 	<ScrollReveals />
 	<script src="../scripts/cv-modal.ts"></script>

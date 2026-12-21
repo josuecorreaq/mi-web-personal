@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { PROJECT_LAST_MODIFIED, projectRoutePairs } from '../data/projects';
 import { getNoteRoutePairs, getNotesLastModified, notesPaths } from '../data/notes';
-import { privacyRoutePair } from '../data/privacy';
+import { demoRoutePair } from '../data/demo';
 import { serviceRoutePairs, servicesRoutePair } from '../data/services';
 
 // A page exists in one language or both; only a page with both lists them as hreflang alternates.
@@ -48,6 +48,10 @@ export const GET: APIRoute = async ({ site }) => {
 			...service,
 			priority: '0.8',
 		})),
+		{
+			...demoRoutePair,
+			priority: '0.7',
+		},
 		...projectRoutePairs.map((project) => ({
 			...project,
 			priority: '0.8',
@@ -57,10 +61,7 @@ export const GET: APIRoute = async ({ site }) => {
 			...note,
 			priority: '0.7',
 		})),
-		{
-			...privacyRoutePair,
-			priority: '0.3',
-		},
+		// The privacy policy is noindex, so it stays out.
 	];
 
 	const urls = pages

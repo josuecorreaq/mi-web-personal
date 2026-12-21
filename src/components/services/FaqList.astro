@@ -15,12 +15,10 @@ const { name, items, locale, class: className } = Astro.props;
 ---
 
 <div class:list={['border-t border-line', className]}>
-	{items.map((item, index) => (
+	{items.map((item) => (
 		<details
 			class="faq-item group border-b border-line"
 			name={name}
-			data-animate-reveal="up"
-			data-animate-reveal-delay={index * 70}
 		>
 			<summary class="flex min-h-18 items-center justify-between gap-6 py-4">
 				<h3 class="text-pretty font-display text-[clamp(1.125rem,1.8vw,1.375rem)] font-heading leading-snug tracking-[-0.01em] transition-colors group-hover:text-accent">

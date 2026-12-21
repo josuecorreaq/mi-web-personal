@@ -19,7 +19,7 @@ const { label, stagesLabel, caption, steps, class: className } = Astro.props;
 	</div>
 	<ol class="grid gap-y-5 p-[clamp(1rem,2.4vw,1.75rem)]" data-process-steps>
 		{steps.map((step, index) => (
-			<li class="relative" data-animate-reveal="up" data-animate-reveal-delay={index * 90}>
+			<li class="relative">
 				{index > 0 && (
 					<span
 						class="absolute -top-5 left-7 flex h-5 w-3 -translate-x-1/2 text-field"

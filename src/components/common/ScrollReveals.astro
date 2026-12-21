@@ -4,15 +4,15 @@
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 	const revealKeyframes: Record<RevealVariant, Keyframe[]> = {
 		up: [
-			{ opacity: 0, transform: 'translate3d(0, 20px, 0)' },
+			{ opacity: 0, transform: 'translate3d(0, 12px, 0)' },
 			{ opacity: 1, transform: 'translate3d(0, 0, 0)' },
 		],
 		left: [
-			{ opacity: 0, transform: 'translate3d(-20px, 0, 0)' },
+			{ opacity: 0, transform: 'translate3d(-12px, 0, 0)' },
 			{ opacity: 1, transform: 'translate3d(0, 0, 0)' },
 		],
 		right: [
-			{ opacity: 0, transform: 'translate3d(20px, 0, 0)' },
+			{ opacity: 0, transform: 'translate3d(12px, 0, 0)' },
 			{ opacity: 1, transform: 'translate3d(0, 0, 0)' },
 		],
 		scale: [
@@ -35,12 +35,12 @@
 			: 'up';
 		const requestedDelay = Number(element.dataset.animateRevealDelay ?? 0);
 		const delay = Number.isFinite(requestedDelay)
-			? Math.min(Math.max(requestedDelay, 0), 600)
+			? Math.min(Math.max(requestedDelay, 0), 200)
 			: 0;
 
 		try {
 			const animation = element.animate(revealKeyframes[variant], {
-				duration: 650,
+				duration: 380,
 				delay,
 				easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
 				fill: 'both',

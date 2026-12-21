@@ -53,8 +53,8 @@ const inSentence = (label: string) => (/^.[a-zà-ÿ]/.test(label) ? label[0].toL
 			<h2 id="services-offer" class:list={[detailRow.title, listTitleOffset.links]}>{t.offer.title}</h2>
 			{/* The service name is the link, like the case studies below; a language without the page lists it as text. */}
 			<ul class:list={[detailRow.body, 'border-t border-line']}>
-				{offer.map((service, index) => (
-					<li id={service.id} data-animate-reveal="up" data-animate-reveal-delay={index * 80}>
+				{offer.map((service) => (
+					<li id={service.id}>
 						{service.page ? (
 							<LinkRow
 								href={service.page.path}
@@ -118,12 +118,8 @@ const inSentence = (label: string) => (/^.[a-zà-ÿ]/.test(label) ? label[0].toL
 		<div class={detailRow.row}>
 			<h2 id="services-reach" class:list={[detailRow.title, listTitleOffset.labelled]}>{t.reach.title}</h2>
 			<dl class:list={[detailRow.body, 'border-t border-line']}>
-				{t.reach.items.map((item, index) => (
-					<div
-						class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5"
-						data-animate-reveal="up"
-						data-animate-reveal-delay={index * 80}
-					>
+				{t.reach.items.map((item) => (
+					<div class="flex flex-wrap gap-x-8 gap-y-1 border-b border-line py-5">
 						<dt class="w-36 shrink-0 pt-[0.15rem] font-mono text-[0.8125rem]">{item.label}</dt>
 						<dd class="min-w-0 flex-[1_1_18rem] text-pretty leading-relaxed text-muted">{item.value}</dd>
 					</div>

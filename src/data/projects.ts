@@ -3,7 +3,7 @@ import { useTranslations } from '../i18n/translations';
 
 /** First publication of the case-study pages; stays fixed across content updates. */
 export const PROJECT_PUBLISHED = '2026-08-28';
-export const PROJECT_LAST_MODIFIED = '2026-10-13';
+export const PROJECT_LAST_MODIFIED = '2026-12-21';
 
 /** Every case study's id; the notes collection checks its `project` field against them. */
 export const projectIds = ['financial-disbursement-management', 'credit-management-platform'] as const;

@@ -330,6 +330,7 @@ interface ServiceDetailSchemaOptions {
 		serviceType: string;
 		description: string;
 		audience?: string;
+		offers?: readonly { name: string; minPrice: number; currency: string }[];
 	};
 	faq: readonly { question: string; answer: string }[];
 	datePublished: string;
@@ -385,6 +386,19 @@ export const createServiceDetailSchema = ({
 			url: pageUrl.toString(),
 			provider: { '@id': personId },
 			...(service.audience && { audience: { '@type': 'BusinessAudience', name: service.audience } }),
+			// The prices are starting ones, so they go as a minimum and never as a fixed price.
+			...(service.offers && {
+				offers: service.offers.map((offer) => ({
+					'@type': 'Offer',
+					name: offer.name,
+					url: pageUrl.toString(),
+					priceSpecification: {
+						'@type': 'PriceSpecification',
+						minPrice: offer.minPrice,
+						priceCurrency: offer.currency,
+					},
+				})),
+			}),
 			areaServed: [{ '@type': 'City', name: 'Piura', containedInPlace: country }, country],
 		},
 		{
@@ -404,7 +418,7 @@ export const createServiceDetailSchema = ({
 	];
 };
 
-interface PrivacySchemaOptions {
+interface PageSchemaOptions {
 	locale: Locale;
 	siteUrl: URL;
 	pageUrl: URL;
@@ -424,7 +438,7 @@ export const createPrivacySchema = ({
 	label,
 	datePublished,
 	dateModified,
-}: PrivacySchemaOptions): SchemaNode[] => {
+}: PageSchemaOptions): SchemaNode[] => {
 	const personId = new URL('/#person', siteUrl).toString();
 	const websiteId = new URL('/#website', siteUrl).toString();
 	const breadcrumbId = new URL(`${pageUrl.pathname}#breadcrumbs`, siteUrl).toString();
@@ -645,6 +659,61 @@ export const createNoteSchema = ({
 					name: note.title,
 					item: pageUrl.toString(),
 				},
+			],
+		},
+	];
+};
+
+/** The demo page, which is also a small free web application. */
+export const createDemoSchema = ({
+	locale,
+	siteUrl,
+	pageUrl,
+	title,
+	description,
+	label,
+	datePublished,
+	dateModified,
+}: PageSchemaOptions): SchemaNode[] => {
+	const personId = new URL('/#person', siteUrl).toString();
+	const applicationId = new URL('#demo', pageUrl).toString();
+	const breadcrumbId = new URL('#breadcrumbs', pageUrl).toString();
+
+	return [
+		createPersonNode(locale, siteUrl, new URL('/images/profile.webp', siteUrl)),
+		createWebsiteNode(siteUrl),
+		{
+			'@type': 'WebPage',
+			'@id': new URL('#webpage', pageUrl).toString(),
+			url: pageUrl.toString(),
+			name: title,
+			description,
+			inLanguage: locale,
+			datePublished: toSchemaDateTime(datePublished),
+			dateModified: toSchemaDateTime(dateModified),
+			isPartOf: { '@id': new URL('/#website', siteUrl).toString() },
+			breadcrumb: { '@id': breadcrumbId },
+			mainEntity: { '@id': applicationId },
+		},
+		{
+			'@type': 'WebApplication',
+			'@id': applicationId,
+			name: label,
+			description,
+			url: pageUrl.toString(),
+			inLanguage: locale,
+			applicationCategory: 'BusinessApplication',
+			operatingSystem: 'Any',
+			browserRequirements: 'Requires JavaScript',
+			isAccessibleForFree: true,
+			creator: { '@id': personId },
+		},
+		{
+			'@type': 'BreadcrumbList',
+			'@id': breadcrumbId,
+			itemListElement: [
+				homeCrumb(locale, siteUrl),
+				{ '@type': 'ListItem', position: 2, name: label, item: pageUrl.toString() },
 			],
 		},
 	];

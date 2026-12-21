@@ -7,6 +7,7 @@ import LinkRow from '../common/LinkRow.astro';
 import RichText from '../common/RichText.astro';
 import FaqList from './FaqList.astro';
 import LabelledList from './LabelledList.astro';
+import PriceList from './PriceList.astro';
 import { getProjectById } from '../../data/projects';
 import { servicesPaths, type Service } from '../../data/services';
 import { getLocalePath, type Locale } from '../../i18n/config';
@@ -59,7 +60,7 @@ const crumbs = [
 		// A row that opens on a list drops its title onto the list's first line.
 		const offset = section.intro
 			? undefined
-			: section.items
+			: section.items || section.plans
 				? listTitleOffset.labelled
 				: section.projects && listTitleOffset.links;
 
@@ -75,6 +76,9 @@ const crumbs = [
 						)}
 						{section.items && (
 							<LabelledList items={section.items} locale={locale} class={section.intro && 'mt-6'} />
+						)}
+						{section.plans && (
+							<PriceList plans={section.plans} note={section.plansNote} action={service.hero.cta} href={contactHref} />
 						)}
 						{section.projects && (
 							<ul class="border-t border-line">

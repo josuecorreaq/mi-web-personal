@@ -162,3 +162,17 @@ export const renderServicesOgImage = (locale: Locale) => {
 		footer: hero.facts.map((fact) => fact.value).join(' · '),
 	});
 };
+
+export const demoOgImagePath = (locale: Locale) =>
+	locale === 'es' ? '/og/demo/cronograma-de-pagos.png' : '/og/demo/payment-schedule.png';
+
+/** The demo's social card: its heading, and under it the two types of installment. */
+export const renderDemoOgImage = (locale: Locale) => {
+	const { title, form } = useTranslations(locale).demo;
+
+	return renderCard({
+		label: 'DEMO',
+		title,
+		footer: `${form.methods.french.label} · ${form.methods.equal.label}`,
+	});
+};

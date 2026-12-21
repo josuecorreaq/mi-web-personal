@@ -16,6 +16,13 @@ export const listTitleOffset = {
 	faq: 'min-[58rem]:pt-5',
 } as const;
 
+/** Yellow action, shared by the links that lead somewhere and the buttons that do something. */
+export const action = {
+	base: 'group inline-flex min-h-12 items-center font-mono text-sm font-semibold',
+	primary:
+		'gap-2.5 border border-brand-edge bg-brand px-5.5 text-on-brand transition-[background-color,translate] hover:bg-brand-hover active:translate-y-px',
+} as const;
+
 /** Small monospace label above a heading or a group. */
 export const monoLabel = 'font-mono text-[0.8125rem] text-muted';
 

@@ -1,0 +1,21 @@
+---
+import LabelledList from '../services/LabelledList.astro';
+import type { Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n/translations';
+import { detailRow, listTitleOffset } from '../../styles/classes';
+
+// Why a client would pick Josué over an agency. Only reasons he has confirmed (PRODUCT.md, Positioning).
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale).reasons;
+---
+
+<section class="page-shell border-t border-line py-section" aria-labelledby="reasons-title">
+	<div class={detailRow.row}>
+		<h2 id="reasons-title" class:list={[detailRow.title, listTitleOffset.labelled]}>{t.title}</h2>
+		<LabelledList items={t.items} locale={locale} class={detailRow.body} />
+	</div>
+</section>
